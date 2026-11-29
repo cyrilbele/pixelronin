@@ -1,0 +1,12 @@
+{
+  "arch": "aarch64-apple-darwin",
+  "archive_sha256": "1cf42b815ceeabe95e908b5780ee235e6243fb5a8c0342a344179f696ec1fe26",
+  "members": {
+    "libgmp.10.dylib": "bd5718c1cfc0b071dc6ae39d11919520e28fa38a3d56f4b2864e44c6cd325fed",
+    "libintl.8.dylib": "e59633480fb417d69b6043b6bc1c664c793e6072fe4f15e85a8c289721bdd95f",
+    "libisl.23.dylib": "18c3b92887c9c19fb68c8c02f15555e00e61870a570147e13dfc2de8994e5416",
+    "libmpc.3.dylib": "73fdd68f84e763cccb3369b6f629b16ba1fe70c7b7f6513187e7742b4fbe6112",
+    "libmpfr.6.dylib": "1e8610d6a36ca2fc514cbf2f06df33b4a591e54da3c70ab4fbf299675295869e",
+    "libzstd.1.dylib": "cd3e68ff36064951f47971e2279eb44f982fd62d924f17effc74851946cc814f"
+  }
+}

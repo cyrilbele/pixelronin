@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#111319" />
+    <title>PixelRonin · Lecteur Neo Geo</title>
+    <link rel="icon" href="data:image/png;base64,{{ICON}}" />
+    <style>
+      {{CSS}}
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="bar">
+        <div class="brand">
+          <img alt="" src="data:image/png;base64,{{ICON}}" /><strong
+            >Pixel<span>Ronin</span></strong
+          >
+        </div>
+        <div class="files">
+          <label class="button file"
+            >Importer<span class="file-kind">une ROM</span
+            ><input
+              aria-label="Importer une ROM"
+              id="import"
+              type="file"
+              accept=".zip,application/zip" /></label
+          ><button id="export" aria-label="Exporter la ROM" disabled>
+            Exporter<span class="file-kind">la ROM</span>
+            <span aria-hidden="true">↓</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="heading">
+        <div>
+          <p class="format">Neo Geo <span aria-hidden="true">/</span> MVS</p>
+          <h1 id="title">Lecteur de cartouche</h1>
+        </div>
+        <output id="status" aria-live="polite">Chargement…</output>
+      </section>
+      <section class="cabinet" aria-label="Émulateur Neo Geo">
+        <div class="monitor" id="screen">
+          <canvas
+            id="canvas"
+            width="320"
+            height="224"
+            tabindex="0"
+            aria-label="Écran de jeu, 320 par 224 pixels. Les flèches déplacent le personnage."
+          ></canvas>
+        </div>
+        <div class="deck">
+          <div class="transport">
+            <button class="primary" id="play" disabled>
+              <span aria-hidden="true">▶</span> Jouer</button
+            ><button id="reset" disabled>Recommencer</button>
+          </div>
+          <div class="options">
+            <button id="mute" aria-pressed="false">Son activé</button
+            ><button id="full">Plein écran</button>
+          </div>
+        </div>
+      </section>
+      <p id="error" role="alert" hidden></p>
+      <div class="touch" aria-label="Commandes tactiles">
+        <div class="dpad">
+          <button data-pad="1" class="up" aria-label="Haut">↑</button
+          ><button data-pad="4" class="left" aria-label="Gauche">←</button
+          ><button data-pad="2" class="down" aria-label="Bas">↓</button
+          ><button data-pad="8" class="right" aria-label="Droite">→</button>
+        </div>
+        <div class="actions">
+          <button data-pad="256">Start</button
+          ><button data-pad="16" class="action">A</button
+          ><button data-pad="32">B</button>
+        </div>
+      </div>
+      <details class="controls" open>
+        <summary>Commandes</summary>
+        <div class="bindings">
+          <div><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> Déplacer</div>
+          <div><kbd>Espace</kbd> A</div>
+          <div><kbd>Entrée</kbd> Start</div>
+          <div><kbd>P</kbd> Pause</div>
+          <div><kbd>R</kbd> Recommencer</div>
+        </div>
+      </details>
+      <details class="controls">
+        <summary>Rejouer des entrées</summary>
+        <div class="replay">
+          <span>Chargez un replay JSON créé pour cette cartouche.</span
+          ><label class="button file"
+            >Charger un replay<input
+              id="replay"
+              type="file"
+              accept=".json,application/json"
+          /></label>
+        </div>
+      </details>
+    </main>
+    <footer>
+      <span>PixelRonin SDK</span
+      ><a
+        download="PixelRonin-notices.zip"
+        href="data:application/zip;base64,{{NOTICES}}"
+        >Licences et sources du BIOS</a
+      >
+    </footer>
+    <script id="kernel" type="application/octet-stream">
+      {{WASM}}
+    </script>
+    <script id="cartridge" type="application/octet-stream">
+      {{ROM}}
+    </script>
+    <script>
+      {{JS}}
+    </script>
+  </body>
+</html>

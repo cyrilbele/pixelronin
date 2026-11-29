@@ -1,0 +1,52 @@
+[
+  {
+    "file": "binutils-2.44.tar.bz2",
+    "sha256": "f66390a661faa117d00fab2e79cf2dc9d097b42cc296bf3f8677d1e7b452dc3a",
+    "url": "https://ftp.gnu.org/gnu/binutils/binutils-2.44.tar.bz2"
+  },
+  {
+    "file": "gcc-15.3.0.tar.xz",
+    "sha256": "fa59c1beef8995f27c4d71c1df227587189315d3e6faff1bb4306e61b0c530eb",
+    "url": "https://ftp.gnu.org/gnu/gcc/gcc-15.3.0/gcc-15.3.0.tar.xz"
+  },
+  {
+    "file": "gettext-1.0.tar.gz",
+    "sha256": "85d99b79c981a404874c02e0342176cf75c7698e2b51fe41031cf6526d974f1a",
+    "url": "https://ftp.gnu.org/gnu/gettext/gettext-1.0.tar.gz"
+  },
+  {
+    "file": "gmp-6.3.0.tar.xz",
+    "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898",
+    "url": "https://ftp.gnu.org/gnu/gmp/gmp-6.3.0.tar.xz"
+  },
+  {
+    "file": "isl-0.27.tar.xz",
+    "sha256": "6d8babb59e7b672e8cb7870e874f3f7b813b6e00e6af3f8b04f7579965643d5c",
+    "url": "https://libisl.sourceforge.io/isl-0.27.tar.xz"
+  },
+  {
+    "file": "mpc-1.3.1.tar.gz",
+    "sha256": "ab642492f5cf882b74aa0cb730cd410a81edcdbec895183ce930e706c1c759b8",
+    "url": "https://ftp.gnu.org/gnu/mpc/mpc-1.3.1.tar.gz"
+  },
+  {
+    "file": "mpfr-4.2.2.tar.xz",
+    "sha256": "b67ba0383ef7e8a8563734e2e889ef5ec3c3b898a01d00fa0a6869ad81c6ce01",
+    "url": "https://ftp.gnu.org/gnu/mpfr/mpfr-4.2.2.tar.xz"
+  },
+  {
+    "file": "newlib-4.0.0.tar.gz",
+    "sha256": "71ffb00979ce978216debb2b037dc8b1b3d780ebc2e0fa0e2757188704291052",
+    "url": "https://sourceware.org/pub/newlib/newlib-4.0.0.tar.gz"
+  },
+  {
+    "file": "sdcc-src-4.4.0.tar.bz2",
+    "sha256": "ae8c12165eb17680dff44b328d8879996306b7241efa3a83b2e3b2d2f7906a75",
+    "url": "https://downloads.sourceforge.net/project/sdcc/sdcc/4.4.0/sdcc-src-4.4.0.tar.bz2"
+  },
+  {
+    "file": "zstd-1.5.7.tar.gz",
+    "sha256": "37d7284556b20954e56e1ca85b80226768902e2edabd3b649e9e72c0c9012ee3",
+    "url": "https://github.com/facebook/zstd/archive/refs/tags/v1.5.7.tar.gz"
+  }
+]

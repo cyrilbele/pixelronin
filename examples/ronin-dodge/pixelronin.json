@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "id": "ronindodge",
+  "title": "Ronin Dodge",
+  "profile": "mvs-linear-v1",
+  "sprites": "assets/sprites.png",
+  "fix": "assets/fix.png",
+  "strict_palette": true
+}

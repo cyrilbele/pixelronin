@@ -1,0 +1,97 @@
+# Rapport de validation de PixelRonin 0.1.0
+
+Essais locaux du 29 novembre 2026 sur Apple Silicon, macOS 26.6.2. Le projet de référence est celui produit par `pixelronin new demo --template ronin-dodge`. Son titre est « Ronin Dodge » et son identifiant cartouche est `demo`.
+
+| Cible ou contrôle | Résultat | Observation |
+|---|---|---|
+| Cartouche originale, compilateur m68k et Z80 | PASS | GCC 15.3.0, GNU binutils 2.44 et SDAS/SDLD 4.4.0 construisent les six puces. Deux projections WDoc aux chemins différents ont produit les mêmes huit artefacts, ELF, map et objets de relink compris. |
+| Spike autonome dans MAME AES | PASS | 119 VBlank après 120 images. Quinze images de direction droite déplacent le sprite de x = 120 à x = 135. Les deux émulateurs retrouvent les mêmes 192 pixels occupés dans le rectangle (135, 90)–(150, 105). |
+| Ronin Dodge dans MAME 0.289, modes AES et MVS | PASS | Six variables RAM identiques aux sept points de contrôle, y compris le score de 50 à la collision et la reprise à l’image 401. Le WAV indépendant contient un signal. |
+| Bus 68000 et banques de palette | PASS | Le programme de sonde retrouve les 15 mots attendus dans les deux émulateurs, avec l’ordre des octets, les miroirs, l’en-tête P1 et le changement de banque palette. Une écriture de l’octet 0xAB donne le mot 0xABAB, puis 0xCD donne 0xCDCD. |
+| Export NeoSD | PASS | Les 2 887 680 octets du fichier ont été comparés à la sortie du `romtool.py` ngdevkit verrouillé. |
+| Noyau WASM et hôte natif | PASS | Import système nul. Six empreintes RGBA de référence, suivi du watchdog et signal PCM stéréo. |
+| Fenêtre et sortie son natives | PASS | La vraie fenêtre SDL du Mac a exécuté 150 images avec la sortie audio ouverte. 140 800 paires stéréo et pic i16 de 10 921. |
+| Manette | PASS sur périphérique SDL virtuel | Boutons numériques, diagonale, axe analogique et zone morte testés par l’API de manette SDL. Manette matérielle branchée • NOT TESTED. |
+| Chrome 158.0.8127.38 et WebKit Playwright 26.4 | PASS | Fichier HTML ouvert avec `file://`, six images identiques à l’hôte Mac, détection des imports invalides, export du ZIP exact, replay, pause et reset. Aucune requête HTTP(S). |
+| Safari 26.6.2 installé | PASS | Un banc d’essai sur 127.0.0.1 a servi le HTML livré sans en changer les octets. Le code exécuté dans Safari a contrôlé la première image de son Canvas, les six empreintes, le PCM et les commandes lecture/pause. WebDriver est désactivé sur ce Mac. La sortie physique des haut-parleurs dans Safari reste NOT TESTED. |
+| WDoc | PASS | Le validateur officiel à la révision `ece3013` accepte le document initial, une révision, une restauration et une migration depuis un projet sans manifeste. Les tests Rust couvrent aussi corruption, conflits d’écriture, couverture personnalisée et octets binaires. |
+| SDK C et import PNG | PASS | Tests hôte pour AABB, score, transitions, animation, entrées, RNG, allocation et débordement de compteur. Tests de packing décodant chaque pixel C et FIX, transparence, flips, palette stricte et quantification. |
+| Budgets et diagnostics | PASS | Une fixture de 99 colonnes signale la ligne 80 à l’image 2, limite 96. Une autre déclenche six resets en cinquante images, premier reset à l’image 8. Une sélection de banque P hors profil donne l’image 1, l’adresse 0x2FFFF0 et le PC 0x1810. Les deux erreurs donnent le code de sortie 3. |
+| Exécution native et diagnostic de longue durée | EN COURS | Deux exécutions distinctes de 552 000 images sont suivies. Le relevé final précisera les versions de l’hôte et les chronologies. |
+| Kit extrait sur Mac et manuel autonome | PASS | Le test extrait le kit hors du dépôt, interdit le réseau au niveau de macOS et limite le `PATH` à `/usr/bin:/bin`. Il vérifie les 16 signatures Mach-O, recompile le WDoc, le modèle neuf et le C copié du manuel, puis reconstruit P1 avec les objets de relink. Une copie isolée du CLI retrouve la documentation et produit la capture attendue. |
+| Reconstruction du SDK | PASS | Après déplacement des sources dans un chemin extérieur avec espaces et accent, le CLI macOS et le module WASM reconstruits avec le cache Cargo hors ligne ont chacun la même empreinte SHA-256 que leur référence. |
+| CI GitHub hébergée | NOT TESTED | Le workflow macOS arm64 est fourni et ses commandes s’exécutent localement. Aucun résultat de CI distante n’est revendiqué. |
+| AES/MVS physiques, flashcart NeoSD, Mac Intel, Linux, Windows | NOT TESTED | Aucune console ni cartouche matérielle n’a participé à cette session. Les étapes d’essai sont dans le [manuel MAME et matériel](guide/mame.md). |
+
+## Mesures sur la démo
+
+Le replay de 430 images démarre la partie, effectue des déplacements, atteint l’écran de fin avec 50 points et redémarre avec le meilleur score conservé. L’image 90 présente x = 42, y = 170 et un score de 5. À l’image 430, la nouvelle partie est au tick 29 avec 2 points et un record de 50.
+
+| Ressource | Relevé |
+|---|---:|
+| Programme avant padding P1 | 7 860 octets |
+| RAM statique du programme, déterminée à l’édition de liens | 120 octets |
+| Pilote Z80 avant padding | 401 octets |
+| Atlas sprite | 320 tuiles logiques, 250 physiques, 15 couleurs visibles |
+| Atlas FIX | 1 280 tuiles logiques, 183 physiques, 6 couleurs visibles |
+| Maximum de colonnes activées | 27 à l’image 138 |
+| Maximum sur une ligne | 23 à la ligne 170 de l’image 107 |
+| Palettes contenant au moins un mot non nul | 2 dans la banque sélectionnée |
+| Maximum 68000 hors STOP | 202 756 cycles à l’image 3 du démarrage |
+| Pic PCM calculé par PixelRonin | 10 921 sur une échelle i16 |
+| Pic WAV de MAME MVS | 9 676 sur une échelle i16, mixage à 48 kHz |
+
+Une image compte nominalement 202 752 cycles 68000. Le cœur poursuit l’instruction engagée à la frontière d’une tranche. Le pic de démarrage de quatre cycles au-delà du nominal est une observation de l’émulateur. La taille de la pile utilisée en pointe reste sans mesure instrumentée.
+
+## Captures et comparaison indépendante
+
+Les [empreintes de référence](../tests/golden/frames.json) portent sur 320 × 224 × 4 octets RGBA dans l’ordre des lignes. Trois PNG issus du lecteur sont conservés avec les fixtures.
+
+| Titre à l’image 120 | Partie à l’image 90 | Fin à l’image 400 |
+|---|---|---|
+| ![Titre Ronin Dodge](../tests/golden/titre-120.png) | ![Saut latéral du ronin](../tests/golden/jeu-90.png) | ![Fin de partie à 50 points](../tests/golden/fin-400.png) |
+
+MAME et Geolith appliquent deux modèles de conversion de palette. Sur les sept captures, les 15 couleurs visibles se correspondent une à une, avec un écart maximal de 9 unités sur un canal RGB. Le rapport de l’oracle conserve les différences au même numéro d’image et à l’image suivante. Pour l’écran titre, la géométrie concorde à l’image 16. En jeu, le callback de capture MAME voit le raster correspondant à l’image publiée suivante de PixelRonin. À l’image 90, 315 pixels diffèrent au même numéro, puis aucun après alignement et conversion de palette. Le test fixe ces conventions avant la comparaison des sept captures. Les valeurs RAM se comparent au même numéro dans les deux modes.
+
+## Empreintes de référence
+
+| Fichier | SHA-256 |
+|---|---|
+| ZIP joué par tous les lecteurs | `f334a97e53c8aa72ca66733d1aa2985bde06046469e5eb29bfcf729d6e246df3` |
+| Export NeoSD | `de083991dbb10764568e722ac8739c0bd62fd44c7915bc7758bdc4b44e4f3c59` |
+| Pixels du titre à l’image 120 | `0fbc12eea9ab6320a78f86058dbbb33d57febb23b984922e015c5e96c5ba6fbe` |
+| Noyau WASM livré | `768f878ab60e68dbe5fa26294941e7026d6a64cbf62cc18565edc3bd6726da98` |
+| CLI macOS arm64 livré | `fda7b7611d6d526e93b8832213f7215e9b3c8dfab5e1572af7babfd97abe0259` |
+
+## Reproduire
+
+Préparez les outils comme décrit dans le [guide de développement](guide/developpement.md). Dans les commandes Python utilisant des images, l’interpréteur doit disposer de Pillow 11.3.0. Les tests de navigateurs utilisent Playwright Core 1.59.1 et ses navigateurs locaux.
+
+```sh
+cargo fmt --all --check
+cargo clippy --workspace --all-targets --locked -- -D warnings
+cargo test --workspace --locked
+mkdir -p .work
+cc -std=c11 -Wall -Wextra -Werror -pedantic -Isdk/include tests/host/sdk.c sdk/src/logic.c -o .work/sdk-test
+.work/sdk-test
+target/release/pixelronin new .work/demo
+target/release/pixelronin --project .work/demo build
+target/release/pixelronin --project .work/demo web --out .work/player.html
+python3 scripts/check-cli.py --output .work/cli
+python3 scripts/spike.py --output .work/spike
+python3 scripts/bus-oracle.py --output .work/bus
+mkdir -p .work/ngdevkit
+tar xzf third_party/ngdevkit/ngdevkit-source.tar.gz -C .work/ngdevkit
+python3 scripts/oracle.py --project .work/demo --output .work/oracle --romtool .work/ngdevkit/tools/romtool.py
+npm ci --prefix tests/browser
+tests/browser/node_modules/.bin/playwright-core install chromium webkit
+node tests/browser/runner.mjs .work/player.html .work/browser chromium webkit
+python3 scripts/safari-selftest.py .work/player.html --output .work/browser/safari.json
+bun scripts/check-wdoc.mjs /chemin/vers/wdoc/monorepo .work/demo/game.wdoc .work/cli/*.wdoc
+python3 scripts/package.py --project .work/demo
+python3 scripts/check-source-build.py --output .work/reconstruction.json
+/usr/bin/sandbox-exec -p '(version 1) (allow default) (deny network*)' "$(command -v python3)" scripts/check-distribution.py dist/PixelRonin-macOS-arm64.tar.gz --check-network-denied --output .work/distribution.json
+python3 scripts/toolchain-sources.py --out dist/PixelRonin-toolchain-sources.tar
+```
+
+La construction de jeux, le manuel et la lecture fonctionnent hors ligne avec le kit extrait. Les installations de dépendances ci-dessus concernent la reconstruction et la validation du SDK. Les commandes de création utilisent des dossiers neufs. Le kit macOS porte des signatures ad hoc, sans notarisation Apple.
