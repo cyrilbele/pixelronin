@@ -717,7 +717,7 @@ checksum = "c938015719552d665fd0553b90d96cd7ff58e83e4c061ca99e6bb78865a72752"
 
 [[package]]
 name = "pixelronin"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "base64",
@@ -736,7 +736,7 @@ dependencies = [
 
 [[package]]
 name = "pixelronin-core"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "crc32fast",
@@ -749,7 +749,7 @@ dependencies = [
 
 [[package]]
 name = "pixelronin-kit"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "base64",
@@ -771,7 +771,7 @@ dependencies = [
 
 [[package]]
 name = "pixelronin-wasm"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "cc",
  "pixelronin-core",

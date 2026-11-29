@@ -53,7 +53,7 @@ impl Project {
 pub fn project_path(name: &str) -> bool {
     safe_path(name)
         && (matches!(name, "pixelronin.json" | "README.md")
-            || ["src/", "include/", "assets/"]
+            || ["src/", "include/", "assets/", "sprites/"]
                 .iter()
                 .any(|p| name.starts_with(p)))
         && name.split('/').all(|s| {
@@ -62,7 +62,7 @@ pub fn project_path(name: &str) -> bool {
                 && !s.to_ascii_lowercase().starts_with(".git")
         })
 }
-fn validate_paths(files: &Files) -> Result<()> {
+pub(crate) fn validate_paths(files: &Files) -> Result<()> {
     let mut normalized = BTreeSet::new();
     let mut directories = BTreeMap::new();
     for name in files.keys() {

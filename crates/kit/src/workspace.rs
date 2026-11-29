@@ -16,7 +16,7 @@ use std::{
 use tempfile::NamedTempFile;
 
 pub const ARCHIVE: &str = "game.wdoc";
-const BASE: &str = ".pixelronin/base.sha256";
+pub(crate) const BASE: &str = ".pixelronin/base.sha256";
 
 pub fn read_bounded(path: &Path, limit: usize) -> Result<Vec<u8>> {
     ensure!(
@@ -69,7 +69,7 @@ pub fn private_dir(root: &Path, name: &str) -> Result<PathBuf> {
     }
     Ok(p)
 }
-fn lock(root: &Path) -> Result<File> {
+pub(crate) fn lock(root: &Path) -> Result<File> {
     let dir = private_dir(root, ".pixelronin")?;
     let path = dir.join("write.lock");
     if let Ok(meta) = fs::symlink_metadata(&path) {
@@ -84,17 +84,24 @@ fn lock(root: &Path) -> Result<File> {
     file.lock_exclusive()?;
     Ok(file)
 }
-fn collect(root: &Path) -> Result<Files> {
+pub(crate) fn working_files(root: &Path) -> Result<Files> {
     let mut files = Files::new();
     let mut total = 0;
-    for p in ["pixelronin.json", "README.md", "src", "include", "assets"] {
+    for p in [
+        "pixelronin.json",
+        "README.md",
+        "src",
+        "include",
+        "assets",
+        "sprites",
+    ] {
         match fs::symlink_metadata(root.join(p)) {
             Ok(_) => walk(root, Path::new(p), &mut files, &mut total)?,
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => (),
             Err(e) => return Err(e.into()),
         }
     }
-    Project::read(&files)?;
+    crate::project::validate_paths(&files)?;
     Ok(files)
 }
 fn walk(root: &Path, rel: &Path, files: &mut Files, total: &mut usize) -> Result<()> {
@@ -207,10 +214,13 @@ pub fn save(root: &Path) -> Result<Snapshot> {
     let (bytes, mut doc) = current(root)?;
     let baseline = String::from_utf8(read_bounded(&root.join(BASE), 64)?)?;
     let before = hash(&bytes);
-    let files = collect(root)?;
+    let working = working_files(root)?;
+    let mut files = working.clone();
+    Project::read(&files)?;
     if baseline != before && doc.projection() != files {
         bail!("WDoc conflict: game.wdoc changed outside this checkout. Preserve the local edits and use `pixelronin open game.wdoc another-folder` to compare both versions.");
     }
+    crate::graphics::synchronize(&doc.projection(), &mut files)?;
     let changed = doc.save(&files)?;
     let after = if changed {
         let updated = doc.encode()?;
@@ -218,7 +228,12 @@ pub fn save(root: &Path) -> Result<Snapshot> {
             read_bounded(&root.join(ARCHIVE), MAX_ARCHIVE)? == bytes,
             "WDoc changed during save"
         );
-        write_atomic(&root.join(ARCHIVE), &updated)?;
+        let derived = crate::studio::differences(&working, &files);
+        if derived.is_empty() {
+            write_atomic(&root.join(ARCHIVE), &updated)?;
+        } else {
+            crate::studio::publish_checkout(root, &working, &bytes, &updated, &derived)?;
+        }
         hash(&updated)
     } else {
         before

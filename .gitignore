@@ -5,4 +5,5 @@
 /build/
 /.work/
 /tests/browser/node_modules/
+/studio/editor/node_modules/
 __pycache__/

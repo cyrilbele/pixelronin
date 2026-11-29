@@ -27,10 +27,40 @@ sh scripts/build-kernel.sh
 python3 scripts/cargo-build.py cli
 ```
 
-The release recipe builds the CLI and SDL for `apple-m1` and maps local source and dependency paths to stable paths. With a populated Cargo cache, the following command rebuilds in a different directory offline and compares the CLI and WASM kernel byte for byte.
+The release recipe builds the CLI and SDL for `apple-m1` and maps local source and dependency paths to stable paths.
+
+## Build the Mac editor
+
+After building the CLI and setting up the local toolchain, run the following commands with Xcode's macOS 26 SDK available.
+
+```sh
+python3 scripts/build-studio.py
+open "target/studio/PixelRonin Studio.app"
+```
+
+The AppKit window loads the bundled editor and starts a private SDK process for the open project. The compiler, local WebKit player and Markdown manual travel inside the app. The checked-in JavaScript library is ready to use offline. To reproduce it after changing editor dependencies, install the pinned npm packages with `npm ci --prefix studio/editor --ignore-scripts` and run `python3 scripts/studio-vendor.py` using Bun 1.3.8.
+
+## Verify Studio
+
+From a Mac desktop session, the following check launches the signed application through Launch Services with a fresh WDoc. It also exercises code, sprite and score edits, reopening, manual search and cartridge playback in the production WebKit window. It writes the edited WDoc, screenshots and measurements into the output directory.
+
+```sh
+python3 scripts/check-studio-macos.py --app "target/studio/PixelRonin Studio.app" --output .work/native
+```
+
+For keyboard, controller and conflict tests, install the pinned development browsers and run the editor suite. The tests start the real SDK executable shipped in the bundle. They supply the project paths normally chosen in a Mac file dialog.
+
+```sh
+npm ci --prefix tests/browser --ignore-scripts
+tests/browser/node_modules/.bin/playwright-core install chromium webkit
+node tests/browser/studio.mjs "target/studio/PixelRonin Studio.app" .work/studio chromium webkit
+```
+
+With a populated Cargo cache, rebuild from a fresh temporary directory and compare the kernel, CLI and every file in the signed app. To check the sound ROM independently, install MAME on the development machine and run the audio measurements.
 
 ```sh
 python3 scripts/check-source-build.py --output .work/source-rebuild.json
+python3 scripts/check-score.py --output .work/score
 ```
 
 ## Relink a C game

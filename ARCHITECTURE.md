@@ -8,8 +8,11 @@ crates/kit              WDoc storage, compiler, PNG conversion, exports and manu
 crates/wasm             portable cartridge core and memory interface
 crates/cli              command line, native player and standalone HTML generator
 sdk/{include,src,audio} C game API, runtime and Z80 audio driver
-studio/                 offline player HTML, CSS and JavaScript
+studio/                 offline cartridge player HTML, CSS and JavaScript
+studio/editor/          embedded code, sprite, score and Markdown interfaces
+studio/macos/           native Mac app, file panels and private SDK bridge
 examples/ronin-dodge/   original cartridge sources and graphics
+examples/Caravan-Pass.wdoc  editable parallax and large-sprite example
 tests/                  host, ROM, browser and golden-frame fixtures
 docs/                   user manual, architecture decisions and measured results
 branding/               project artwork and brand brief
@@ -26,6 +29,10 @@ Verify counting rules, timing and ROM profiles against documentation and an inde
 ## Portability and trust boundaries
 
 Ship the open-source replacement BIOS. Bound ZIP imports and reject path traversal. Isolate any future remote build service with CPU, memory and time limits and keep credentials outside user builds. Keep native dependencies outside the portable core. Test WASM in a browser and verify macOS packaging. Linux and Windows remain future targets.
+
+## Studio project sessions
+
+Each AppKit window owns one local SDK process. The trusted editor communicates with it through a private pipe. Compilation and document I/O run off the UI thread. The window opens a WDoc directly or edits a CLI working directory, verifies the revision before saving, and stages file updates under the CLI project lock. CodeMirror edits C and headers. The sprite editor and CLI share a Rust graphics model. Each named animation frame is a complete PNG in WDoc. The compiler packs the pixels into Neo Geo tiles, assigns palettes and generates the C descriptors in `pr_sprites.h`. The legacy atlas and its mapped named frames synchronize in either direction, with conflicts reported before saving. The music editor writes a sixteenth-note score compiled into an actual Z80 sound ROM. A sandboxed WebKit frame runs the resulting cartridge with the same WASM kernel used by the standalone player. The editor and CLI share the Markdown pages and search implementation.
 
 ## Shipped implementation
 

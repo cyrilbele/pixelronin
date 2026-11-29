@@ -1,10 +1,14 @@
 pub mod assets;
+pub mod audio;
 pub mod build;
 pub mod docs;
 pub mod export;
+pub mod graphics;
 mod json;
 pub mod project;
+mod raster;
 pub mod replay;
+pub mod studio;
 pub mod template;
 pub mod wdoc;
 pub mod workspace;

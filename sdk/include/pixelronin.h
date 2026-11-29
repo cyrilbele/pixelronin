@@ -18,6 +18,8 @@
 #define PR_SFX_START 0x20u
 #define PR_SFX_POINT 0x21u
 #define PR_SFX_HIT 0x22u
+#define PR_MUSIC_START 0x30u
+#define PR_MUSIC_STOP 0x31u
 
 typedef struct { int16_t x, y, w, h; } PrBox;
 typedef struct { uint16_t held, pressed, released; } PrInput;
@@ -39,6 +41,67 @@ void pr_strip(uint16_t column, int16_t x, int16_t y, uint16_t first_tile,
 void pr_sprite(uint16_t column, int16_t x, int16_t y, uint16_t tile, uint16_t palette, uint16_t flip);
 void pr_move(uint16_t column, int16_t x, int16_t y, uint16_t rows);
 void pr_hide(uint16_t column);
+
+/* Named resources are declared by the generated pr_sprites.h. Frames are zero-based in C. */
+typedef struct {
+    uint16_t columns, rows, stride, count, fps, loop, palette;
+    const uint16_t *colors, *first_tiles;
+} PrGraphic;
+
+static inline void pr_graphic_palette(const PrGraphic *clip) {
+    if (clip && clip->colors) pr_palette(clip->palette, clip->colors);
+}
+static inline uint16_t pr_graphic_frame(const PrGraphic *clip, uint16_t vblanks) {
+    if (!clip || !clip->count) return 0;
+    /* One video frame lasts 405504 / 24000000 seconds. */
+    uint32_t frame = (uint32_t)vblanks * clip->fps * 264u / 15625u;
+    return clip->loop ? (uint16_t)(frame % clip->count) :
+        (frame < clip->count ? (uint16_t)frame : (uint16_t)(clip->count - 1));
+}
+static inline void pr_graphic_draw(const PrGraphic *clip, uint16_t frame,
+                                   uint16_t column, int16_t x, int16_t y) {
+    if (!clip || frame >= clip->count || !column || column > 381 ||
+        clip->columns > 382u - column) return;
+    for (uint16_t i = 0; i < clip->columns; ++i)
+        pr_strip(column + i, x + 16*i, y, clip->first_tiles[frame] + i,
+                 clip->rows, clip->stride, clip->palette, 0);
+}
+static inline void pr_graphic_move(const PrGraphic *clip, uint16_t column, int16_t x, int16_t y) {
+    if (!clip || !column || column > 381 || clip->columns > 382u - column) return;
+    for (uint16_t i = 0; i < clip->columns; ++i) pr_move(column + i, x + 16*i, y, clip->rows);
+}
+static inline void pr_graphic_hide(const PrGraphic *clip, uint16_t column) {
+    if (!clip || !column || column > 381 || clip->columns > 382u - column) return;
+    for (uint16_t i = 0; i < clip->columns; ++i) pr_hide(column + i);
+}
+/* Draw a screen-wide background once, reserving 21 consecutive columns. This wraps it horizontally. */
+static inline void pr_background_scroll_x(const PrGraphic *layer, uint16_t column,
+                                          int16_t camera_x, int16_t y) {
+    if (!layer || layer->columns != PR_WIDTH/16 || !column || column > 381 - PR_WIDTH/16) return;
+    int16_t offset = camera_x % PR_WIDTH;
+    if (offset < 0) offset += PR_WIDTH;
+    int16_t x = -offset;
+    for (uint16_t i = 0; i < layer->columns; ++i, x += 16)
+        pr_move(column + i, x < 0 ? x + PR_WIDTH : x, y, layer->rows);
+    uint16_t seam = column + layer->columns;
+    if (offset & 15)
+        pr_strip(seam, -(offset & 15), y, layer->first_tiles[0] + offset / 16,
+                 layer->rows, layer->stride, layer->palette, 0);
+    else pr_hide(seam);
+}
+/* Draw once, then set SCB2 shrinking and chain the remaining columns to the first. */
+static inline void pr_graphic_zoom(const PrGraphic *clip, uint16_t column,
+                                   uint16_t horizontal, uint16_t vertical) {
+    if (!clip || !column || column > 381 || clip->columns > 382u - column ||
+        horizontal > 15 || vertical > 255) return;
+    volatile uint16_t *address = (volatile uint16_t *)0x3c0000;
+    volatile uint16_t *data = (volatile uint16_t *)0x3c0002;
+    for (uint16_t i = 0; i < clip->columns; ++i) {
+        *address = 0x8000 + column + i;
+        *data = (horizontal << 8) | vertical;
+        if (i) { *address = 0x8200 + column + i; *data = 0x0040; }
+    }
+}
 uint16_t pr_alloc(PrSpritePool *pool);
 uint16_t pr_animate(PrAnimation animation, uint16_t tick);
 uint16_t pr_random(uint16_t *seed);

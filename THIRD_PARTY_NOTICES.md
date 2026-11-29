@@ -1,4 +1,4 @@
-# PixelRonin 0.1 components and licenses
+# PixelRonin SDK and Studio components and licenses
 
 The macOS kit, standalone player and demo ROMs use the components below. The distribution's `licenses` directory contains the authors' original notices. The HTML player also offers an offline download of the notices and BIOS source. WDoc preserves users' C and PNG files as supplied.
 
@@ -13,9 +13,11 @@ The macOS kit, standalone player and demo ROMs use the components below. The dis
 | Wasmtime 36.0.23 and Cranelift | Native execution of the WASM kernel | Apache-2.0 WITH LLVM-exception. [Wasmtime](https://github.com/bytecodealliance/wasmtime) |
 | Rust-SDL2 0.38.1 and SDL 2.26.4 | Window, audio and input | MIT for the bindings and zlib for SDL. The macOS CLI links SDL statically. [Rust-SDL2](https://github.com/Rust-SDL2/rust-sdl2) and [SDL](https://github.com/libsdl-org/SDL) |
 | Rust standard library and Cargo dependencies | CLI and portable kernel | `Cargo.lock` pins versions. See `licenses/cargo-index.md` for shipped targets and `licenses/rust-standard` for the Rust 1.90.0 notices. [Rust](https://www.rust-lang.org/policies/licenses) |
+| CodeMirror 6 and Lezer | Local source editor, C syntax and search | MIT. The editor library, pinned package versions and original notices ship with Studio. [CodeMirror](https://github.com/codemirror/dev) |
+| markdown-it and its dependencies | Render the embedded user manual | markdown-it uses MIT. The full dependency notices, including entities and argparse, are in `Editor/vendor/NOTICES.md` inside the app. [markdown-it](https://github.com/markdown-it/markdown-it) |
 | WDoc 0.1 | Project format and integration reference validator | WDoc uses MIT. PixelRonin implements the local project profile in Rust. [WDoc](https://github.com/wdoc-info/monorepo) |
 
-Ronin Dodge's artwork, glyphs, C game and sound driver were created for this example. The PixelRonin icon and brand board came from the original brief. Hashes identify the distributed game ROMs and development BIOS. MAME is the independent validation tool. The MIT-licensed ppu.toys project informed the CLI development loop and manual. [MAME](https://github.com/mamedev/mame) and [ppu.toys](https://github.com/LioraLabs/ppu.toys)
+Ronin Dodge's artwork, glyphs, C game and sound driver were created for this example. Caravan Pass adds original lantern-house animation, scenery and C code. The PixelRonin icon and brand board came from the original brief. Hashes identify the distributed game ROMs and development BIOS. MAME is the independent validation tool. The MIT-licensed ppu.toys project informed the CLI development loop and manual. [MAME](https://github.com/mamedev/mame) and [ppu.toys](https://github.com/LioraLabs/ppu.toys)
 
 ## Corresponding source and rebuilding
 

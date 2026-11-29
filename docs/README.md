@@ -5,6 +5,8 @@ Read these Markdown pages in a text editor or run `pixelronin docs show PAGE`. S
 | Task | Guide |
 |---|---|
 | Install the offline tools | [Installation](guide/installation.md) |
+| Open a WDoc and edit it in the native Mac studio | [Studio editor](guide/studio.md) |
+| Compose a pattern or change an in-game sound effect | [Music and sound effects](guide/music.md) |
 | Create, edit and play your first game | [Quickstart](guide/quickstart.md) |
 | Choose a command or interpret JSON and exit codes | [CLI commands](guide/commands.md) |
 | Save, migrate and restore a project | [WDoc projects](guide/wdoc-projects.md) |
@@ -18,4 +20,4 @@ Read these Markdown pages in a text editor or run `pixelronin docs show PAGE`. S
 | Rebuild the SDK or relink a game | [Development](guide/development.md) |
 | Find source code and license notices | [Licenses](guide/licenses.md) |
 
-For the release measurements and the reasons behind the implementation, see the [validation report](validation-report.md) and [architecture decision](adr/0001-sdk-design.md).
+The release records cover Studio’s edit–save–play workflow, cartridge compatibility and implementation decisions. [Studio validation](studio-validation.md), [first SDK validation](validation-report.md) and [architecture decision](adr/0001-sdk-design.md).

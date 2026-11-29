@@ -21,6 +21,8 @@ pub static PAGES: &[Page] = &[
         "install offline doctor toolchain GCC macOS Apple Silicon"
     ),
     page!("quickstart", "tutorial new build play first game beginner"),
+    page!("studio", "editor IDE launch Mac open project source code sprites music save reopen preview keyboard manual"),
+    page!("music", "composer tracker audio YM2610 SSG Z80 sequencer MIDI sound effects songs pitch tempo score"),
     page!(
         "commands",
         "CLI options commands JSON flags exit code export docs"
@@ -35,7 +37,7 @@ pub static PAGES: &[Page] = &[
     ),
     page!(
         "graphics",
-        "palette sprite PNG tile atlas colors transparency alpha deduplication FIX"
+        "palette sprite PNG tile atlas colors transparency alpha deduplication FIX full frame animation background parallax giant tank zoom CLI"
     ),
     page!(
         "playback",

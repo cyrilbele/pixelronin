@@ -50,6 +50,7 @@ def copy_sources(target):
         "TASKS.md",
         "PROMPT.md",
         "ARCHITECTURE.md",
+        "design-qa.md",
         "THIRD_PARTY_NOTICES.md",
     ]:
         shutil.copy2(ROOT / name, target / name)
@@ -127,7 +128,6 @@ def main():
         != "arm64"
     ):
         raise SystemExit("The release requires a native arm64 macOS CLI.")
-    toolchain = Path(info["toolchain"])
     b = cli("build")
     build = Path(b["directory"])
     with tempfile.TemporaryDirectory(dir=dist, prefix=".kit-") as stage:
@@ -135,14 +135,34 @@ def main():
         tree.mkdir()
         examples = tree / "examples"
         examples.mkdir()
+        shutil.copy2(
+            ROOT / "examples/Caravan-Pass.wdoc", examples / "Caravan-Pass.wdoc"
+        )
+        app_name = "PixelRonin Studio.app"
+        subprocess.run(
+            [
+                "python3",
+                ROOT / "scripts/build-studio.py",
+                "--cli",
+                binary,
+                "--out",
+                tree / app_name,
+            ],
+            check=True,
+            stdout=subprocess.DEVNULL,
+        )
         (tree / "bin").mkdir()
-        shutil.copy2(binary, tree / "bin/pixelronin")
-        shutil.copytree(toolchain, tree / "toolchain")
+        sdk_path = Path(app_name) / "Contents/Resources/SDK"
+        (tree / "bin/pixelronin").symlink_to(Path("..") / sdk_path / "bin/pixelronin")
+        (tree / "toolchain").symlink_to(
+            sdk_path / "toolchain", target_is_directory=True
+        )
         for name in [
             "README.md",
             "THIRD_PARTY_NOTICES.md",
             "TASKS.md",
             "ARCHITECTURE.md",
+            "design-qa.md",
             "PROMPT.md",
         ]:
             shutil.copy2(ROOT / name, tree / name)

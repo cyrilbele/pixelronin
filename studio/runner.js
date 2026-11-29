@@ -28,7 +28,17 @@
     generation = 0,
     playing = false,
     muted = false;
-  let pendingPress = 0;
+  let pendingPress = 0,
+    studioController = 0;
+  if (document.body.dataset.studio)
+    window.addEventListener("message", (event) => {
+      if (
+        event.source === parent &&
+        event.data?.pixelronin === "controller" &&
+        Number.isInteger(event.data.buttons)
+      )
+        studioController = event.data.buttons & 511;
+    });
   let audio,
     cursor = 0,
     last = 0,
@@ -138,29 +148,9 @@
     pendingPress = 0;
     for (const key of held) mask |= keymap[key];
     for (const value of fingers.values()) mask |= value;
-    let pads = [];
-    try {
-      pads = navigator.getGamepads?.() || [];
-    } catch {}
-    for (const g of pads) {
-      if (!g || g.mapping !== "standard") continue;
-      for (const [i, bit] of [
-        [12, 1],
-        [13, 2],
-        [14, 4],
-        [15, 8],
-        [0, 16],
-        [1, 32],
-        [2, 64],
-        [3, 128],
-        [9, 256],
-      ])
-        if (g.buttons[i]?.pressed) mask |= bit;
-      if (g.axes[0] < -0.4) mask |= 4;
-      if (g.axes[0] > 0.4) mask |= 8;
-      if (g.axes[1] < -0.4) mask |= 1;
-      if (g.axes[1] > 0.4) mask |= 2;
-    }
+    mask |= document.body.dataset.studio
+      ? studioController
+      : pixelroninGamepadMask();
     return mask;
   }
   function tick(now) {
@@ -213,6 +203,7 @@
     error("");
     transport(run);
     if (!run) $("status").textContent = "Ready to play";
+    window.dispatchEvent(new Event("pixelronin-loaded"));
   }
   function attempt(action) {
     Promise.resolve()
@@ -220,10 +211,9 @@
       .catch((e) => error(e.message || String(e)));
   }
   function start() {
-    if (core && !playing) {
-      unlockAudio();
-      transport(true);
-    }
+    if (!core) return;
+    if (!muted && audio?.state !== "running") unlockAudio();
+    if (!playing) transport(true);
   }
   $("play").onclick = () => {
     if (playing) transport(false);
@@ -347,7 +337,11 @@
         (e) => fingers.delete(e.pointerId);
   }
   window.addEventListener("blur", () => {
-    if (playing) transport(false);
+    pendingPress = 0;
+    held.clear();
+    fingers.clear();
+    // An embedded preview keeps running while the developer edits another pane.
+    if (playing && !document.body.dataset.studio) transport(false);
   });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden && playing) transport(false);

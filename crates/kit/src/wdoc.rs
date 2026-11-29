@@ -66,7 +66,7 @@ fn cover(project: &Project, files: &Files) -> Vec<u8> {
 fn initial_manifest(project: &Project, files: &Files) -> Result<Value> {
     let timestamp = stamp(OffsetDateTime::now_utc())?;
     Ok(
-        json!({"manifestVersion":FORMAT,"meta":{"docId":Uuid::new_v4().to_string(),"docTitle":project.title,"appVersion":"PixelRonin 0.1.0","createdAt":timestamp,"contentUpdatedAt":timestamp},"content":{"hashAlgorithm":"SHA-256","files":inventory(files)},"runtime":{"submissions":{},"revisions":[]},"signatures":{"document":[],"forms":[]}}),
+        json!({"manifestVersion":FORMAT,"meta":{"docId":Uuid::new_v4().to_string(),"docTitle":project.title,"appVersion":concat!("PixelRonin ", env!("CARGO_PKG_VERSION")),"createdAt":timestamp,"contentUpdatedAt":timestamp},"content":{"hashAlgorithm":"SHA-256","files":inventory(files)},"runtime":{"submissions":{},"revisions":[]},"signatures":{"document":[],"forms":[]}}),
     )
 }
 

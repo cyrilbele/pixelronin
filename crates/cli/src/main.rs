@@ -1,7 +1,9 @@
 mod machine;
 mod native;
+mod sprites;
+mod studio;
 mod web;
-use anyhow::{ensure, Context, Result};
+use anyhow::{Context, Result};
 use clap::{Parser, Subcommand};
 use machine::{Machine, Stats};
 use pixelronin_core::{hash, Cartridge, CHIPS, HEIGHT, PACKAGE_LIMIT, PROFILE, WIDTH};
@@ -32,6 +34,21 @@ struct Args {
 }
 #[derive(Subcommand)]
 enum Cmd {
+    /// Manage full-frame sprites, animated clips and Neo Geo backgrounds.
+    Sprites {
+        #[command(subcommand)]
+        action: sprites::Action,
+    },
+    /// Open PixelRonin Studio to edit code, sprites and music and play the game.
+    Studio {
+        /// An existing WDoc archive or project directory.
+        path: Option<PathBuf>,
+    },
+    #[command(hide = true)]
+    StudioBridge {
+        #[arg(long)]
+        cache: PathBuf,
+    },
     /// Create a C project and its WDoc archive.
     New {
         directory: PathBuf,
@@ -214,16 +231,27 @@ fn png_bytes(rgba: &[u8]) -> Result<Vec<u8>> {
 fn run(args: Args) -> Result<Reply> {
     let root = &args.project;
     match args.command {
+        Cmd::Sprites { action } => sprites::run(root, action, args.json),
+        Cmd::Studio { path } => {
+            let path = path.as_deref().or_else(|| {
+                (root != Path::new(".") || root.join(workspace::ARCHIVE).is_file())
+                    .then_some(root.as_path())
+            });
+            let app = studio::launch(path)?;
+            Ok(done(
+                "studio",
+                json!({"application":app,"project":path}),
+                "Opened PixelRonin Studio",
+            ))
+        }
+        Cmd::StudioBridge { .. } => unreachable!("handled before the normal CLI reply"),
         Cmd::New {
             directory,
             template: name,
         } => {
-            ensure!(
-                name == "ronin-dodge",
-                "unknown template {name}; available: ronin-dodge"
-            );
             let destination = root.join(directory);
-            let files = template::for_directory(
+            let files = template::named(
+                &name,
                 destination
                     .file_name()
                     .and_then(|v| v.to_str())
@@ -625,6 +653,15 @@ fn main() -> ExitCode {
             return ExitCode::from(code as u8);
         }
     };
+    if let Cmd::StudioBridge { cache } = &args.command {
+        return match studio::serve(cache) {
+            Ok(()) => ExitCode::SUCCESS,
+            Err(e) => {
+                eprintln!("PixelRonin Studio · {e:#}");
+                ExitCode::FAILURE
+            }
+        };
+    }
     let machine_readable = args.json;
     match run(args) {
         Ok(r) => {

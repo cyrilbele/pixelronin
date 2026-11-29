@@ -263,13 +263,29 @@ def main():
         demo = root / "demo"
         cli = kit / "bin/pixelronin"
         subprocess.run([cli, "new", demo], env=env, cwd=root, check=True)
-        result = json.loads(
-            subprocess.check_output([cli, "--json", "build"], env=env, cwd=demo)
-        )
-        cart = digest(demo / result["data"]["package"])
+
+        def cartridge(environment):
+            result = json.loads(
+                subprocess.check_output(
+                    [cli, "--json", "build"], env=environment, cwd=demo
+                )
+            )
+            return digest(demo / result["data"]["package"])
+
+        cart = cartridge(env)
         reference = digest(kit / "examples/Ronin-Dodge.zip")
+        score = json.loads((kit / "source/sdk/audio/starting-score.json").read_text())
+        score["music_enabled"] = True
+        (demo / "assets/audio.json").write_text(json.dumps(score))
+        score_cart = cartridge(env)
+        score_reference = cartridge(
+            {**env, "PIXELRONIN_TOOLCHAIN": str(kit / "toolchain")}
+        )
+        matched = (
+            cart == reference and score_cart == score_reference and cart != score_cart
+        )
         report = {
-            "status": "PASS" if cart == reference else "FAIL",
+            "status": "PASS" if matched else "FAIL",
             "source_archives_sha256": hashes,
             "source_companion_sha256": digest(args.sources),
             "native_arch": "arm64",
@@ -280,10 +296,12 @@ def main():
             "target_runtime": "from the extracted kit",
             "cartridge_sha256": cart,
             "reference_cartridge_sha256": reference,
+            "score_cartridge_sha256": score_cart,
+            "reference_score_cartridge_sha256": score_reference,
         }
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(report, indent=2) + "\n")
-        if cart != reference:
+        if not matched:
             raise ValueError(f"Rebuilt cartridge differs; see {args.output}")
         print(json.dumps(report))
 

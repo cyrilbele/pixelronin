@@ -1,6 +1,19 @@
 # SDK backlog
 
-P0 tracks the first release. P1 covers the next development cycle and P2 covers later work. The [validation report](docs/validation-report.md) records tested targets, measurements and reproduction steps.
+The integrated editor is the P0 milestone. Its tasks take precedence over P1 and P2. [Studio acceptance results](docs/studio-validation.md) and [first SDK validation](docs/validation-report.md) record the tested workflows.
+
+## P0 — PixelRonin Studio
+
+- [x] S01. Launch a self-contained Apple Silicon Mac editor from Finder or the CLI. Create and reopen WDoc projects, save edits and detect conflicting changes.
+- [x] S02. Edit the project's C sources and headers with syntax highlighting, file navigation, undo, search and compiler feedback.
+- [x] S03. Edit the actual sprite and FIX atlases. Select a tile, draw or erase pixels, use the project palette, undo edits and save valid PNGs into WDoc.
+- [x] S04. Compose, audition and edit music and sound effects. Store the score in the project and compile the audible result into the native Neo Geo cartridge.
+- [x] S05. Build and play the edited cartridge inside Studio with input, sound, pause and restart. Preserve edits and the last playable build after a compiler error.
+- [x] S06. Browse and search the full embedded Markdown manual inside Studio, with results leading to the matching passage.
+- [x] S07. Package the offline app, document the launch and editing workflow, and verify code, pixel and music edits through save, reopen, build and in-editor play.
+- [x] S08. Edit entire named sprites and target-sized backgrounds, with named animations, a scrubber and playback in Studio.
+- [x] S09. Store whole frames in WDoc, give the CLI the same graphics operations, and open existing atlas projects.
+- [x] S10. Compile named resources for the Neo Geo C SDK, document large sprites and background effects, and verify the edited frames in the ROM.
 
 ## P0 — foundations and native cartridge
 
@@ -19,7 +32,7 @@ P0 tracks the first release. P1 covers the next development cycle and P2 covers 
 - [x] 13. Deliver Ronin Dodge with a title screen, movement, hazards, collisions, scoring, game over, restart, original sprites and sound. Both players use the same sources and ROM.
 - [x] 14. Report RAM, ROM size, palettes, global and per-scanline sprite columns, and measurable CPU/VBlank timing. Identify warnings, errors, frame numbers and coordinates.
 - [x] 15. Validate replays, golden frames, endurance and NeoSD export. Compare independently in MAME AES and MVS. Physical AES/MVS consoles and flashcarts are **NOT TESTED**.
-- [x] 16. Deliver the Apple Silicon kit, WASM player, Ronin Dodge, 13 embedded Markdown guides, notices and toolchain sources. Document offline extraction, source rebuilding, limits and the physical test procedure.
+- [x] 16. Deliver the Apple Silicon kit, WASM player, editable starters, 15 embedded Markdown guides, notices and toolchain sources. Document offline extraction, source rebuilding, limits and the physical test procedure.
 
 ## P1 — development workflow
 
@@ -29,7 +42,7 @@ P0 tracks the first release. P1 covers the next development cycle and P2 covers 
 - [ ] Support Tiled JSON/TMX layers, objects, collisions and streaming through sprite columns within scanline limits.
 - [ ] Extend Z80/YM2610 audio with WAV/ADPCM import and sound-effect priorities. Evaluate Furnace.
 - [ ] Add platform, run-and-gun, shooter, top-down, fighting and super-scaler templates within Neo Geo graphics limits.
-- [ ] Add a minimal My Projects view for WDoc status, revisions and previews. Add task-focused CLI documentation and runnable examples.
+- [ ] Extend Studio’s recent projects with a revision browser and cartridge previews.
 
 ## P2 — expansion
 

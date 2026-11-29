@@ -123,6 +123,9 @@ def collect(scope):
             files["rust-standard/" + f.name] = f.read_bytes()
     files["THIRD_PARTY_NOTICES.md"] = (ROOT / "THIRD_PARTY_NOTICES.md").read_bytes()
     if scope == "native":
+        files["studio/editor-NOTICES.md"] = (
+            ROOT / "studio/editor/vendor/NOTICES.md"
+        ).read_bytes()
         for f in (ROOT / "third_party/toolchain/licenses").rglob("*"):
             if f.is_file():
                 files[

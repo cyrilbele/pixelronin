@@ -32,6 +32,8 @@ int main(void) {
 
 See `src/main.c` in Ronin Dodge for the title, gameplay and game-over scenes. The compiler also picks up other `.c` files under `src` and headers under `include`. This freestanding environment provides fixed-width integers, `memcpy` and `memset`. The linker reserves at least 4 KiB for the 68000 stack below the addresses used by the BIOS.
 
+Use `pr_sound(PR_MUSIC_START)` and `pr_sound(PR_MUSIC_STOP)` with a project score to restart or stop its music. [Music and sound effects](music.md)
+
 ## Time a scene
 
 `PrScene` stores the scene ID and entry tick in four bytes of game state. Call `pr_scene_enter(&scene, id, tick)` when the scene changes and `pr_scene_age(&scene, tick)` to get its age in VBlanks modulo 65,536.

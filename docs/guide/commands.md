@@ -4,6 +4,8 @@ Run `pixelronin --help` to list commands or `pixelronin <command> --help` for co
 
 | Command | Result |
 |---|---|
+| `sprites list/new/add-animation/timing/paint/fill/sample/import/export/play/preview/migrate` | Manage named full-frame graphics in a WDoc or checkout. Use `sprites --help` to list the commands. |
+| `studio [FILE.wdoc or DIRECTORY]` | Open the native editor. Without an argument, use the current project or show the project chooser. |
 | `new DIRECTORY --template ronin-dodge` | Create a new directory with the C game, PNG assets and WDoc archive. |
 | `open FILE.wdoc DIRECTORY` | Extract the sources and attachments into a new directory. |
 | `save`, `history`, `restore REVISION DIRECTORY` | Save files, list revisions or restore a revision into a new copy. |

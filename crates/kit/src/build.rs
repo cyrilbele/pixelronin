@@ -1,5 +1,6 @@
 use crate::{
     assets::{self, AssetInfo, Layer},
+    audio,
     project::Project,
     workspace::{self, read_bounded, write_atomic},
 };
@@ -85,6 +86,10 @@ fn fingerprint(files: &Files, tc: &Path) -> Result<String> {
     for (name, data) in [
         ("build", include_bytes!("build.rs").as_slice()),
         ("assets", include_bytes!("assets.rs").as_slice()),
+        ("graphics", include_bytes!("graphics.rs").as_slice()),
+        ("raster", include_bytes!("raster.rs").as_slice()),
+        ("score", include_bytes!("audio.rs").as_slice()),
+        ("score-driver", audio::DRIVER.as_bytes()),
         ("rom", include_bytes!("../../core/src/lib.rs").as_slice()),
         (
             "zip",
@@ -267,14 +272,18 @@ fn compile(files: &Files, tc: &Path, dir: &Path, out: &Path, key: &str) -> Resul
         fs::create_dir_all(dest.parent().unwrap())?;
         fs::write(dest, bytes)?;
     }
+    if let Some(data) = files.get(audio::SCORE_PATH) {
+        let score = audio::Score::read(data).context(audio::SCORE_PATH)?;
+        fs::write(dir.join("sdk/audio.s"), score.assembly())?;
+    }
     fs::create_dir(dir.join("obj"))?;
     fs::create_dir(dir.join("generated"))?;
     fs::create_dir(dir.join("libs"))?;
     for name in LIBS {
         fs::copy(tc.join("lib").join(name), dir.join("libs").join(name))?;
     }
-    let spr = assets::convert(&files[&p.sprites], Layer::Sprite, p.strict_palette)
-        .with_context(|| p.sprites.clone())?;
+    let (spr, named_header) = crate::graphics::pack(files, &p)?;
+    fs::write(dir.join("generated/pr_sprites.h"), named_header)?;
     let fix = assets::convert(&files[&p.fix], Layer::Fix, p.strict_palette)
         .with_context(|| p.fix.clone())?;
     let (header, source) = assets::c_assets(&spr, &fix);
@@ -414,7 +423,7 @@ fn compile(files: &Files, tc: &Path, dir: &Path, out: &Path, key: &str) -> Resul
     for obj in objects {
         relink.insert(obj.clone(), fs::read(dir.join(obj))?);
     }
-    for file in ["pr_assets.h", "pr_assets.c"] {
+    for file in ["pr_assets.h", "pr_assets.c", "pr_sprites.h"] {
         relink.insert(
             format!("generated/{file}"),
             fs::read(dir.join("generated").join(file))?,
@@ -456,6 +465,14 @@ fn output_hashes(dir: &Path) -> Result<BTreeMap<String, String>> {
         .collect()
 }
 pub fn build(root: &Path) -> Result<Build> {
+    build_with(root, || workspace::save(root))
+}
+
+/// Resolve the requested snapshot while holding the build lock so publication follows request order.
+pub(crate) fn build_with(
+    root: &Path,
+    snapshot: impl FnOnce() -> Result<workspace::Snapshot>,
+) -> Result<Build> {
     let tc = toolchain()?;
     let build_root = workspace::private_dir(root, "build")?;
     let lock_path = build_root.join(".build.lock");
@@ -468,7 +485,7 @@ pub fn build(root: &Path) -> Result<Build> {
         .truncate(false)
         .open(lock_path)?;
     guard.lock_exclusive()?;
-    let snapshot = workspace::save(root)?;
+    let snapshot = snapshot()?;
     let key = fingerprint(&snapshot.files, &tc)?;
     let dir = build_root.join(&key);
     let (sha, hit) = if let Ok(sha) = checked_build(&dir, &key) {

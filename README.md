@@ -2,6 +2,23 @@
 
 **New games. Legendary hardware.** Write a Neo Geo game in C, compile its six ROM chips and play the same cartridge on your Mac, in a browser or in MAME. The macOS arm64 kit includes the 68000 compiler, Z80 tools, offline player and searchable English manual. A single WDoc file carries the game's sources, assets and revision history.
 
+## Launch PixelRonin Studio
+
+Double-click **PixelRonin Studio.app** in the extracted kit. Choose **New Project…** for a playable starter or **Open Project…** for an existing WDoc or project folder. Edit **Code**, **Sprites** and **Audio**, then press **⌘Return** to save, build and play in the same window. Press **⌘K** to search the embedded manual. [Studio guide](docs/guide/studio.md)
+
+From the kit directory, these commands open Studio or a specific project.
+
+```sh
+open "PixelRonin Studio.app"
+./bin/pixelronin studio "examples/Ronin-Dodge.wdoc"
+```
+
+## Draw animated sprites
+
+Choose **Sprites** to edit a whole character or a 320 × 224 background. Name a sprite and choose its dimensions in multiples of 16. Add named animations, paint each frame, and press **Play** to watch the scrubber. The CLI can list, paint, sample, import, export and play the same frames. [Full-frame graphics and C API](docs/guide/graphics.md)
+
+Open **Caravan Pass** from the New Project dialog to try an original 128 × 64 tracked lantern house, two scrolling backgrounds and hardware shrinking. [Caravan Pass project](examples/Caravan-Pass.wdoc)
+
 ## Play Ronin Dodge
 
 Open **`examples/Ronin-Dodge.html`** in the extracted kit. Click **Play**, then press **Space** or **Enter** to start a round. Use the arrows to dodge shurikens and collect gold seals. After a collision, press A (Space) to try again. The player works offline. **Export ROM** downloads the exact cartridge ZIP you played.
@@ -29,7 +46,7 @@ pixelronin export --target neosd --out demo.neo
 pixelronin export --target mame --out verification.zip
 ```
 
-`check --hardware` measures the emulated machine. Physical AES, MVS and flashcart compatibility is **NOT TESTED**. See the [validation report](docs/validation-report.md) for the Mac, browser and MAME results.
+`check --hardware` measures the emulated machine. Physical AES, MVS and flashcart compatibility is **NOT TESTED**. The release records include Mac, browser and MAME measurements. [Studio validation](docs/studio-validation.md) and [first SDK validation](docs/validation-report.md).
 
 ## Read the manual
 

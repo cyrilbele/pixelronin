@@ -2,10 +2,12 @@
 """Test a freshly extracted release with only macOS system commands on PATH."""
 
 import argparse
+import base64
 import errno
 import hashlib
 import json
 import os
+import plistlib
 from pathlib import Path
 import re
 import shutil
@@ -57,6 +59,7 @@ def main():
             root / "README.md",
             root / "TASKS.md",
             root / "ARCHITECTURE.md",
+            root / "design-qa.md",
             *(root / "docs").rglob("*.md"),
         ]:
             for href in re.findall(r"\]\(([^()]+)\)", doc.read_text()):
@@ -91,7 +94,25 @@ def main():
             assert "licenses/ngdevkit/COPYING" in mame.namelist()
         d = run(dest, "doctor")
         assert Path(d["toolchain"]).samefile(root / "toolchain")
+        app = root / "PixelRonin Studio.app"
+        contents = app / "Contents"
+        info = plistlib.loads((contents / "Info.plist").read_bytes())
+        assert (
+            info["LSMinimumSystemVersion"] == "26.0"
+            and info["CFBundleShortVersionString"] == d["version"]
+        )
+        subprocess.run(
+            ["/usr/bin/codesign", "--verify", "--deep", "--strict", app],
+            check=True,
+            env=env,
+        )
+        assert (
+            contents / "Resources/Editor/vendor/editor-libs.js"
+        ).stat().st_size > 10000
+        with zipfile.ZipFile(contents / "Resources/licenses.zip") as notices:
+            assert "studio/editor-NOTICES.md" in notices.namelist()
         binaries = [
+            contents / "MacOS" / info["CFBundleExecutable"],
             cli,
             *sorted((root / "toolchain/bin").iterdir()),
             *sorted((root / "toolchain/dylibs").iterdir()),
@@ -125,6 +146,10 @@ def main():
             cmds = subprocess.check_output(
                 ["/usr/bin/otool", "-l", binary], env=env, text=True
             )
+            if binary.name == "PixelRoninStudio":
+                assert "cmd LC_UUID" in cmds, (
+                    "The macOS 26 loader requires LC_UUID for Studio"
+                )
             minimum = re.search(r"^\s*minos\s+([\d.]+)\s*$", cmds, re.M)
             assert minimum, (binary.name, "missing macOS deployment target")
             deployment_targets[str(binary.relative_to(root))] = minimum.group(1)
@@ -190,6 +215,50 @@ def main():
             dest / "clone.neo",
         )
         assert sha(dest / "clone.neo") == sha(sample / "Ronin-Dodge.neo")
+        # Move a copy of the app away from the kit. Use its own compiler and communicate
+        # through the same private SDK pipe as Finder, with only system tools on PATH.
+        relocated = dest / "Applications" / app.name
+        shutil.copytree(app, relocated)
+        moved_cli = relocated / "Contents/Resources/SDK/bin/pixelronin"
+        from_app = subprocess.run(
+            [moved_cli, "--json", "doctor"],
+            env=env,
+            cwd=dest,
+            text=True,
+            capture_output=True,
+            check=True,
+        )
+        assert Path(json.loads(from_app.stdout)["data"]["toolchain"]).samefile(
+            relocated / "Contents/Resources/SDK/toolchain"
+        )
+        with subprocess.Popen(
+            [moved_cli, "studio-bridge", "--cache", dest / "app-cache"],
+            env=env,
+            cwd=dest,
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            text=True,
+        ) as bridge:
+
+            def request(method, **args):
+                bridge.stdin.write(json.dumps({"method": method, **args}) + "\n")
+                bridge.stdin.flush()
+                reply = json.loads(bridge.stdout.readline())
+                assert reply["ok"], reply
+                return reply["data"]
+
+            opened = request("open", path=str(sample / "Ronin-Dodge.wdoc"))
+            built = request("build", version=opened["version"])
+            assert built["sha256"] == sha(cart)
+            html = built["html"]
+            assert '<body data-studio="play">' in html and 'id="canvas"' in html
+            rom = re.search(
+                r'<script id="cartridge"[^>]*>\s*([^<]+?)\s*</script>', html
+            )
+            assert rom and base64.b64decode(rom[1], validate=True) == cart.read_bytes()
+            assert any(item["id"] == "studio" for item in request("manual"))
+            assert request("search", query="music_enabled")[0]["id"] == "music"
+            bridge.stdin.close()
         isolated_dir = dest / "Standalone binary"
         isolated_dir.mkdir()
         standalone = isolated_dir / "pixelronin"
@@ -201,6 +270,26 @@ def main():
                     [standalone, "--json", *args], cwd=isolated_dir, env=env
                 )
             )["data"]
+
+        caravan = dest / "Caravan from the standalone CLI"
+        read_standalone("new", caravan, "--template", "caravan-pass")
+        assets = read_standalone("--project", caravan, "sprites", "list")["library"]
+        resources = {r["id"]: r for r in assets["resources"]}
+        crawler = resources["lantern_crawler"]
+        assert (crawler["width"], crawler["height"]) == (128, 64)
+        assert [(a["id"], a["frames"]) for a in crawler["animations"]] == [("drive", 4)]
+        assert {
+            (r["id"], r["width"], r["height"])
+            for r in resources.values()
+            if r["kind"] == "background"
+        } == {("lantern_sky", 320, 224), ("pass_road", 320, 224)}
+        demo = dest / "Caravan from the supplied example"
+        run(dest, "open", sample / "Caravan-Pass.wdoc", demo)
+        assert run(demo, "sprites", "list")["library"] == assets
+        frame_path = Path("sprites/lantern_crawler/drive/004.png")
+        assert (demo / frame_path).read_bytes() == (caravan / frame_path).read_bytes()
+        run(caravan, "build")
+        assert run(caravan, "check", "--hardware", "--frames", "60")["status"] == "PASS"
 
         manuals = dest / "My manual"
         pages = read_standalone("docs", "export", manuals)["count"]
@@ -264,11 +353,15 @@ def main():
                 key=lambda value: tuple(map(int, value.split("."))),
             ),
             "network_denial_verified": args.check_network_denied,
+            "studio_bundle_signature_verified": True,
+            "relocated_app_built_cartridge_offline": True,
             "cli_sha256": sha(cli),
             "local_document_links": links,
             "manual_c_example_built": True,
             "standalone_read_and_render": True,
             "standalone_manual_pages_verified": pages,
+            "offline_named_graphics": True,
+            "standalone_caravan_template": True,
             "package_sha256": sha(args.archive),
             "cart_sha256": sha(cart),
             "kernel_sha256": d["kernel_sha256"],

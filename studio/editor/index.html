@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>PixelRonin Studio</title>
+    <link rel="stylesheet" href="theme.css" />
+    <script defer src="vendor/editor-libs.js"></script>
+    <script defer src="src/gamepad.js"></script>
+    <script defer src="src/app.js"></script>
+    <script defer src="src/code.js"></script>
+    <script defer src="src/sprites.js"></script>
+    <script defer src="src/resources.js"></script>
+    <script defer src="src/audio.js"></script>
+    <script defer src="src/manual.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img src="icon.png" alt="" /><span
+          >Pixel<span class="brand-accent">Ronin</span>
+          <small>Studio</small></span
+        >
+      </div>
+      <div class="project-switch">
+        <button
+          id="project-menu"
+          aria-haspopup="true"
+          aria-expanded="false"
+          title="Project actions"
+        >
+          <span id="project-name">Projects</span>
+          <span aria-hidden="true">⌄</span>
+        </button>
+        <div id="project-actions" class="popup" hidden>
+          <button data-command="new">New Project… <kbd>⌘N</kbd></button>
+          <button data-command="open">Open Project… <kbd>⌘O</kbd></button>
+          <button data-command="copy" data-project>
+            Save a Copy… <kbd>⇧⌘S</kbd>
+          </button>
+          <button data-command="reload" data-project>Reload Project</button>
+        </div>
+      </div>
+      <div class="spacer"></div>
+      <button
+        id="save"
+        data-command="save"
+        data-project
+        title="Save project (⌘S)"
+      >
+        Save
+      </button>
+      <button
+        id="build"
+        class="primary"
+        data-command="play"
+        data-project
+        title="Save, build and play (⌘Return)"
+      >
+        <span aria-hidden="true">▶</span> Build &amp; Play
+      </button>
+    </header>
+    <div class="layout">
+      <nav class="rail" aria-label="Workspace">
+        <button data-panel="code" title="Code (⌘1)" aria-keyshortcuts="Meta+1">
+          <span class="glyph" aria-hidden="true">{ }</span>Code
+        </button>
+        <button
+          data-panel="sprites"
+          title="Sprites (⌘2)"
+          aria-keyshortcuts="Meta+2"
+        >
+          <span class="glyph" aria-hidden="true">▦</span>Sprites
+        </button>
+        <button
+          data-panel="audio"
+          title="Audio (⌘3)"
+          aria-keyshortcuts="Meta+3"
+        >
+          <span class="glyph" aria-hidden="true">♫</span>Audio
+        </button>
+        <button data-panel="game" title="Game (⌘4)" aria-keyshortcuts="Meta+4">
+          <span class="glyph" aria-hidden="true">▷</span>Game
+        </button>
+        <div class="spacer"></div>
+        <button data-panel="manual" title="Search the manual (⌘K)">
+          <span class="glyph" aria-hidden="true">▤</span>Manual
+        </button>
+      </nav>
+      <main id="workspace">
+        <section id="welcome" aria-labelledby="welcome-title">
+          <div class="welcome-content">
+            <div class="welcome-title">
+              <img src="icon.png" alt="" />
+              <h1 id="welcome-title">PixelRonin Studio</h1>
+            </div>
+            <p class="lead">Create and play a Neo Geo game on your Mac.</p>
+            <div class="welcome-buttons">
+              <button class="primary" data-command="new">New Project…</button
+              ><button data-command="open">Open Project…</button>
+            </div>
+            <div id="recent-section" hidden>
+              <h2>Recent projects</h2>
+              <div id="recent"></div>
+            </div>
+            <button class="text-button" data-command="docs">
+              Read the manual <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+          <figure class="welcome-art">
+            <img
+              src="ronin-dodge.png"
+              alt="Ronin Dodge running on the Neo Geo"
+            />
+            <figcaption>Ronin Dodge <span>Included project</span></figcaption>
+          </figure>
+        </section>
+        <div id="workbench" hidden>
+          <div id="editor-column">
+            <section
+              id="panel-code"
+              class="panel"
+              aria-label="Code editor"
+              hidden
+            >
+              <div class="panel-heading">
+                <div>
+                  <h1>Code</h1>
+                </div>
+                <button id="add-file">New file…</button>
+              </div>
+              <div class="code-navigation">
+                <label for="source-list">File</label
+                ><select id="source-list"></select>
+                <div class="spacer"></div>
+                <button id="code-find" title="Find in file (⌘F)">Find</button>
+              </div>
+              <div id="code-input"></div>
+              <div id="code-position" class="underbar"></div>
+            </section>
+            <section
+              id="panel-sprites"
+              class="panel"
+              aria-label="Sprite editor"
+              hidden
+            >
+              <div id="graphics-workspace">
+                <aside class="resource-sidebar" aria-label="Graphics library">
+                  <div class="resource-heading">
+                    <h1>Sprites</h1>
+                    <button id="resource-new">+ New</button>
+                  </div>
+                  <input
+                    id="resource-query"
+                    type="search"
+                    placeholder="Search resources…"
+                    aria-label="Search resources"
+                  />
+                  <div id="resource-list"></div>
+                  <button id="open-atlases" class="graphics-secondary">
+                    Tile atlases &amp; FIX
+                  </button>
+                </aside>
+                <section class="frame-editor" aria-label="Whole frame editor">
+                  <header class="frame-heading">
+                    <h2 id="resource-title">Graphics library</h2>
+                    <span id="resource-size"></span>
+                  </header>
+                  <nav id="animation-tabs" aria-label="Animations"></nav>
+                  <div class="frame-tools" id="frame-tools">
+                    <div id="frame-brushes" aria-label="Drawing tools"></div>
+                    <div id="frame-palette" aria-label="Frame colors"></div>
+                    <label class="ink-picker"
+                      >Ink
+                      <input
+                        id="frame-ink"
+                        type="color"
+                        aria-label="Custom ink color"
+                        value="#edbb68"
+                    /></label>
+                  </div>
+                  <div class="frame-surface" id="frame-surface">
+                    <div id="frame-stage">
+                      <canvas
+                        id="frame-canvas"
+                        tabindex="0"
+                        aria-label="Draw on the entire selected frame"
+                      ></canvas>
+                    </div>
+                    <aside class="frame-inspector">
+                      <div>
+                        <button id="frame-undo" title="Undo frame edit">
+                          Undo
+                        </button>
+                        <button id="frame-redo" title="Redo frame edit">
+                          Redo
+                        </button>
+                      </div>
+                      <label
+                        >Zoom
+                        <select id="frame-zoom">
+                          <option value="fit">Fit</option>
+                          <option value="1">100%</option>
+                          <option value="2">200%</option>
+                          <option value="4">400%</option>
+                          <option value="8">800%</option>
+                        </select></label
+                      >
+                      <h3>Preview</h3>
+                      <canvas
+                        id="frame-preview"
+                        aria-label="Whole sprite preview"
+                      ></canvas>
+                      <div id="frame-pixel" class="subtle"></div>
+                      <label class="button"
+                        >Import frame<input
+                          type="file"
+                          id="frame-import"
+                          accept="image/png"
+                          hidden
+                      /></label>
+                    </aside>
+                  </div>
+                  <div id="frame-timeline">
+                    <div class="transport-line">
+                      <button id="animation-play">Play</button
+                      ><label
+                        ><input id="animation-loop" type="checkbox" checked />
+                        Loop</label
+                      ><label
+                        ><input
+                          id="animation-fps"
+                          type="number"
+                          min="1"
+                          max="60"
+                          value="8"
+                          aria-label="Animation frames per second"
+                        />
+                        FPS</label
+                      ><output id="frame-count"></output>
+                    </div>
+                    <input
+                      id="frame-slider"
+                      type="range"
+                      min="1"
+                      value="1"
+                      max="1"
+                      aria-label="Animation frame"
+                    />
+                    <div id="frame-strip" aria-label="Animation frames"></div>
+                  </div>
+                  <p id="resource-empty" hidden>
+                    Create a sprite or background to start drawing.
+                  </p>
+                </section>
+                <aside
+                  id="resource-drawer"
+                  aria-label="Resource settings"
+                  hidden
+                >
+                  <div class="drawer-head">
+                    <h2 id="drawer-title">New resource</h2>
+                    <button
+                      id="drawer-close"
+                      aria-label="Close resource settings"
+                    >
+                      Close
+                    </button>
+                  </div>
+                  <form id="resource-form">
+                    <div class="drawer-fields">
+                      <label
+                        >Name<input
+                          id="resource-name"
+                          required
+                          maxlength="48"
+                          autocomplete="off"
+                      /></label>
+                      <fieldset id="resource-type">
+                        <legend>Type</legend>
+                        <label
+                          ><input
+                            type="radio"
+                            name="graphics-type"
+                            value="sprite"
+                            checked
+                          />
+                          Sprite</label
+                        ><label
+                          ><input
+                            type="radio"
+                            name="graphics-type"
+                            value="background"
+                          />
+                          Background</label
+                        >
+                      </fieldset>
+                      <div id="sprite-dimensions">
+                        <label
+                          >Width (px)<input
+                            id="resource-width"
+                            type="number"
+                            min="16"
+                            max="512"
+                            step="16"
+                            value="32"
+                            required /></label
+                        ><label
+                          >Height (px)<input
+                            id="resource-height"
+                            type="number"
+                            min="16"
+                            max="512"
+                            step="16"
+                            value="32"
+                            required
+                        /></label>
+                        <p class="subtle">Use multiples of 16 × 16 pixels.</p>
+                        <label
+                          >First animation<input
+                            id="initial-animation"
+                            value="Idle"
+                            maxlength="48"
+                            required /></label
+                        ><label
+                          >Frames<input
+                            type="number"
+                            id="initial-frames"
+                            value="1"
+                            min="1"
+                            max="128"
+                            required
+                        /></label>
+                      </div>
+                      <div id="background-size" hidden>
+                        <strong>Neo Geo · 320 × 224</strong>
+                        <p class="subtle">
+                          The project target sets the background size.
+                        </p>
+                      </div>
+                      <div id="animation-fields" hidden>
+                        <label
+                          >Frames<input
+                            id="new-frame-count"
+                            type="number"
+                            min="1"
+                            max="128"
+                            value="4"
+                            required /></label
+                        ><label
+                          >Frames per second<input
+                            id="new-animation-fps"
+                            type="number"
+                            min="1"
+                            max="60"
+                            value="8"
+                            required
+                        /></label>
+                      </div>
+                      <p id="resource-error" role="alert"></p>
+                    </div>
+                    <div class="drawer-actions">
+                      <button id="drawer-cancel" type="button">Cancel</button
+                      ><button id="resource-submit" type="submit">
+                        Create sprite
+                      </button>
+                    </div>
+                  </form>
+                </aside>
+              </div>
+              <div id="legacy-graphics" hidden>
+                <button id="return-resources">Back to resources</button>
+                <div class="panel-heading">
+                  <div>
+                    <h1>Sprites</h1>
+                  </div>
+                  <label
+                    class="button"
+                    title="Replace the current atlas with a PNG"
+                    >Import PNG<input
+                      id="import-png"
+                      type="file"
+                      accept="image/png"
+                  /></label>
+                </div>
+                <div class="panel-scroll" id="sprite-body"></div>
+              </div>
+            </section>
+            <section
+              id="panel-audio"
+              class="panel"
+              aria-label="Audio editor"
+              hidden
+            >
+              <div class="panel-heading">
+                <div>
+                  <span class="eyebrow">YM2610</span>
+                  <h1>Audio</h1>
+                </div>
+                <button
+                  id="audition"
+                  title="Audition the current pattern or effect"
+                >
+                  ▶ Audition
+                </button>
+              </div>
+              <div class="panel-scroll" id="audio-body"></div>
+            </section>
+            <section
+              id="panel-manual"
+              class="panel"
+              aria-label="Embedded documentation"
+              hidden
+            >
+              <div class="panel-heading">
+                <div>
+                  <span class="eyebrow">Offline reference</span>
+                  <h1>Manual</h1>
+                </div>
+                <span id="manual-count" class="subtle"></span>
+              </div>
+              <div class="manual-layout">
+                <aside class="manual-nav">
+                  <label for="manual-query">Search documentation</label
+                  ><input
+                    id="manual-query"
+                    type="search"
+                    placeholder="Search the manual…"
+                    autocomplete="off"
+                  />
+                  <div id="manual-results" aria-label="Manual pages"></div>
+                </aside>
+                <article id="manual-page" tabindex="0"></article>
+              </div>
+            </section>
+          </div>
+          <aside id="preview" aria-label="In-editor game">
+            <div class="preview-heading">
+              <h2>Game preview</h2>
+              <button
+                id="expand-game"
+                title="Expand game preview"
+                aria-label="Expand game preview"
+              >
+                ⤢
+              </button>
+            </div>
+            <div id="cartridge">
+              <div id="preview-empty">
+                <span class="play-outline" aria-hidden="true">▷</span>
+                <p>Build the project to play it here.</p>
+                <button data-command="play" data-project>
+                  Build &amp; Play
+                </button>
+              </div>
+              <div id="game-controls" hidden aria-label="Cartridge controls">
+                <button id="game-play" data-transport="togglePlay" disabled>
+                  Play
+                </button>
+                <button id="game-reset" data-transport="reset" disabled>
+                  Reset
+                </button>
+                <span class="spacer"></span>
+                <button
+                  id="game-sound"
+                  data-transport="sound"
+                  aria-pressed="false"
+                  disabled
+                >
+                  Sound on
+                </button>
+              </div>
+            </div>
+            <div id="cartridge-info" class="underbar"></div>
+            <section class="build-log" aria-labelledby="output-title">
+              <h2 id="output-title">Build output</h2>
+              <div id="build-output" role="log" aria-live="polite">
+                <p class="subtle">Ready to compile.</p>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+    <footer>
+      <span id="status-light" aria-hidden="true"></span
+      ><output id="status" aria-live="polite">Opening Studio…</output
+      ><span class="spacer"></span><span id="revision"></span>
+    </footer>
+    <dialog id="confirm-dialog">
+      <form method="dialog">
+        <h2>Save changes to this project?</h2>
+        <p>Your recent edits are still in this window.</p>
+        <div class="dialog-actions">
+          <button value="cancel" autofocus>Cancel</button
+          ><button value="discard">Discard</button
+          ><button class="primary" value="save">Save</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="file-dialog">
+      <form method="dialog">
+        <h2>Add a source file</h2>
+        <label for="new-path">Project path</label
+        ><input
+          id="new-path"
+          type="text"
+          placeholder="src/enemy.c"
+          autocomplete="off"
+        />
+        <p class="subtle" id="file-hint">
+          Use src/ for C files or include/ for headers.
+        </p>
+        <div class="dialog-actions">
+          <button type="button" value="cancel">Cancel</button
+          ><button class="primary" value="add">Add file</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="error-dialog">
+      <form method="dialog">
+        <h2 id="error-title">Studio could not complete the action</h2>
+        <pre id="error-detail"></pre>
+        <div class="dialog-actions">
+          <button value="copy" id="error-copy" hidden>Save a Copy…</button
+          ><button value="ok" autofocus>Close</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

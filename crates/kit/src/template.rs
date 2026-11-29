@@ -20,7 +20,19 @@ pub fn ronin_dodge() -> Files {
     ])
 }
 pub fn for_directory(name: &str) -> Result<Files> {
-    let mut files = ronin_dodge();
+    named("ronin-dodge", name)
+}
+pub fn named(template: &str, name: &str) -> Result<Files> {
+    let mut files = match template {
+        "ronin-dodge" => ronin_dodge(),
+        "caravan-pass" => {
+            crate::wdoc::Document::read(include_bytes!("../../../examples/Caravan-Pass.wdoc"))?
+                .projection()
+        }
+        _ => anyhow::bail!(
+            "unknown template {template}. Available templates are ronin-dodge and caravan-pass"
+        ),
+    };
     let mut project = Project::read(&files)?;
     let mut id: String = name
         .to_ascii_lowercase()
@@ -35,5 +47,6 @@ pub fn for_directory(name: &str) -> Result<Files> {
     let mut config = serde_json::to_vec_pretty(&project)?;
     config.push(b'\n');
     files.insert("pixelronin.json".into(), config);
+    crate::graphics::seed(&mut files)?;
     Ok(files)
 }

@@ -44,6 +44,7 @@ jobs:
           sh scripts/build-kernel.sh
           python3 scripts/notices.py --scope web --zip runtime/notices.zip
           python3 scripts/cargo-build.py cli
+          python3 scripts/build-studio.py
           python3 scripts/check-source-build.py --output .work/evidence/source-rebuild.json
           target/release/pixelronin new .work/demo
           target/release/pixelronin --project .work/demo build
@@ -51,7 +52,12 @@ jobs:
       - name: Verify the CLI and browser players
         run: |
           python3 scripts/check-cli.py --output .work/cli
+          .tools/art-venv/bin/python scripts/check-sprites.py --output .work/graphics
+          cp .work/graphics/sprites.json .work/evidence/sprites.json
           node tests/browser/runner.mjs .work/player.html .work/browser chromium webkit
+          node tests/browser/studio.mjs "target/studio/PixelRonin Studio.app" .work/studio chromium webkit
+          cp .work/studio/chromium.json .work/evidence/studio-chromium.json
+          cp .work/studio/webkit.json .work/evidence/studio-webkit.json
           cp .work/cli/cli.json .work/browser/chromium.json .work/browser/webkit.json .work/evidence/
       - name: Compare cartridges with MAME and ngdevkit
         run: |
@@ -61,10 +67,22 @@ jobs:
           .tools/art-venv/bin/python scripts/spike.py --output .work/spike
           python3 scripts/bus-oracle.py --output .work/bus
           .tools/art-venv/bin/python scripts/oracle.py --project .work/demo --output .work/oracle --romtool "$romtool"
+          .tools/art-venv/bin/python scripts/oracle.py --project .work/graphics/reopened --output .work/graphics-oracle --romtool "$romtool"
+          cp .work/graphics-oracle/result.json .work/evidence/graphics-oracle.json
+          python3 scripts/check-score.py --output .work/score
+          cp .work/score/score.json .work/evidence/
           cp .work/spike/spike.json .work/oracle/result.json .work/bus/bus.json .work/evidence/
       - name: Package and extract the SDK
         run: |
           python3 scripts/package.py --project .work/demo --evidence .work/evidence
+          python3 scripts/check-studio-macos.py --app "dist/PixelRonin-macOS-arm64/PixelRonin Studio.app" --output .work/native
+          cp .work/native/launch.json .work/evidence/studio-launch.json
+          cp .work/native/cli-launch.json .work/evidence/studio-cli-launch.json
+          cp .work/native/sdk-recovery.json .work/evidence/studio-sdk-recovery.json
+          cp .work/native/native.json .work/evidence/studio-native.json
+          target/release/pixelronin open ".work/native/Edited in Studio.wdoc" .work/studio-edited
+          target/release/pixelronin --project .work/studio-edited build
+          .tools/art-venv/bin/python scripts/check-ronin-animation.py --project .work/studio-edited --output .work/evidence/studio-animation.json
           /usr/bin/sandbox-exec -p '(version 1) (allow default) (deny network*)' "$(command -v python3)" scripts/check-distribution.py dist/PixelRonin-macOS-arm64.tar.gz --check-network-denied --output .work/evidence/distribution.json
           python3 scripts/toolchain-sources.py --out dist/PixelRonin-toolchain-sources.tar
           python3 scripts/check-toolchain-sources.py --kit dist/PixelRonin-macOS-arm64 --sources dist/PixelRonin-toolchain-sources.tar --output .work/evidence/binutils.json

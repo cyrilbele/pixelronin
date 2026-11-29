@@ -1,10 +1,9 @@
-use anyhow::{bail, ensure, Context, Result};
-use png::{BitDepth, ColorType, Decoder, Transformations};
+use crate::raster::Raster;
+use anyhow::{ensure, Result};
 use serde::Serialize;
 use std::{
     collections::{BTreeMap, HashMap},
     fmt::Write,
-    io::Cursor,
 };
 
 #[derive(Clone, Copy, PartialEq)]
@@ -162,46 +161,23 @@ fn flip(tile: &[u8], size: usize, flags: u8) -> Vec<u8> {
 }
 
 pub fn convert(data: &[u8], layer: Layer, strict: bool) -> Result<Atlas> {
-    let mut decoder = Decoder::new(Cursor::new(data));
-    decoder.set_transformations(Transformations::EXPAND | Transformations::STRIP_16);
-    decoder.set_limits(png::Limits { bytes: 24_000_000 });
-    let mut reader = decoder.read_info().context("invalid PNG header")?;
-    let size = layer.size();
-    let w = reader.info().width as usize;
-    let h = reader.info().height as usize;
+    convert_image(&Raster::decode(data)?, layer, strict)
+}
+
+pub(crate) fn convert_image(image: &Raster, layer: Layer, strict: bool) -> Result<Atlas> {
+    let (w, h, size) = (image.width, image.height, layer.size());
     ensure!(
-        w > 0 && h > 0 && w.is_multiple_of(size) && h.is_multiple_of(size),
+        w.is_multiple_of(size) && h.is_multiple_of(size),
         "PNG {w}×{h}: dimensions must be multiples of {size}"
-    );
-    ensure!(
-        w.checked_mul(h).is_some_and(|n| n <= 2_097_152),
-        "PNG exceeds 2097152 pixels"
-    );
-    ensure!(
-        reader.info().animation_control.is_none(),
-        "provide a single atlas PNG, with frames arranged in tiles"
     );
     ensure!(
         w / size * (h / size) <= u16::MAX as usize,
         "too many logical tiles"
     );
-    let mut data = vec![0; reader.output_buffer_size()];
-    let info = reader.next_frame(&mut data)?;
-    ensure!(
-        info.bit_depth == BitDepth::Eight,
-        "PNG decoder must produce 8-bit channels"
-    );
-    let nc = info.color_type.samples();
     let mut colors = Vec::with_capacity(w * h);
     let mut hist = BTreeMap::new();
-    for (i, v) in data[..info.buffer_size()].chunks_exact(nc).enumerate() {
-        let (r, g, b, a) = match info.color_type {
-            ColorType::Grayscale => (v[0], v[0], v[0], 255),
-            ColorType::GrayscaleAlpha => (v[0], v[0], v[0], v[1]),
-            ColorType::Rgb => (v[0], v[1], v[2], 255),
-            ColorType::Rgba => (v[0], v[1], v[2], v[3]),
-            ColorType::Indexed => bail!("unexpanded indexed PNG"),
-        };
+    for (i, pixel) in image.pixels.chunks_exact(4).enumerate() {
+        let [r, g, b, a] = <[u8; 4]>::try_from(pixel).unwrap();
         ensure!(
             a == 0 || a == 255,
             "partial alpha at ({}, {}): Neo Geo expects opaque or transparent pixels",

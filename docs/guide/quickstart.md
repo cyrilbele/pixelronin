@@ -11,6 +11,10 @@ pixelronin play
 
 Use the arrow keys to move. Press Space, Z or Enter to start a round. Dodge the shurikens and collect the gold seals. P pauses, R resets the cartridge and Escape closes the window. On an SDL-compatible controller, use the D-pad or left stick, A and Start.
 
+## Open the integrated editor
+
+Run `pixelronin studio` inside the demo project or double-click **PixelRonin Studio.app** and choose **Open Project…**. **Code**, **Sprites** and **Audio** edit the same WDoc. **Build & Play** runs the saved game in the preview. **Manual** searches these guides offline. [Studio guide](studio.md)
+
 ## Edit the game in C
 
 Open `src/main.c`. In `update`, change the bonus for collecting a seal from `25` to `50`. Run `pixelronin build`. The CLI saves the edit in `game.wdoc`, compiles the C source into 68000 instructions and prints the path to the cartridge ZIP. `pixelronin play` opens the last successful build. Use `pixelronin save` to save edits before compiling.
