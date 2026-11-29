@@ -1,0 +1,320 @@
+{
+  "video_callback_offset_frames": 1,
+  "cartridge_sha256": "f334a97e53c8aa72ca66733d1aa2985bde06046469e5eb29bfcf729d6e246df3",
+  "mame_version": "0.289 (unknown)",
+  "neosd_sha256": "de083991dbb10764568e722ac8739c0bd62fd44c7915bc7758bdc4b44e4f3c59",
+  "native_ram": {
+    "16": {
+      "game_best": 0,
+      "game_scene": 0,
+      "game_score": 0,
+      "game_tick": 0,
+      "game_x": 227,
+      "game_y": 146
+    },
+    "49": {
+      "game_best": 0,
+      "game_scene": 1,
+      "game_score": 2,
+      "game_tick": 29,
+      "game_x": 144,
+      "game_y": 170
+    },
+    "90": {
+      "game_best": 0,
+      "game_scene": 1,
+      "game_score": 5,
+      "game_tick": 70,
+      "game_x": 42,
+      "game_y": 170
+    },
+    "142": {
+      "game_best": 0,
+      "game_scene": 1,
+      "game_score": 15,
+      "game_tick": 122,
+      "game_x": 117,
+      "game_y": 170
+    },
+    "239": {
+      "game_best": 0,
+      "game_scene": 1,
+      "game_score": 33,
+      "game_tick": 219,
+      "game_x": 117,
+      "game_y": 142
+    },
+    "400": {
+      "game_best": 50,
+      "game_scene": 2,
+      "game_score": 50,
+      "game_tick": 308,
+      "game_x": 117,
+      "game_y": 142
+    },
+    "430": {
+      "game_best": 50,
+      "game_scene": 1,
+      "game_score": 2,
+      "game_tick": 29,
+      "game_x": 144,
+      "game_y": 170
+    }
+  },
+  "aes": {
+    "ram": {
+      "16": {
+        "game_scene": 0,
+        "game_score": 0,
+        "game_best": 0,
+        "game_x": 227,
+        "game_y": 146,
+        "game_tick": 0
+      },
+      "49": {
+        "game_scene": 1,
+        "game_score": 2,
+        "game_best": 0,
+        "game_x": 144,
+        "game_y": 170,
+        "game_tick": 29
+      },
+      "90": {
+        "game_scene": 1,
+        "game_score": 5,
+        "game_best": 0,
+        "game_x": 42,
+        "game_y": 170,
+        "game_tick": 70
+      },
+      "142": {
+        "game_scene": 1,
+        "game_score": 15,
+        "game_best": 0,
+        "game_x": 117,
+        "game_y": 170,
+        "game_tick": 122
+      },
+      "239": {
+        "game_scene": 1,
+        "game_score": 33,
+        "game_best": 0,
+        "game_x": 117,
+        "game_y": 142,
+        "game_tick": 219
+      },
+      "400": {
+        "game_scene": 2,
+        "game_score": 50,
+        "game_best": 50,
+        "game_x": 117,
+        "game_y": 142,
+        "game_tick": 308
+      },
+      "430": {
+        "game_scene": 1,
+        "game_score": 2,
+        "game_best": 50,
+        "game_x": 144,
+        "game_y": 170,
+        "game_tick": 29
+      }
+    },
+    "audio_peak_i16": 9743,
+    "audio_rate": 48000,
+    "video": {
+      "16": {
+        "differing_pixels_after_palette_mapping": 0,
+        "distinct_colors": 15,
+        "mapped_colors": 15,
+        "max_channel_delta": 9,
+        "aligned_offset": 0,
+        "same_frame_mismatches": 0,
+        "next_frame_mismatches": 21
+      },
+      "49": {
+        "differing_pixels_after_palette_mapping": 0,
+        "distinct_colors": 15,
+        "mapped_colors": 15,
+        "max_channel_delta": 9,
+        "aligned_offset": 1,
+        "same_frame_mismatches": 113,
+        "next_frame_mismatches": 0
+      },
+      "90": {
+        "differing_pixels_after_palette_mapping": 0,
+        "distinct_colors": 15,
+        "mapped_colors": 15,
+        "max_channel_delta": 9,
+        "aligned_offset": 1,
+        "same_frame_mismatches": 315,
+        "next_frame_mismatches": 0
+      },
+      "142": {
+        "differing_pixels_after_palette_mapping": 0,
+        "distinct_colors": 15,
+        "mapped_colors": 15,
+        "max_channel_delta": 9,
+        "aligned_offset": 1,
+        "same_frame_mismatches": 543,
+        "next_frame_mismatches": 0
+      },
+      "239": {
+        "differing_pixels_after_palette_mapping": 0,
+        "distinct_colors": 15,
+        "mapped_colors": 15,
+        "max_channel_delta": 9,
+        "aligned_offset": 1,
+        "same_frame_mismatches": 411,
+        "next_frame_mismatches": 0
+      },
+      "400": {
+        "differing_pixels_after_palette_mapping": 0,
+        "distinct_colors": 15,
+        "mapped_colors": 15,
+        "max_channel_delta": 9,
+        "aligned_offset": 1,
+        "same_frame_mismatches": 0,
+        "next_frame_mismatches": 0
+      },
+      "430": {
+        "differing_pixels_after_palette_mapping": 0,
+        "distinct_colors": 15,
+        "mapped_colors": 15,
+        "max_channel_delta": 9,
+        "aligned_offset": 1,
+        "same_frame_mismatches": 113,
+        "next_frame_mismatches": 0
+      }
+    }
+  },
+  "neogeo": {
+    "ram": {
+      "16": {
+        "game_scene": 0,
+        "game_score": 0,
+        "game_best": 0,
+        "game_x": 227,
+        "game_y": 146,
+        "game_tick": 0
+      },
+      "49": {
+        "game_scene": 1,
+        "game_score": 2,
+        "game_best": 0,
+        "game_x": 144,
+        "game_y": 170,
+        "game_tick": 29
+      },
+      "90": {
+        "game_scene": 1,
+        "game_score": 5,
+        "game_best": 0,
+        "game_x": 42,
+        "game_y": 170,
+        "game_tick": 70
+      },
+      "142": {
+        "game_scene": 1,
+        "game_score": 15,
+        "game_best": 0,
+        "game_x": 117,
+        "game_y": 170,
+        "game_tick": 122
+      },
+      "239": {
+        "game_scene": 1,
+        "game_score": 33,
+        "game_best": 0,
+        "game_x": 117,
+        "game_y": 142,
+        "game_tick": 219
+      },
+      "400": {
+        "game_scene": 2,
+        "game_score": 50,
+        "game_best": 50,
+        "game_x": 117,
+        "game_y": 142,
+        "game_tick": 308
+      },
+      "430": {
+        "game_scene": 1,
+        "game_score": 2,
+        "game_best": 50,
+        "game_x": 144,
+        "game_y": 170,
+        "game_tick": 29
+      }
+    },
+    "audio_peak_i16": 9676,
+    "audio_rate": 48000,
+    "video": {
+      "16": {
+        "differing_pixels_after_palette_mapping": 0,
+        "distinct_colors": 15,
+        "mapped_colors": 15,
+        "max_channel_delta": 9,
+        "aligned_offset": 0,
+        "same_frame_mismatches": 0,
+        "next_frame_mismatches": 21
+      },
+      "49": {
+        "differing_pixels_after_palette_mapping": 0,
+        "distinct_colors": 15,
+        "mapped_colors": 15,
+        "max_channel_delta": 9,
+        "aligned_offset": 1,
+        "same_frame_mismatches": 113,
+        "next_frame_mismatches": 0
+      },
+      "90": {
+        "differing_pixels_after_palette_mapping": 0,
+        "distinct_colors": 15,
+        "mapped_colors": 15,
+        "max_channel_delta": 9,
+        "aligned_offset": 1,
+        "same_frame_mismatches": 315,
+        "next_frame_mismatches": 0
+      },
+      "142": {
+        "differing_pixels_after_palette_mapping": 0,
+        "distinct_colors": 15,
+        "mapped_colors": 15,
+        "max_channel_delta": 9,
+        "aligned_offset": 1,
+        "same_frame_mismatches": 543,
+        "next_frame_mismatches": 0
+      },
+      "239": {
+        "differing_pixels_after_palette_mapping": 0,
+        "distinct_colors": 15,
+        "mapped_colors": 15,
+        "max_channel_delta": 9,
+        "aligned_offset": 1,
+        "same_frame_mismatches": 411,
+        "next_frame_mismatches": 0
+      },
+      "400": {
+        "differing_pixels_after_palette_mapping": 0,
+        "distinct_colors": 15,
+        "mapped_colors": 15,
+        "max_channel_delta": 9,
+        "aligned_offset": 1,
+        "same_frame_mismatches": 0,
+        "next_frame_mismatches": 0
+      },
+      "430": {
+        "differing_pixels_after_palette_mapping": 0,
+        "distinct_colors": 15,
+        "mapped_colors": 15,
+        "max_channel_delta": 9,
+        "aligned_offset": 1,
+        "same_frame_mismatches": 113,
+        "next_frame_mismatches": 0
+      }
+    }
+  },
+  "status": "PASS",
+  "errors": []
+}

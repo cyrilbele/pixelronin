@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "events": [
+    {"frame":20,"buttons":16}, {"frame":21,"buttons":0},
+    {"frame":50,"buttons":4}, {"frame":84,"buttons":0},
+    {"frame":118,"buttons":8}, {"frame":143,"buttons":0},
+    {"frame":190,"buttons":1}, {"frame":204,"buttons":0},
+    {"frame":310,"buttons":16}, {"frame":311,"buttons":0},
+    {"frame":401,"buttons":16}, {"frame":402,"buttons":0}
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "mame": {
+    "ram_high": 18,
+    "ram_low": 52,
+    "ram_mirror": 42804,
+    "rom_first_word": 20037,
+    "ngh": 2457,
+    "rom_mirror": 20037,
+    "user_jump": 20217,
+    "palette_mirror": 4660,
+    "palette_high": 18,
+    "palette_low": 52,
+    "palette_write_high": 43947,
+    "palette_write_low": 52685,
+    "palette_second_bank": 19405,
+    "palette_first_bank": 52685,
+    "done": 51966
+  },
+  "pixelronin": {
+    "ram_high": 18,
+    "ram_low": 52,
+    "ram_mirror": 42804,
+    "rom_first_word": 20037,
+    "ngh": 2457,
+    "rom_mirror": 20037,
+    "user_jump": 20217,
+    "palette_mirror": 4660,
+    "palette_high": 18,
+    "palette_low": 52,
+    "palette_write_high": 43947,
+    "palette_write_low": 52685,
+    "palette_second_bank": 19405,
+    "palette_first_bank": 52685,
+    "done": 51966
+  }
+}

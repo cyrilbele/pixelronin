@@ -1,0 +1,114 @@
+name: PixelRonin SDK
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    runs-on: macos-26
+    timeout-minutes: 55
+    env:
+      WASI_SDK_PATH: ${{ github.workspace }}/.tools/wasi-sdk-25.0-arm64-macos
+      PIXELRONIN_TOOLCHAIN: ${{ github.workspace }}/.tools/embedded
+      CARGO_TERM_COLOR: always
+      HOMEBREW_NO_AUTO_UPDATE: 1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Set up development tools
+        run: |
+          test "$(uname -m)" = arm64
+          brew install cmake mame
+          rustup show active-toolchain
+          rustup component add llvm-tools-preview
+          python3 scripts/bootstrap-macos.py
+          python3 -m venv .tools/art-venv
+          .tools/art-venv/bin/python -m pip install Pillow==11.3.0
+          npm ci --prefix studio/editor --ignore-scripts --no-fund --no-audit
+          npm ci --prefix tests/browser --ignore-scripts --no-fund --no-audit
+          tests/browser/node_modules/.bin/playwright-core install chromium webkit
+      - name: Test Rust and C
+        run: |
+          mkdir -p .work/evidence
+          cargo fmt --all --check
+          cargo clippy --workspace --all-targets --locked -- -D warnings
+          cargo test --workspace --locked
+          cc -std=c11 -Wall -Wextra -Werror -pedantic -Isdk/include tests/host/sdk.c sdk/src/logic.c -o .work/sdk-test
+          .work/sdk-test
+          .tools/art-venv/bin/python scripts/draw-demo.py --out .work/art
+          cmp examples/ronin-dodge/assets/sprites.png .work/art/sprites.png
+          cmp examples/ronin-dodge/assets/fix.png .work/art/fix.png
+      - name: Enforce 80 percent product unit coverage
+        run: python3 scripts/check-unit-coverage.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: PixelRonin-unit-coverage
+          path: |
+            .work/unit-coverage/report.json
+            .work/unit-coverage/lcov.info
+          include-hidden-files: true
+          if-no-files-found: ignore
+      - name: Rebuild the kernel and SDK
+        run: |
+          sh scripts/build-kernel.sh
+          python3 scripts/notices.py --scope web --zip runtime/notices.zip
+          python3 scripts/cargo-build.py cli
+          python3 scripts/build-studio.py
+          python3 scripts/check-source-build.py --output .work/evidence/source-rebuild.json
+          target/release/pixelronin new .work/demo
+          target/release/pixelronin --project .work/demo build
+          target/release/pixelronin --project .work/demo web --out .work/player.html
+      - name: Verify the CLI and browser players
+        run: |
+          python3 scripts/check-cli.py --output .work/cli
+          .tools/art-venv/bin/python scripts/check-sprites.py --output .work/graphics
+          cp .work/graphics/sprites.json .work/evidence/sprites.json
+          node tests/browser/runner.mjs .work/player.html .work/browser chromium webkit
+          node tests/browser/studio.mjs "target/studio/PixelRonin Studio.app" .work/studio chromium webkit
+          node tests/browser/audio.mjs "target/studio/PixelRonin Studio.app" .work/audio-studio chromium webkit
+          cp .work/studio/chromium.json .work/evidence/studio-chromium.json
+          cp .work/studio/webkit.json .work/evidence/studio-webkit.json
+          cp .work/cli/cli.json .work/browser/chromium.json .work/browser/webkit.json .work/evidence/
+      - name: Compare cartridges with MAME and ngdevkit
+        run: |
+          mkdir -p .work/reference
+          tar xzf third_party/ngdevkit/ngdevkit-source.tar.gz -C .work/reference
+          romtool=$(find .work/reference -name romtool.py -print -quit)
+          .tools/art-venv/bin/python scripts/spike.py --output .work/spike
+          python3 scripts/bus-oracle.py --output .work/bus
+          .tools/art-venv/bin/python scripts/oracle.py --project .work/demo --output .work/oracle --romtool "$romtool"
+          .tools/art-venv/bin/python scripts/oracle.py --project .work/graphics/reopened --output .work/graphics-oracle --romtool "$romtool"
+          cp .work/graphics-oracle/result.json .work/evidence/graphics-oracle.json
+          python3 scripts/check-score.py --output .work/score
+          python3 scripts/check-composer.py --output .work/composer-oracle
+          cp .work/composer-oracle/voices.json .work/evidence/composer-voices.json
+          cp .work/score/score.json .work/evidence/
+          cp .work/spike/spike.json .work/oracle/result.json .work/bus/bus.json .work/evidence/
+      - name: Package and extract the SDK
+        run: |
+          python3 scripts/package.py --project .work/demo --evidence .work/evidence
+          python3 scripts/check-studio-macos.py --app "dist/PixelRonin-macOS-arm64/PixelRonin Studio.app" --output .work/native
+          cp .work/native/launch.json .work/evidence/studio-launch.json
+          cp .work/native/cli-launch.json .work/evidence/studio-cli-launch.json
+          cp .work/native/sdk-recovery.json .work/evidence/studio-sdk-recovery.json
+          cp .work/native/native.json .work/evidence/studio-native.json
+          target/release/pixelronin open ".work/native/Edited in Studio.wdoc" .work/studio-edited
+          target/release/pixelronin --project .work/studio-edited build
+          .tools/art-venv/bin/python scripts/check-ronin-animation.py --project .work/studio-edited --output .work/evidence/studio-animation.json
+          /usr/bin/sandbox-exec -p '(version 1) (allow default) (deny network*)' "$(command -v python3)" scripts/check-distribution.py dist/PixelRonin-macOS-arm64.tar.gz --check-network-denied --output .work/evidence/distribution.json
+          python3 scripts/toolchain-sources.py --out dist/PixelRonin-toolchain-sources.tar
+          python3 scripts/check-toolchain-sources.py --kit dist/PixelRonin-macOS-arm64 --sources dist/PixelRonin-toolchain-sources.tar --output .work/evidence/binutils.json
+          (cd dist && shasum -a 256 PixelRonin-macOS-arm64.tar.gz PixelRonin-toolchain-sources.tar > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: PixelRonin-macOS-arm64
+          path: |
+            dist/PixelRonin-macOS-arm64.tar.gz
+            dist/PixelRonin-toolchain-sources.tar
+            dist/SHA256SUMS
+            .work/evidence/*.json
+          include-hidden-files: true

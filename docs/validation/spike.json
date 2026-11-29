@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "mame": [
+    [
+      30,
+      29,
+      120
+    ],
+    [
+      120,
+      119,
+      135
+    ]
+  ],
+  "occupied_pixels": 192,
+  "box": [
+    135,
+    90,
+    150,
+    105
+  ],
+  "rgba_sha256": "ef220a53f406569c0f53ca67d22b897e7d14e6b874e140785dd69144a8a0ce8c",
+  "watchdog_resets": 0
+}

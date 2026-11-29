@@ -1,0 +1,880 @@
+{
+  "status": "PASS",
+  "product": "PixelRonin Studio 0.2.0",
+  "tested_on": {
+    "chip": "Apple M4 Pro",
+    "architecture": "arm64",
+    "macos": "26.6.2",
+    "build": "25G83"
+  },
+  "launch_services": {
+    "finished_launching": true,
+    "finder_project_opened": true,
+    "elapsed_seconds": 1.714048981666565,
+    "macho_uuid": "6322AE63-F034-3B38-9D33-C5F2C89E45FF"
+  },
+  "renamed_app_cli_launch": {
+    "launched_by": "embedded CLI",
+    "finished_launching": true,
+    "finder_project_opened": true,
+    "elapsed_seconds": 2.1470800638198853
+  },
+  "native_window": {
+    "code_reopened": true,
+    "atlas_reopened": true,
+    "score_reopened": true,
+    "manual_passage": true,
+    "focused_audio_field_saved": true,
+    "native_dirty_indicator_checked": true,
+    "peak": 0.095123291015625,
+    "first": {
+      "buffers": 66,
+      "bytes": 8126464,
+      "document_started_ms": 1795968229669.0002,
+      "error": "",
+      "frame": 74,
+      "instance": 1,
+      "peak": 0.095123291015625,
+      "status": "Playing",
+      "visibility": "visible"
+    },
+    "restored_window": {
+      "buffers_after": 169,
+      "buffers_before": 143,
+      "frame_after": 177,
+      "frame_before": 151,
+      "hidden_frame": 180,
+      "shown_frame": 201
+    },
+    "title_animation": {
+      "crown_variants": 1,
+      "first_frame": 76,
+      "frames_sampled": 11,
+      "last_frame": 116,
+      "scarf_poses": 2
+    },
+    "graphic_manual_passage": "pr_background_scroll_x",
+    "errors": []
+  },
+  "sdk_process_recovery": {
+    "status": "PASS",
+    "sdk_restarts": 2,
+    "draft_persisted": true,
+    "conflict_copy": true
+  },
+  "project_workflows": {
+    "chromium": {
+      "viewport": {
+        "width": 1250,
+        "height": 800
+      },
+      "hero_x": {
+        "title": 202,
+        "start": 144,
+        "after_keyboard_right": 153,
+        "after_virtual_pad_left": 150
+      },
+      "play": {
+        "frame": 55,
+        "buffers": 47,
+        "peak": 0.24365234375,
+        "oscillators": 0
+      },
+      "baseline": "442b691dcfd9bfce274a233dadc3fcdb0b1a0c62ab412e74d55d89ead5947a6b",
+      "code": "1d1bccdc2b16d70b15aebef6118e860e94f4120cc85f398784844f90c38b4341",
+      "art": "e613d84d65fc3b3eaae30ce3002aa1fa037d63f3e9a8ad00b29181eecdf40877",
+      "music": "a0719c28e4191116188a49f474f94d310106e7f4508164e3d38013ee963fd1da",
+      "reopened_all_assets": true,
+      "error_recovery": true,
+      "edit_during_save_preserved": true,
+      "external_conflict_fork_verified": true,
+      "repaired_invalid_score_and_atlas": true,
+      "shared_atlas_tile_sizes_verified": true,
+      "keyboard_sprite_editing": true,
+      "saved_focused_audio_field": true,
+      "cli_parity": true,
+      "named_graphics": {
+        "whole_frame": [
+          96,
+          48
+        ],
+        "background": [
+          320,
+          224
+        ],
+        "frame_edited": 3,
+        "frames": 4,
+        "fps": 12,
+        "independent_frames": true,
+        "custom_initial_animation": true,
+        "build_shortcut_preserved_frame": true,
+        "slider_playback": true,
+        "reserved_bg_rejected": true,
+        "undo_redo": true,
+        "wdoc_reopened": true,
+        "cli_read_and_export": true,
+        "cli_paint_visible_after_reload": true
+      },
+      "offline_requests": [],
+      "js_errors": [],
+      "exported_player": {
+        "version": "158.0.8127.38",
+        "browser_locale": "fr-FR",
+        "player_language": "en",
+        "tested_inputs": [
+          "keyboard",
+          "standard virtual gamepad",
+          "touch tap"
+        ],
+        "remote_requests": 0,
+        "audio_peak": 10921
+      }
+    },
+    "webkit": {
+      "viewport": {
+        "width": 780,
+        "height": 532
+      },
+      "hero_x": {
+        "title": 202,
+        "start": 144,
+        "after_keyboard_right": 153,
+        "after_virtual_pad_left": 150
+      },
+      "play": {
+        "frame": 43,
+        "buffers": 27,
+        "peak": 0.31976318359375,
+        "oscillators": 0
+      },
+      "baseline": "442b691dcfd9bfce274a233dadc3fcdb0b1a0c62ab412e74d55d89ead5947a6b",
+      "code": "1d1bccdc2b16d70b15aebef6118e860e94f4120cc85f398784844f90c38b4341",
+      "art": "e613d84d65fc3b3eaae30ce3002aa1fa037d63f3e9a8ad00b29181eecdf40877",
+      "music": "a0719c28e4191116188a49f474f94d310106e7f4508164e3d38013ee963fd1da",
+      "reopened_all_assets": true,
+      "error_recovery": true,
+      "edit_during_save_preserved": true,
+      "external_conflict_fork_verified": true,
+      "repaired_invalid_score_and_atlas": true,
+      "shared_atlas_tile_sizes_verified": true,
+      "keyboard_sprite_editing": true,
+      "saved_focused_audio_field": true,
+      "cli_parity": true,
+      "named_graphics": {
+        "whole_frame": [
+          96,
+          48
+        ],
+        "background": [
+          320,
+          224
+        ],
+        "frame_edited": 3,
+        "frames": 4,
+        "fps": 12,
+        "independent_frames": true,
+        "custom_initial_animation": true,
+        "build_shortcut_preserved_frame": true,
+        "slider_playback": true,
+        "reserved_bg_rejected": true,
+        "undo_redo": true,
+        "wdoc_reopened": true,
+        "cli_read_and_export": true,
+        "cli_paint_visible_after_reload": true
+      },
+      "offline_requests": [],
+      "js_errors": [],
+      "exported_player": {
+        "version": "26.4",
+        "browser_locale": "fr-FR",
+        "player_language": "en",
+        "tested_inputs": [
+          "keyboard",
+          "standard virtual gamepad",
+          "touch tap"
+        ],
+        "remote_requests": 0,
+        "audio_peak": 10921
+      }
+    }
+  },
+  "earlier_native_walkthrough": {
+    "scope": "The earlier atlas-flip test reproduced the reported hat defect. The repairs and current comparison are recorded below.",
+    "code": {
+      "start_x_before": 144,
+      "start_x_after": 156
+    },
+    "sprite": {
+      "atlas_width": 320,
+      "atlas_height": 256,
+      "tile": 280,
+      "horizontal_flip_verified": true,
+      "pixels_changed": 116,
+      "pixels_changed_outside_edit": 0
+    },
+    "audio": {
+      "tempo_bpm": 141,
+      "voice_b_step_1_midi": 65,
+      "start_effect_decay_ms": 235
+    },
+    "cancel_close_preserved_edits": true,
+    "native_quit_with_save": true,
+    "recent_project_reopened_after_app_exit": true,
+    "manual_search_query": "music_enabled"
+  },
+  "ronin_animation": {
+    "verified_native_edited_project": {
+      "status": "PASS",
+      "cartridge_sha256": "9f3e1998222d998ce83b9042fa4e52d78101f5f5e3c81bdff93d69fa73a8da7b",
+      "scenes": {
+        "title": {
+          "frames": [
+            120,
+            135
+          ],
+          "crown_variants": 1,
+          "max_differing_gold_hat_pixels": 0,
+          "frames_per_scarf_pose": [
+            8,
+            8
+          ],
+          "passed": true
+        },
+        "gameplay": {
+          "frames": [
+            24,
+            39
+          ],
+          "crown_variants": 1,
+          "max_differing_gold_hat_pixels": 0,
+          "frames_per_scarf_pose": [
+            8,
+            8
+          ],
+          "passed": true
+        }
+      }
+    },
+    "repairs": [
+      {
+        "project": "Studio Window Playtest.wdoc",
+        "changed_pixels": 116,
+        "other_files_unchanged": true,
+        "cartridge_sha256": "b7c2f19ec89209bcc89ae6dbb1bd1c9f2956b699420e0eba513e297c3de7f406"
+      },
+      {
+        "project": "Edited in Studio.wdoc",
+        "changed_pixels": 116,
+        "other_files_unchanged": true,
+        "cartridge_sha256": "69644300d42dc9c0143dd4dbeb5a4da0dbba5579854ea54a5b433b9b64941593"
+      }
+    ],
+    "repaired_playtest": {
+      "status": "PASS",
+      "cartridge_sha256": "b7c2f19ec89209bcc89ae6dbb1bd1c9f2956b699420e0eba513e297c3de7f406",
+      "scenes": {
+        "title": {
+          "frames": [
+            120,
+            135
+          ],
+          "crown_variants": 1,
+          "max_differing_gold_hat_pixels": 0,
+          "frames_per_scarf_pose": [
+            8,
+            8
+          ],
+          "passed": true
+        },
+        "gameplay": {
+          "frames": [
+            24,
+            39
+          ],
+          "crown_variants": 1,
+          "max_differing_gold_hat_pixels": 0,
+          "frames_per_scarf_pose": [
+            8,
+            8
+          ],
+          "passed": true
+        }
+      }
+    },
+    "repaired_native_test": {
+      "status": "PASS",
+      "cartridge_sha256": "69644300d42dc9c0143dd4dbeb5a4da0dbba5579854ea54a5b433b9b64941593",
+      "scenes": {
+        "title": {
+          "frames": [
+            120,
+            135
+          ],
+          "crown_variants": 1,
+          "max_differing_gold_hat_pixels": 0,
+          "frames_per_scarf_pose": [
+            8,
+            8
+          ],
+          "passed": true
+        },
+        "gameplay": {
+          "frames": [
+            24,
+            39
+          ],
+          "crown_variants": 1,
+          "max_differing_gold_hat_pixels": 0,
+          "frames_per_scarf_pose": [
+            8,
+            8
+          ],
+          "passed": true
+        }
+      }
+    },
+    "shipped_hero": {
+      "status": "PASS",
+      "cartridge_sha256": "f334a97e53c8aa72ca66733d1aa2985bde06046469e5eb29bfcf729d6e246df3",
+      "scenes": {
+        "title": {
+          "frames": [
+            120,
+            135
+          ],
+          "crown_variants": 1,
+          "max_differing_gold_hat_pixels": 0,
+          "frames_per_scarf_pose": [
+            8,
+            8
+          ],
+          "passed": true
+        },
+        "gameplay": {
+          "frames": [
+            24,
+            39
+          ],
+          "crown_variants": 1,
+          "max_differing_gold_hat_pixels": 0,
+          "frames_per_scarf_pose": [
+            8,
+            8
+          ],
+          "passed": true
+        }
+      }
+    },
+    "broken_control": {
+      "status": "FAIL",
+      "cartridge_sha256": "53d37ef296f50f365577f89d007ad4dfbc326eaca9a1c0148793918611e51bc1",
+      "scenes": {
+        "title": {
+          "frames": [
+            120,
+            135
+          ],
+          "crown_variants": 2,
+          "max_differing_gold_hat_pixels": 62,
+          "frames_per_scarf_pose": [
+            8,
+            8
+          ],
+          "passed": false
+        },
+        "gameplay": {
+          "frames": [
+            24,
+            39
+          ],
+          "crown_variants": 2,
+          "max_differing_gold_hat_pixels": 62,
+          "frames_per_scarf_pose": [
+            8,
+            8
+          ],
+          "passed": false
+        }
+      }
+    }
+  },
+  "independent_native_edit": {
+    "cartridge_sha256": "9f3e1998222d998ce83b9042fa4e52d78101f5f5e3c81bdff93d69fa73a8da7b",
+    "mame_version": "0.289 (unknown)",
+    "neosd_sha256": "13b754d048cc8fa67636a9ae2d27582363b80ae52db9af250cb526e84a9a159a",
+    "video_callback_offset_frames": 1,
+    "systems": {
+      "AES": {
+        "replay_frames": [
+          16,
+          49,
+          90,
+          142,
+          239,
+          400,
+          430
+        ],
+        "matched_ram_symbols": [
+          "game_scene",
+          "game_score",
+          "game_best",
+          "game_x",
+          "game_y",
+          "game_tick"
+        ],
+        "maximum_differing_pixels_after_video_alignment": 0,
+        "audio_peak_i16": 12168
+      },
+      "MVS": {
+        "replay_frames": [
+          16,
+          49,
+          90,
+          142,
+          239,
+          400,
+          430
+        ],
+        "matched_ram_symbols": [
+          "game_scene",
+          "game_score",
+          "game_best",
+          "game_x",
+          "game_y",
+          "game_tick"
+        ],
+        "maximum_differing_pixels_after_video_alignment": 0,
+        "audio_peak_i16": 12234
+      }
+    }
+  },
+  "named_sprites": {
+    "cli_and_complete_frame_renders": {
+      "status": "PASS",
+      "frame_size": [
+        128,
+        64
+      ],
+      "hardware_columns": 8,
+      "row_tiles": 4,
+      "preview_fps": 10,
+      "apng_frames": 2,
+      "full_width_wrapping_row": true,
+      "sampled_rgba": [
+        208,
+        192,
+        120,
+        255
+      ],
+      "cli_play_fps": 10,
+      "negative_inputs_preserved_revision": true,
+      "wdoc_round_trip": true,
+      "rendered": [
+        {
+          "frame": 40,
+          "phase": 0,
+          "sprite_bounds": [
+            72,
+            76,
+            200,
+            140
+          ],
+          "background_mark_x": 64,
+          "background_offset": 0,
+          "near_window": [
+            231,
+            150,
+            93
+          ],
+          "rgba_sha256": "5d42d454361ab6712e5c5b2399eeb9a3035d00a757152c551a9fecf7c8e56c15"
+        },
+        {
+          "frame": 69,
+          "phase": 1,
+          "sprite_bounds": [
+            72,
+            76,
+            200,
+            140
+          ],
+          "background_mark_x": 71,
+          "background_offset": -7,
+          "near_window": [
+            61,
+            158,
+            117
+          ],
+          "rgba_sha256": "3b62dcf85868926c006544d6f1a5c541eb7e8de71306f1125cd972d09274268c"
+        },
+        {
+          "frame": 100,
+          "phase": 2,
+          "sprite_bounds": [
+            72,
+            76,
+            136,
+            108
+          ],
+          "background_mark_x": 48,
+          "background_offset": 16,
+          "near_window": [
+            231,
+            150,
+            93
+          ],
+          "rgba_sha256": "90daa3a4c78d4f5d06651297e719518aca490cdefb6e26c8f5ab477da2c03b6a"
+        },
+        {
+          "frame": 130,
+          "phase": 3,
+          "sprite_bounds": [
+            72,
+            76,
+            136,
+            108
+          ],
+          "background_mark_x": 53,
+          "background_offset": 331,
+          "near_window": [
+            61,
+            158,
+            117
+          ],
+          "rgba_sha256": "4c7d239af72f805d401ab8aa1d1e669a07f9657a977e640482d34c9ed33a082a"
+        }
+      ],
+      "cartridge_sha256": "04c33d217a885f27ec444d888a00c4eab766249072004d512912d5ec180a33f9"
+    },
+    "terminal_playback": {
+      "status": "PASS",
+      "terminal": "pseudo-terminal",
+      "cycling_frames": [
+        1,
+        2,
+        3,
+        4,
+        1,
+        2,
+        3,
+        4
+      ],
+      "fps": 10,
+      "truecolor_foreground_and_background": true,
+      "elapsed_seconds": 0.885,
+      "output_bytes": 284414,
+      "output_sha256": "831f2066fe558c54053aaa42ec234fd4ac0bdb64b43cdb44105a4fa0fdd17639"
+    },
+    "boundary_cases": {
+      "status": "PASS",
+      "maximum_canvas": [
+        512,
+        512
+      ],
+      "maximum_canvas_frames_exercised": 8,
+      "pixel_budget_per_clip": 2097152,
+      "smallest_canvas": [
+        16,
+        16
+      ],
+      "longest_clip_exercised": 128,
+      "fps_range": [
+        1,
+        60
+      ],
+      "bottom_right_pixels_preserved": true,
+      "out_of_range_edits_preserved_revision": true,
+      "compiled_descriptors_verified": true
+    },
+    "independent_replay": {
+      "cartridge_sha256": "04c33d217a885f27ec444d888a00c4eab766249072004d512912d5ec180a33f9",
+      "mame_version": "0.289 (unknown)",
+      "neosd_sha256": "ebe4077dd28f3b66ddc72e2f40f622d54491ee89b855a7f2d38534e5dd8f434f",
+      "video_callback_offset_frames": 1,
+      "systems": {
+        "AES": {
+          "replay_frames": [
+            16,
+            49,
+            90,
+            142,
+            239,
+            400,
+            430
+          ],
+          "matched_ram_symbols": [
+            "game_scene",
+            "game_score",
+            "game_best",
+            "game_x",
+            "game_y",
+            "game_tick"
+          ],
+          "maximum_differing_pixels_after_video_alignment": 0,
+          "audio_peak_i16": 9760
+        },
+        "MVS": {
+          "replay_frames": [
+            16,
+            49,
+            90,
+            142,
+            239,
+            400,
+            430
+          ],
+          "matched_ram_symbols": [
+            "game_scene",
+            "game_score",
+            "game_best",
+            "game_x",
+            "game_y",
+            "game_tick"
+          ],
+          "maximum_differing_pixels_after_video_alignment": 0,
+          "audio_peak_i16": 9499
+        }
+      }
+    }
+  },
+  "caravan_pass": {
+    "example_wdoc_sha256": "bbe8495db3ac9c0a96aad6197f187cbf964725139f19e6c8bd6b27fa57044f6f",
+    "cartridge_sha256": "42a8a9edc3fc15815543b0be29fbc301c334baa2b8aefc2e345659676e28cd1e",
+    "hardware": {
+      "frames": 430,
+      "max_sprite_columns_per_line": 50,
+      "max_enabled_sprite_columns": 50
+    },
+    "findings": [],
+    "recording": {
+      "status": "PASS",
+      "rendered_images": 35,
+      "first_emulated_frame": 10,
+      "last_emulated_frame": 180,
+      "emulated_frames_per_capture": 5,
+      "width": 320,
+      "height": 224,
+      "poses_seen": 4,
+      "sizes_seen": 2,
+      "player_x_bounds": [
+        92,
+        133
+      ],
+      "cartridge_sha256": "42a8a9edc3fc15815543b0be29fbc301c334baa2b8aefc2e345659676e28cd1e"
+    },
+    "native_starter_dialog": {
+      "selected": "Caravan Pass",
+      "output_name": "My Caravan.wdoc",
+      "checked_upstream": "valid",
+      "slider_observations": [
+        1,
+        2,
+        3,
+        4,
+        1,
+        2,
+        3
+      ],
+      "build_play_observed": true,
+      "cartridge_sha256": "92e1e49ba1a3194b6de7ab3c74961202aadb182da95b9eb8608837a75778cf58"
+    }
+  },
+  "independent_score_measurements": {
+    "mame_version": "0.289 (unknown)",
+    "pattern": {
+      "cartridge_sha256": "32c6c64d7ed094506e751056454f0e420373c675bdde364937036fab121f3dc4",
+      "portable_kernel": {
+        "tempo_bpm": 120.001,
+        "pitches_hz": [
+          440.182,
+          880.229,
+          220.091
+        ],
+        "rest_seconds": [
+          0.4995,
+          0.4955,
+          0.4995
+        ]
+      },
+      "neogeo": {
+        "tempo_bpm": 120.0,
+        "pitches_hz": [
+          440.134,
+          880.423,
+          220.067
+        ],
+        "rest_seconds": [
+          0.496,
+          0.496,
+          0.496
+        ]
+      },
+      "aes": {
+        "tempo_bpm": 120.0,
+        "pitches_hz": [
+          440.129,
+          880.349,
+          220.062
+        ],
+        "rest_seconds": [
+          0.496,
+          0.496,
+          0.496
+        ]
+      }
+    },
+    "commands": {
+      "cartridge_sha256": "13d601bc63fc573d3e32cc26241e95461d69aa817a67467cda5158702b092738",
+      "portable_kernel": {
+        "voice_c_and_effect_hz": [
+          220.072,
+          439.757,
+          657.9,
+          880.142
+        ],
+        "music_seconds": 1.3546,
+        "effect_seconds": [
+          0.02,
+          0.1838,
+          0.6513
+        ]
+      },
+      "neogeo": {
+        "voice_c_and_effect_hz": [
+          220.296,
+          437.69,
+          657.698,
+          880.297
+        ],
+        "music_seconds": 1.356,
+        "effect_seconds": [
+          0.02,
+          0.184,
+          0.648
+        ]
+      },
+      "aes": {
+        "voice_c_and_effect_hz": [
+          220.065,
+          443.077,
+          660.33,
+          881.288
+        ],
+        "music_seconds": 1.352,
+        "effect_seconds": [
+          0.024,
+          0.184,
+          0.652
+        ]
+      }
+    },
+    "status": "PASS"
+  },
+  "wdoc_validation": {
+    "upstream_revision": "ece3013b202cd9b74062fc3aec5ecbcd9dc7db9b",
+    "documents": [
+      {
+        "file": "Ronin-Dodge.wdoc",
+        "validation": "valid"
+      },
+      {
+        "file": "Caravan-Pass.wdoc",
+        "validation": "valid"
+      },
+      {
+        "file": "Edited in Studio.wdoc",
+        "validation": "valid"
+      },
+      {
+        "file": "Graphics.wdoc",
+        "validation": "valid"
+      },
+      {
+        "file": "My Caravan.wdoc",
+        "validation": "valid"
+      },
+      {
+        "file": "Studio Window Playtest.wdoc",
+        "validation": "valid"
+      },
+      {
+        "file": "Edited in Studio.wdoc",
+        "validation": "valid"
+      },
+      {
+        "file": "Recovered draft.wdoc",
+        "validation": "valid"
+      },
+      {
+        "file": "migrated.wdoc",
+        "validation": "valid"
+      }
+    ]
+  },
+  "cli": {
+    "cli_locale_tested": "fr_FR.UTF-8",
+    "output_language": "en",
+    "rom_sha256": "f334a97e53c8aa72ca66733d1aa2985bde06046469e5eb29bfcf729d6e246df3",
+    "compared_artifacts": 8,
+    "golden_frames": 6
+  },
+  "offline_source_rebuild": {
+    "status": "PASS",
+    "artifact_sha256": {
+      "runtime/pixelronin.wasm": {
+        "reference": "7ac03af08934192153d59d3eb69664a6419db0e59cbd2fd792d69c7c25130238",
+        "rebuild": "7ac03af08934192153d59d3eb69664a6419db0e59cbd2fd792d69c7c25130238"
+      },
+      "target/release/pixelronin": {
+        "reference": "0613fede61d28b7083b48a78f3f62c53bc9700e7d7900a1936f9f3aed0f35794",
+        "rebuild": "0613fede61d28b7083b48a78f3f62c53bc9700e7d7900a1936f9f3aed0f35794"
+      },
+      "target/studio/PixelRonin Studio.app/Contents/MacOS/PixelRoninStudio": {
+        "reference": "d412729b2ffc563a70f89f900b494185f0e846140550039bb4c678c658e9ec20",
+        "rebuild": "d412729b2ffc563a70f89f900b494185f0e846140550039bb4c678c658e9ec20"
+      },
+      "target/studio/PixelRonin Studio.app/Contents/_CodeSignature/CodeResources": {
+        "reference": "01928b1b515860ef07838c195326dd77270ab87dfeeb16278c9cf195a9a22db3",
+        "rebuild": "01928b1b515860ef07838c195326dd77270ab87dfeeb16278c9cf195a9a22db3"
+      }
+    },
+    "cargo_offline": true,
+    "studio_files_compared": 60,
+    "studio_files_differing": []
+  },
+  "compiler_source_rebuild": {
+    "native_target_cpu": "apple-m1",
+    "assembler_target": "m68k-neogeo-elf",
+    "rebuilt_tools": [
+      "as",
+      "cc1",
+      "gcc",
+      "ld",
+      "nm",
+      "objcopy",
+      "sdasz80",
+      "sdldz80",
+      "size"
+    ],
+    "source_companion_sha256": "971507176a2d518482dbcc272d166736774ef3618d9179ab97b0b915d0c53f2f",
+    "cartridge_sha256": "f334a97e53c8aa72ca66733d1aa2985bde06046469e5eb29bfcf729d6e246df3",
+    "score_cartridge_sha256": "d98fe9411d6f35ee280d2f143b24d038e14283a181b95d4c6f10505fdce54764"
+  },
+  "isolated_distribution": {
+    "offline_path": "/usr/bin:/bin",
+    "pages": 15,
+    "macho_signatures_verified": 17,
+    "macho_architectures": [
+      "arm64"
+    ],
+    "kit_minimum_macos": "26.0",
+    "network_denial_verified": true,
+    "studio_bundle_signature_verified": true,
+    "relocated_app_built_cartridge_offline": true,
+    "standalone_manual_pages_verified": 15,
+    "manual_c_example_built": true,
+    "cart_sha256": "f334a97e53c8aa72ca66733d1aa2985bde06046469e5eb29bfcf729d6e246df3",
+    "neo_sha256": "de083991dbb10764568e722ac8739c0bd62fd44c7915bc7758bdc4b44e4f3c59",
+    "standalone_caravan_template": true,
+    "offline_named_graphics": true
+  }
+}

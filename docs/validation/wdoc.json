@@ -1,0 +1,33 @@
+{
+  "validator_revision": "ece3013b202cd9b74062fc3aec5ecbcd9dc7db9b",
+  "documents": [
+    {
+      "file": "game.wdoc",
+      "format": "valid",
+      "verdict": "valid",
+      "checks": [],
+      "sha256": "242f5c88fb6ab0f8ec7640a4157acc86e422b3bc8222380a078f94d367a71923"
+    },
+    {
+      "file": "revised.wdoc",
+      "format": "valid",
+      "verdict": "valid",
+      "checks": [],
+      "sha256": "b8ae8ec2274b9184b9fd257e4e5ed8f3449182428cd0dd8c0a3dad2bf1436930"
+    },
+    {
+      "file": "restored.wdoc",
+      "format": "valid",
+      "verdict": "valid",
+      "checks": [],
+      "sha256": "6720491088a0c0a0bb6a104dcc54363ce6357704a220fb8b116682591c417223"
+    },
+    {
+      "file": "migrated.wdoc",
+      "format": "valid",
+      "verdict": "valid",
+      "checks": [],
+      "sha256": "fc7eafbb6e909aa46d00305af8f2ea1bd3da93155b8b8ee6f95ed1524f440c8b"
+    }
+  ]
+}

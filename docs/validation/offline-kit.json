@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "offline_path": "/usr/bin:/bin",
+  "pages": 13,
+  "macho_signatures_verified": 16,
+  "macho_architectures": [
+    "arm64"
+  ],
+  "macho_minimum_macos": {
+    "bin/pixelronin": "11.0",
+    "toolchain/bin/as": "26.0",
+    "toolchain/bin/cc1": "26.0",
+    "toolchain/bin/gcc": "26.0",
+    "toolchain/bin/ld": "26.0",
+    "toolchain/bin/nm": "26.0",
+    "toolchain/bin/objcopy": "26.0",
+    "toolchain/bin/sdasz80": "26.0",
+    "toolchain/bin/sdldz80": "26.0",
+    "toolchain/bin/size": "26.0",
+    "toolchain/dylibs/libgmp.10.dylib": "15.0",
+    "toolchain/dylibs/libintl.8.dylib": "15.0",
+    "toolchain/dylibs/libisl.23.dylib": "15.0",
+    "toolchain/dylibs/libmpc.3.dylib": "15.0",
+    "toolchain/dylibs/libmpfr.6.dylib": "15.0",
+    "toolchain/dylibs/libzstd.1.dylib": "26.0"
+  },
+  "kit_minimum_macos": "26.0",
+  "network_denial_verified": true,
+  "cli_sha256": "0c3b11c05285eb7492547c416ddaa63b1c81cdb742b0b250a66dba6e7635757e",
+  "local_document_links": 52,
+  "manual_c_example_built": true,
+  "standalone_read_and_render": true,
+  "standalone_manual_pages_verified": 13,
+  "cart_sha256": "f334a97e53c8aa72ca66733d1aa2985bde06046469e5eb29bfcf729d6e246df3",
+  "kernel_sha256": "768f878ab60e68dbe5fa26294941e7026d6a64cbf62cc18565edc3bd6726da98",
+  "neo_sha256": "de083991dbb10764568e722ac8739c0bd62fd44c7915bc7758bdc4b44e4f3c59",
+  "relinked_p1_sha256": "ffa708c48afd5f4371f7b3fac5f62d9d7f2e71d034570b9d044a243252f22168",
+  "web_sha256": "b279756fa4ffb8c792ccf8f1848ffcc5b3d91fd81c902f8faf38fd8c34844ea3",
+  "frame90_rgba_sha256": "c82d799cacaf9e2e84fed6de5dbdcdf522b6dfda39f88ad5e0c10c29412cf93a",
+  "cache_hit_on_second_build": true
+}

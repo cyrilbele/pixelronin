@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "measured_on": "2026-11-29",
+  "host": "macOS 26.6.2, Apple M4 Pro",
+  "metric": "executable source lines",
+  "minimum_percent": 80,
+  "command": "python3 scripts/check-unit-coverage.py",
+  "scope": "First-party runtime and editor sources, including the cartridge SDK, bundled games, sound drivers and relink helper. End-to-end checks are measured separately.",
+  "before": {
+    "revision": "8bd8f5bd24a745d293b2ae1fd949eebf23018a0e",
+    "source_sha256": "0c936e3148c64865db09475010cb50acaf5eb18dfc88840f372ab160d8389233",
+    "total": {
+      "covered": 2429,
+      "executable": 10751,
+      "percent": 22.59
+    },
+    "groups": {
+      "Rust CLI, SDK and cartridge runtime": {
+        "covered": 2392,
+        "executable": 5578,
+        "percent": 42.88
+      },
+      "Studio and browser player (JavaScript)": {
+        "covered": 0,
+        "executable": 3692,
+        "percent": 0.0
+      },
+      "Native Mac Studio (Swift)": {
+        "covered": 0,
+        "executable": 461,
+        "percent": 0.0
+      },
+      "Cartridge SDK and board adapter (C)": {
+        "covered": 37,
+        "executable": 311,
+        "percent": 11.9
+      },
+      "Sound drivers (Z80)": {
+        "covered": 0,
+        "executable": 591,
+        "percent": 0.0
+      },
+      "Bundled games (C)": {
+        "covered": 0,
+        "executable": 111,
+        "percent": 0.0
+      },
+      "Cartridge relink helper (shell)": {
+        "covered": 0,
+        "executable": 7,
+        "percent": 0.0
+      }
+    }
+  },
+  "after": {
+    "passed": true,
+    "source_sha256": "935f1919adbdc2d16a38e97b8655a88e85583ed949382c04465c1728a679e1da",
+    "total": {
+      "covered": 9343,
+      "executable": 10808,
+      "percent": 86.45
+    },
+    "groups": {
+      "Rust CLI, SDK and cartridge runtime": {
+        "covered": 4710,
+        "executable": 5620,
+        "percent": 83.81
+      },
+      "Studio and browser player (JavaScript)": {
+        "covered": 3226,
+        "executable": 3692,
+        "percent": 87.38
+      },
+      "Native Mac Studio (Swift)": {
+        "covered": 386,
+        "executable": 471,
+        "percent": 81.95
+      },
+      "Cartridge SDK and board adapter (C)": {
+        "covered": 316,
+        "executable": 316,
+        "percent": 100.0
+      },
+      "Sound drivers (Z80)": {
+        "covered": 587,
+        "executable": 591,
+        "percent": 99.32
+      },
+      "Bundled games (C)": {
+        "covered": 111,
+        "executable": 111,
+        "percent": 100.0
+      },
+      "Cartridge relink helper (shell)": {
+        "covered": 7,
+        "executable": 7,
+        "percent": 100.0
+      }
+    }
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "cartridge": "33eebb570d98593c56567be5651aa988a71c95a3110e06e8c3852027c1d3f710",
+  "portable": {
+    "FM1": {
+      "hz": 440.92,
+      "left_rms": 1658,
+      "right_rms": 0
+    },
+    "FM2": {
+      "hz": 440.92,
+      "left_rms": 0,
+      "right_rms": 1652
+    },
+    "FM3": {
+      "hz": 440.92,
+      "left_rms": 1665,
+      "right_rms": 0
+    },
+    "FM4": {
+      "hz": 440.92,
+      "left_rms": 0,
+      "right_rms": 1660
+    },
+    "SSG1": {
+      "hz": 440.92,
+      "left_rms": 5644,
+      "right_rms": 5644
+    },
+    "SSG2": {
+      "hz": 440.92,
+      "left_rms": 5644,
+      "right_rms": 5644
+    },
+    "SSG3": {
+      "hz": 440.92,
+      "left_rms": 5632,
+      "right_rms": 5632
+    },
+    "A1": {
+      "hz": 330.69,
+      "left_rms": 0,
+      "right_rms": 5304
+    },
+    "A2": {
+      "hz": 330.69,
+      "left_rms": 5298,
+      "right_rms": 0
+    },
+    "A3": {
+      "hz": 330.69,
+      "left_rms": 0,
+      "right_rms": 5305
+    },
+    "A4": {
+      "hz": 330.69,
+      "left_rms": 5302,
+      "right_rms": 0
+    },
+    "A5": {
+      "hz": 330.69,
+      "left_rms": 0,
+      "right_rms": 5298
+    },
+    "A6": {
+      "hz": 330.69,
+      "left_rms": 5305,
+      "right_rms": 0
+    },
+    "B1": {
+      "hz": 661.38,
+      "left_rms": 0,
+      "right_rms": 6347
+    }
+  },
+  "neogeo": {
+    "FM1": {
+      "hz": 440.37,
+      "left_rms": 1626,
+      "right_rms": 0
+    },
+    "FM2": {
+      "hz": 440.37,
+      "left_rms": 0,
+      "right_rms": 1618
+    },
+    "FM3": {
+      "hz": 440.37,
+      "left_rms": 1635,
+      "right_rms": 0
+    },
+    "FM4": {
+      "hz": 440.37,
+      "left_rms": 0,
+      "right_rms": 1628
+    },
+    "SSG1": {
+      "hz": 440.37,
+      "left_rms": 4717,
+      "right_rms": 4717
+    },
+    "SSG2": {
+      "hz": 440.37,
+      "left_rms": 4701,
+      "right_rms": 4701
+    },
+    "SSG3": {
+      "hz": 440.37,
+      "left_rms": 4717,
+      "right_rms": 4717
+    },
+    "A1": {
+      "hz": 331.03,
+      "left_rms": 0,
+      "right_rms": 5191
+    },
+    "A2": {
+      "hz": 331.03,
+      "left_rms": 5195,
+      "right_rms": 0
+    },
+    "A3": {
+      "hz": 331.03,
+      "left_rms": 0,
+      "right_rms": 5193
+    },
+    "A4": {
+      "hz": 331.03,
+      "left_rms": 5187,
+      "right_rms": 0
+    },
+    "A5": {
+      "hz": 331.03,
+      "left_rms": 0,
+      "right_rms": 5195
+    },
+    "A6": {
+      "hz": 331.03,
+      "left_rms": 5192,
+      "right_rms": 0
+    },
+    "B1": {
+      "hz": 657.53,
+      "left_rms": 0,
+      "right_rms": 6205
+    }
+  },
+  "aes": {
+    "FM1": {
+      "hz": 440.37,
+      "left_rms": 1626,
+      "right_rms": 0
+    },
+    "FM2": {
+      "hz": 440.37,
+      "left_rms": 0,
+      "right_rms": 1622
+    },
+    "FM3": {
+      "hz": 440.37,
+      "left_rms": 1635,
+      "right_rms": 0
+    },
+    "FM4": {
+      "hz": 440.37,
+      "left_rms": 0,
+      "right_rms": 1628
+    },
+    "SSG1": {
+      "hz": 440.37,
+      "left_rms": 4701,
+      "right_rms": 4701
+    },
+    "SSG2": {
+      "hz": 440.37,
+      "left_rms": 4701,
+      "right_rms": 4701
+    },
+    "SSG3": {
+      "hz": 440.37,
+      "left_rms": 4717,
+      "right_rms": 4717
+    },
+    "A1": {
+      "hz": 331.03,
+      "left_rms": 0,
+      "right_rms": 5190
+    },
+    "A2": {
+      "hz": 331.03,
+      "left_rms": 5188,
+      "right_rms": 0
+    },
+    "A3": {
+      "hz": 331.03,
+      "left_rms": 0,
+      "right_rms": 5181
+    },
+    "A4": {
+      "hz": 331.03,
+      "left_rms": 5195,
+      "right_rms": 0
+    },
+    "A5": {
+      "hz": 331.03,
+      "left_rms": 0,
+      "right_rms": 5184
+    },
+    "A6": {
+      "hz": 331.03,
+      "left_rms": 5179,
+      "right_rms": 0
+    },
+    "B1": {
+      "hz": 657.53,
+      "left_rms": 0,
+      "right_rms": 6204
+    }
+  },
+  "mix": {
+    "cartridge": "1852a3115061bdd903886fa66d14c3cb448685d88f7082f1b1d080ab0f68c636",
+    "portable": {
+      "protected_high": 1901,
+      "refused_low": 14,
+      "accepted_low": 2330,
+      "music_during_effect": 1446,
+      "single": 2396,
+      "double": 3793,
+      "same_frame_song_and_effect": [
+        2361,
+        2321
+      ]
+    },
+    "neogeo": {
+      "protected_high": 1873,
+      "refused_low": 9,
+      "accepted_low": 2279,
+      "music_during_effect": 1416,
+      "single": 2348,
+      "double": 4617,
+      "same_frame_song_and_effect": [
+        2332,
+        2269
+      ]
+    },
+    "aes": {
+      "protected_high": 1876,
+      "refused_low": 9,
+      "accepted_low": 2280,
+      "music_during_effect": 1418,
+      "single": 2350,
+      "double": 4623,
+      "same_frame_song_and_effect": [
+        2351,
+        2272
+      ]
+    }
+  }
+}
