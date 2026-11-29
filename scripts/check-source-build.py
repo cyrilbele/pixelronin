@@ -16,7 +16,7 @@ def main():
     args = parser.parse_args()
     output = args.output.resolve()
     output.parent.mkdir(exist_ok=True, parents=True)
-    with tempfile.TemporaryDirectory(prefix="PixelRonin sources déplacées ") as stage:
+    with tempfile.TemporaryDirectory(prefix="PixelRonin source rebuild ☕ ") as stage:
         source = Path(stage).resolve()
         copy_sources(source)
         env = {

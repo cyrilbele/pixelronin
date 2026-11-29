@@ -3,7 +3,7 @@
   "source_archives_sha256": {
     "binutils-2.44.tar.bz2": "f66390a661faa117d00fab2e79cf2dc9d097b42cc296bf3f8677d1e7b452dc3a"
   },
-  "source_companion_sha256": "43f8426877457793e0e5e0e57b8a551e642270e85b10283ef864de9f64d3d384",
+  "source_companion_sha256": "2fbb0b96c59ec3c1af336f786b2567d112fb6e166bffe2ced3e3becb7d2c658d",
   "native_arch": "arm64",
   "native_target_cpu": "apple-m1",
   "assembler_target": "m68k-neogeo-elf",

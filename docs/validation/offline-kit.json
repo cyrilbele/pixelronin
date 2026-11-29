@@ -26,6 +26,8 @@
   },
   "kit_minimum_macos": "26.0",
   "network_denial_verified": true,
+  "cli_sha256": "0c3b11c05285eb7492547c416ddaa63b1c81cdb742b0b250a66dba6e7635757e",
+  "local_document_links": 52,
   "manual_c_example_built": true,
   "standalone_read_and_render": true,
   "standalone_manual_pages_verified": 13,
@@ -33,8 +35,7 @@
   "kernel_sha256": "768f878ab60e68dbe5fa26294941e7026d6a64cbf62cc18565edc3bd6726da98",
   "neo_sha256": "de083991dbb10764568e722ac8739c0bd62fd44c7915bc7758bdc4b44e4f3c59",
   "relinked_p1_sha256": "ffa708c48afd5f4371f7b3fac5f62d9d7f2e71d034570b9d044a243252f22168",
-  "web_sha256": "7d5600e475be0b828cf7d1af9c08d6fc90bd1ce576f5db72c0913bc4f4f930cc",
+  "web_sha256": "b279756fa4ffb8c792ccf8f1848ffcc5b3d91fd81c902f8faf38fd8c34844ea3",
   "frame90_rgba_sha256": "c82d799cacaf9e2e84fed6de5dbdcdf522b6dfda39f88ad5e0c10c29412cf93a",
-  "cache_hit_on_second_build": true,
-  "cli_sha256": "9fab447b3400f4176ee4896fba635b71b5a70df9ece2d33421f670565cd0819a"
+  "cache_hit_on_second_build": true
 }

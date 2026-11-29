@@ -1,16 +1,14 @@
 # PixelRonin SDK
 
-**New games. Legendary hardware.** Créez un jeu Neo Geo en C, compilez ses six ROM et jouez à la même cartouche sur Mac, dans un navigateur ou dans MAME. Le kit macOS arm64 contient le compilateur 68000, les outils Z80, le lecteur et le manuel français. Le projet se transporte dans un fichier WDoc.
+**New games. Legendary hardware.** Write a Neo Geo game in C, compile its six ROM chips and play the same cartridge on your Mac, in a browser or in MAME. The macOS arm64 kit includes the 68000 compiler, Z80 tools, offline player and searchable English manual. A single WDoc file carries the game's sources, assets and revision history.
 
-## Jouer tout de suite
+## Play Ronin Dodge
 
-Dans la distribution extraite, ouvrez **`examples/Ronin-Dodge.html`**. Cliquez sur **Jouer**, puis appuyez sur **Espace** ou **Entrée** pour commencer. Les flèches déplacent le ronin. Évitez les shurikens et attrapez les sceaux dorés. Un nouvel appui sur A relance la partie après une collision. L’HTML fonctionne hors ligne et permet de récupérer le ZIP exact depuis **Exporter la ROM**.
+Open **`examples/Ronin-Dodge.html`** in the extracted kit. Click **Play**, then press **Space** or **Enter** to start a round. Use the arrows to dodge shurikens and collect gold seals. After a collision, press A (Space) to try again. The player works offline. **Export ROM** downloads the exact cartridge ZIP you played.
 
-## Créer et compiler sur Mac
+## Build your first cartridge
 
-Extrayez `PixelRonin-macOS-arm64.tar.gz`, ouvrez un terminal dans le dossier extrait et lancez les commandes suivantes. Le kit natif cible les Mac Apple Silicon à partir du M1. Les outils de compilation fournis demandent macOS 26 ou ultérieur.
-
-Après assemblage depuis les sources, le dossier `dist/` contient les archives et une copie du kit déjà extraite.
+Extract `PixelRonin-macOS-arm64.tar.gz` and open a terminal in the extracted directory. The native kit runs on Apple Silicon Macs starting with M1 and requires macOS 26 or later. If you built the SDK from source, look in `dist/` for the archive and the unpacked kit.
 
 ```sh
 export PATH="$PWD/bin:$PATH"
@@ -21,34 +19,34 @@ pixelronin build
 pixelronin play
 ```
 
-Modifiez `src/main.c` ou les PNG sous `assets/`, puis relancez `pixelronin build`. Cette commande enregistre les sources dans `game.wdoc`. Le dernier build réussi reste disponible quand le compilateur signale une erreur.
+Edit `src/main.c` or a PNG in `assets/`, then run `pixelronin build` again. The build saves your sources in `game.wdoc`. A compiler error leaves the last successful cartridge available to play.
 
 ```sh
-pixelronin render --frame 120 --out titre.png
+pixelronin render --frame 120 --out title.png
 pixelronin check --hardware
-pixelronin web --out jouer.html
+pixelronin web --out play.html
 pixelronin export --target neosd --out demo.neo
 pixelronin export --target mame --out verification.zip
 ```
 
-`check --hardware` mesure les ressources de la machine émulée. Le [rapport de validation](docs/rapport-validation.md) distingue les essais sur Mac, dans les navigateurs, dans MAME et sur console physique. **AES/MVS physiques et flashcart matérielle • NOT TESTED.**
+`check --hardware` measures the emulated machine. Physical AES, MVS and flashcart compatibility is **NOT TESTED**. See the [validation report](docs/validation-report.md) for the Mac, browser and MAME results.
 
-## Consulter le manuel
+## Read the manual
 
-Le CLI contient le Markdown complet. Ces commandes fonctionnent hors ligne et en dehors de tout projet.
+The CLI embeds the complete Markdown manual. Run these commands offline from any directory.
 
 ```sh
 pixelronin docs
-pixelronin docs search palette transparence
-pixelronin docs show graphismes
-pixelronin docs export mon-manuel
-pixelronin --json docs search "replay"
+pixelronin docs search palette transparency
+pixelronin docs show graphics
+pixelronin docs export my-manual
+pixelronin --json docs search replay
 ```
 
-L’[index du manuel](docs/README.md) ouvre les mêmes pages en texte. Le [guide WDoc](docs/guide/projets-wdoc.md) décrit les sauvegardes, révisions, restaurations et conflits. Le [profil cartouche](docs/guide/cartouche.md) détaille les ROM P/C/S/M/V, le padding et l’export NeoSD.
+Browse the same pages through the [manual index](docs/README.md). For saving, restoring revisions and resolving conflicts, see [WDoc projects](docs/guide/wdoc-projects.md). The [cartridge guide](docs/guide/cartridge.md) covers P/C/S/M/V chip layout, padding and NeoSD export.
 
-## Développer le SDK
+## Develop the SDK
 
-Le [guide de développement](docs/guide/developpement.md) décrit Rust, la reconstruction du noyau WASM et du kit macOS. Le lecteur natif et le navigateur exécutent le même module. Le [contrat machine](docs/guide/machine.md) fixe l’ABI, les entrées, le son et l’horloge.
+The native and browser players run the same WASM module. The [development guide](docs/guide/development.md) explains how to rebuild it and assemble the macOS kit. The [machine contract](docs/guide/machine.md) describes the ABI, inputs, audio and clock.
 
-La [décision d’architecture](docs/adr/0001-choix-du-sdk.md), le [suivi P0](TASKS.md), le [brief initial](PROMPT.md) et les [avis de tiers](THIRD_PARTY_NOTICES.md) accompagnent les sources. Le paquet compagnon `PixelRonin-toolchain-sources.tar` contient les sources du compilateur et de ses bibliothèques.
+The sources include the [architecture decision](docs/adr/0001-sdk-design.md), [milestones](TASKS.md), [original brief](PROMPT.md) and [third-party notices](THIRD_PARTY_NOTICES.md). The companion archive `PixelRonin-toolchain-sources.tar` contains the compiler and library sources.

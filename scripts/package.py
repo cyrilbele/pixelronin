@@ -42,6 +42,7 @@ def copy_sources(target):
         )
     for name in [
         ".gitignore",
+        "AGENTS.md",
         "Cargo.lock",
         "Cargo.toml",
         "rust-toolchain.toml",
@@ -171,7 +172,7 @@ def main():
                 "--scope",
                 "native",
                 "--directory",
-                tree / "licences",
+                tree / "licenses",
             ],
             check=True,
         )

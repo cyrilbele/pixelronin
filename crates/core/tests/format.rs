@@ -25,7 +25,7 @@ fn original_cart() -> Cartridge {
 fn zip_roundtrip_preserves_bytes_and_orders_entries() {
     let files = Files::from([
         ("empty".into(), vec![]),
-        ("écran/tuile.png".into(), (0..255).collect()),
+        ("café/tile.png".into(), (0..255).collect()),
         ("many".into(), vec![42; 9000]),
     ]);
     let zip = archive::pack(&files).unwrap();

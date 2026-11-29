@@ -50,8 +50,8 @@ pub fn export(package: &[u8], target: &str, out: &Path) -> Result<()> {
             let files=Files::from([
             ("hash/neogeo.xml".into(),mame_xml(&cart).into_bytes()),(format!("roms/{}.zip",cart.manifest.id),package.to_vec()),
             ("roms/aes.zip".into(),include_bytes!("../../../third_party/ngdevkit/aes.zip").to_vec()),("roms/neogeo.zip".into(),include_bytes!("../../../third_party/ngdevkit/neogeo.zip").to_vec()),
-            ("README.md".into(),format!("# {} dans MAME\n\nDepuis le dossier extrait, lancez `mame aes {} -rompath roms -hashpath hash` ou `mame neogeo {} -bios euro -rompath roms -hashpath hash`. Les sommes du BIOS libre diffèrent de celles du BIOS d’origine attendu par MAME.\n",cart.manifest.title,cart.manifest.id,cart.manifest.id).into_bytes()),
-            ("licences/ngdevkit/COPYING".into(),include_bytes!("../../../third_party/ngdevkit/COPYING").to_vec()),("licences/ngdevkit/COPYING.LESSER".into(),include_bytes!("../../../third_party/ngdevkit/COPYING.LESSER").to_vec()),("licences/ngdevkit/source.tar.gz".into(),include_bytes!("../../../third_party/ngdevkit/ngdevkit-source.tar.gz").to_vec()),
+            ("README.md".into(),format!("# {} in MAME\n\nIn the extracted directory, run `mame aes {} -rompath roms -hashpath hash` or `mame neogeo {} -bios euro -rompath roms -hashpath hash`. MAME reports a checksum warning because this package includes the open-source replacement BIOS.\n",cart.manifest.title,cart.manifest.id,cart.manifest.id).into_bytes()),
+            ("licenses/ngdevkit/COPYING".into(),include_bytes!("../../../third_party/ngdevkit/COPYING").to_vec()),("licenses/ngdevkit/COPYING.LESSER".into(),include_bytes!("../../../third_party/ngdevkit/COPYING.LESSER").to_vec()),("licenses/ngdevkit/source.tar.gz".into(),include_bytes!("../../../third_party/ngdevkit/ngdevkit-source.tar.gz").to_vec()),
         ]);
             pack(&files)?
         }

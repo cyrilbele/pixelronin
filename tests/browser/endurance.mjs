@@ -83,12 +83,12 @@ try {
   await page.locator("#replay").setInputFiles(replay);
   await page.waitForFunction(
     () =>
-      document.getElementById("status").textContent === "Replay en cours" ||
+      document.getElementById("status").textContent === "Playing replay" ||
       !document.getElementById("error").hidden,
   );
   assert.equal(
     await page.locator("#status").textContent(),
-    "Replay en cours",
+    "Playing replay",
     await page.locator("#error").textContent(),
   );
   if (engine === "webkit") await context.setOffline(true);

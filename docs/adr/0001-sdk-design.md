@@ -1,0 +1,15 @@
+# Architecture decisions for the first cartridge
+
+Adopted November 29, 2026 for the linear MVS profile and Ronin Dodge.
+
+| Decision | Choice and consequence | Evidence |
+|---|---|---|
+| Machine core | One WASM module with no host imports contains Geolith, Musashi, the Z80 and YMFM. Wasmtime loads it on Mac and the browser loads it directly. Wasmtime contributes to the CLI size. Both players can compare the same inputs and framebuffer bytes. | `scripts/build-kernel.sh` and RGBA captures in `tests/golden/frames.json`. [Geolith](https://github.com/libretro/geolith-libretro/tree/138ce218fd8ce43c39473f6495a0b4c0a6b61b6e) |
+| Independent oracle | MAME loads the six chips through a software list. MVS uses the same replacement BIOS as PixelRonin and AES uses the open-source AES BIOS. MAME has an independent CPU and video implementation. | `scripts/oracle.py` checks RAM, input, audio and captures in both modes. [MAME](https://github.com/mamedev/mame) |
+| Compiler | GCC m68k 15.3, binutils 2.44 and SDAS/SDLD Z80 run on Mac. The kit relocates the executables and their libraries. Startup, BIOS and linker script come from a pinned ngdevkit revision. | `scripts/relocate-toolchain.py` and the two bottle hashes in bootstrap. [ngdevkit](https://github.com/dciabrin/ngdevkit) |
+| Browser compilation workflow | The browser plays and exports a local build. The Mac CLI edits the WDoc archive and compiles C/PNG files. The self-contained HTML carries the kernel, game and controls for offline use. | Local-file tests in Chrome and WebKit and a player test in Safari. |
+| ROM profile | Standard unencrypted board with 1 MiB fixed program ROM, two 512 KiB C chips, 128 KiB each of FIX and M1, and 512 KiB V1. The development NGH is 0x0999. The ZIP describes each region and its hash. NeoSD output is compared with romtool. | [Cartridge layout](../guide/cartridge.md), [68000 header](https://wiki.neogeodev.org/index.php?title=68k_program_header) and [romtool](https://github.com/dciabrin/ngdevkit/blob/6962480b4aaab53c85235a383ff6ab8d59330bc1/tools/romtool.py). |
+| WDoc | WDoc 0.1 is the authoritative archive. C, JSON, PNG and binary attachments live under `wdoc-attachment/project/`. The editable directory exposes the game files. Revisions use WDoc's canonicalization and archiving rules. Diverging external edits produce a conflict. | Specification, tests and validator from WDoc revision `ece3013`. The Rust adapter implements the documented format. [WDoc](https://github.com/wdoc-info/monorepo/tree/ece3013b202cd9b74062fc3aec5ecbcd9dc7db9b) |
+| ppu.toys reference | Its embedded CLI manual informed the offline guide design. PixelRonin's machine and game target the Neo Geo directly. | [ppu.toys, MIT](https://github.com/LioraLabs/ppu.toys) |
+
+The standalone ROM in `tests/fixtures/spike.c` preceded the studio. In MAME, holding Right for 15 frames moved the sprite column by 15 pixels. The counter recorded 119 VBlanks after 120 frames. This established the P1 byte order, C1/C2 mapping and vertical placement before game implementation.

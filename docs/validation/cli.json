@@ -1,4 +1,6 @@
 {
+  "cli_locale_tested": "fr_FR.UTF-8",
+  "output_language": "en",
   "rom_sha256": "f334a97e53c8aa72ca66733d1aa2985bde06046469e5eb29bfcf729d6e246df3",
   "status": "PASS",
   "diagnostics": {

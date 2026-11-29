@@ -68,7 +68,7 @@ def main():
         )
         assert (
             execute("return document.querySelector('#status').textContent")
-            == "Prêt à jouer"
+            == "Ready to play"
         )
         verify = """
           const done = arguments[arguments.length - 1];
@@ -98,12 +98,11 @@ def main():
         call("POST", sid + "/element/" + play_id + "/click", {})
         time.sleep(0.25)
         assert (
-            execute("return document.querySelector('#status').textContent") == "En jeu"
+            execute("return document.querySelector('#status').textContent") == "Playing"
         )
         call("POST", sid + "/element/" + play_id + "/click", {})
         assert (
-            execute("return document.querySelector('#status').textContent")
-            == "En pause"
+            execute("return document.querySelector('#status').textContent") == "Paused"
         )
         result["browser"] = session["capabilities"]["browserVersion"]
         result["status"] = "PASS"

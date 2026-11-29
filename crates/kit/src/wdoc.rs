@@ -61,7 +61,7 @@ fn cover(project: &Project, files: &Files) -> Vec<u8> {
         .keys()
         .map(|p| format!("<li><a href=\"{PREFIX}{}\">{}</a></li>\n", html(p), html(p)))
         .collect();
-    format!("<!doctype html>\n<html lang=\"fr\"><head><meta charset=\"utf-8\"><title>{0}</title></head><body><main><h1>{0}</h1><p>Projet Neo Geo créé avec PixelRonin. Pour modifier le jeu en C, ouvrez ce document avec <code>pixelronin open</code>.</p><ul>{1}</ul></main></body></html>\n",html(&project.title),links).into_bytes()
+    format!("<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>{0}</title></head><body><main><h1>{0}</h1><p>This Neo Geo project was created with PixelRonin. To edit the game in C, open this document with <code>pixelronin open</code>.</p><ul>{1}</ul></main></body></html>\n",html(&project.title),links).into_bytes()
 }
 fn initial_manifest(project: &Project, files: &Files) -> Result<Value> {
     let timestamp = stamp(OffsetDateTime::now_utc())?;

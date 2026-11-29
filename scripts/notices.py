@@ -38,11 +38,11 @@ def cargo_graph(package, platform):
 
 def cargo_notices(packages):
     rows = [
-        "# Dépendances Cargo distribuées",
+        "# Distributed Cargo packages",
         "",
-        "La liste inclut les dépendances de construction verrouillées pour la cible.",
+        "This index includes the build dependencies pinned for this target.",
         "",
-        "| Paquet | Version | Licence du manifeste |",
+        "| Package | Version | License from manifest |",
         "|---|---|---|",
     ]
     files = {}
@@ -123,11 +123,11 @@ def collect(scope):
             files["rust-standard/" + f.name] = f.read_bytes()
     files["THIRD_PARTY_NOTICES.md"] = (ROOT / "THIRD_PARTY_NOTICES.md").read_bytes()
     if scope == "native":
-        for f in (ROOT / "third_party/toolchain/licences").rglob("*"):
+        for f in (ROOT / "third_party/toolchain/licenses").rglob("*"):
             if f.is_file():
                 files[
                     "toolchain/"
-                    + str(f.relative_to(ROOT / "third_party/toolchain/licences"))
+                    + str(f.relative_to(ROOT / "third_party/toolchain/licenses"))
                 ] = f.read_bytes()
     return files
 
@@ -151,7 +151,7 @@ def main():
             f = args.directory / k
             f.parent.mkdir(parents=True, exist_ok=True)
             f.write_bytes(data)
-    print(f"{len(files)} notices et ressources ({args.scope})")
+    print(f"{len(files)} notices and resources ({args.scope})")
 
 
 if __name__ == "__main__":

@@ -17,14 +17,14 @@ use std::{
 #[command(
     name = "pixelronin",
     version,
-    about = "New games. Legendary hardware. SDK C pour Neo Geo.",
-    after_help = "Manuel embarqué : pixelronin docs search <mots>"
+    about = "New games. Legendary hardware. A C SDK for Neo Geo.",
+    after_help = "Search the offline manual with pixelronin docs search <words>"
 )]
 struct Args {
-    /// Émettre un document JSON versionné sur stdout.
+    /// Write a versioned JSON document to standard output.
     #[arg(long, global = true)]
     json: bool,
-    /// Dossier du projet WDoc.
+    /// WDoc project directory.
     #[arg(long, global = true, default_value = ".")]
     project: PathBuf,
     #[command(subcommand)]
@@ -32,29 +32,29 @@ struct Args {
 }
 #[derive(Subcommand)]
 enum Cmd {
-    /// Créer un projet C et son archive WDoc.
+    /// Create a C project and its WDoc archive.
     New {
         directory: PathBuf,
         #[arg(long, default_value = "ronin-dodge")]
         template: String,
     },
-    /// Ouvrir un projet WDoc dans un nouveau dossier.
+    /// Open a WDoc project in a new directory.
     Open {
         archive: PathBuf,
         directory: PathBuf,
     },
-    /// Enregistrer la projection de travail dans game.wdoc.
+    /// Save the working files to game.wdoc.
     Save,
-    /// Afficher les révisions WDoc archivées.
+    /// List the revisions stored in the WDoc archive.
     History,
-    /// Restaurer une révision dans un nouveau dossier.
+    /// Restore a revision to a new directory.
     Restore {
         revision: String,
         directory: PathBuf,
     },
-    /// Compiler le projet et publier un paquet ROM reproductible.
+    /// Compile the project and write a reproducible ROM package.
     Build,
-    /// Ouvrir la fenêtre macOS et jouer au dernier build.
+    /// Play the latest build in a macOS window.
     Play {
         #[arg(long)]
         cart: Option<PathBuf>,
@@ -67,14 +67,14 @@ enum Cmd {
         #[arg(long,value_parser=clap::value_parser!(u32).range(1..))]
         frames: Option<u32>,
     },
-    /// Générer un lecteur HTML hors ligne, avec son module WASM et sa ROM.
+    /// Write an offline HTML player with the WASM module and cartridge.
     Web {
         #[arg(long)]
         cart: Option<PathBuf>,
         #[arg(long, default_value = "pixelronin.html")]
         out: PathBuf,
     },
-    /// Émuler un nombre exact d’images et écrire une capture PNG.
+    /// Emulate an exact number of frames and save a PNG screenshot.
     Render {
         #[arg(long)]
         cart: Option<PathBuf>,
@@ -85,12 +85,12 @@ enum Cmd {
         #[arg(long, default_value = "frame.png")]
         out: PathBuf,
     },
-    /// Lire l’inventaire, les empreintes et le rapport du compilateur.
+    /// Show the cartridge inventory, hashes and build report.
     Inspect {
         #[arg(long)]
         cart: Option<PathBuf>,
     },
-    /// Vérifier la cartouche et mesurer le budget de la scène en émulation.
+    /// Verify the cartridge and measure resource usage in emulation.
     Check {
         #[arg(long)]
         cart: Option<PathBuf>,
@@ -101,7 +101,7 @@ enum Cmd {
         #[arg(long)]
         replay: Option<PathBuf>,
     },
-    /// Exporter les puces, un fichier NeoSD ou une vérification MAME.
+    /// Export the ROM chips, a NeoSD file or a MAME verification package.
     Export {
         #[arg(long)]
         cart: Option<PathBuf>,
@@ -110,26 +110,26 @@ enum Cmd {
         #[arg(long)]
         out: Option<PathBuf>,
     },
-    /// Lire et rechercher le manuel Markdown, même hors d’un projet.
+    /// Read and search the offline Markdown manual from any directory.
     Docs {
         #[command(subcommand)]
         action: Option<DocCmd>,
     },
-    /// Vérifier la présence des outils locaux.
+    /// Check the local toolchain.
     Doctor,
 }
 #[derive(Subcommand)]
 enum DocCmd {
-    /// Lister les pages du manuel.
+    /// List the pages in the manual.
     List,
-    /// Chercher dans le texte complet, les titres et les mots-clés.
+    /// Search the full text, titles and keywords.
     Search {
         #[arg(required=true,num_args=1..)]
         words: Vec<String>,
     },
-    /// Afficher le Markdown original d’une page.
+    /// Print a page as Markdown.
     Show { id: String },
-    /// Copier toutes les pages Markdown dans un nouveau dossier.
+    /// Copy the Markdown manual to a new directory.
     Export { directory: PathBuf },
 }
 struct Reply {
@@ -234,7 +234,7 @@ fn run(args: Args) -> Result<Reply> {
                 "new",
                 json!({"directory":destination,"archive":destination.join(workspace::ARCHIVE),"template":name}),
                 format!(
-                    "Projet créé dans {}\nOuvrez ce dossier puis lancez pixelronin build.",
+                    "Created project in {}\nOpen that directory and run pixelronin build.",
                     destination.display()
                 ),
             ))
@@ -244,7 +244,7 @@ fn run(args: Args) -> Result<Reply> {
             Ok(done(
                 "open",
                 json!({"source":archive,"directory":directory}),
-                format!("Projet ouvert dans {}", directory.display()),
+                format!("Opened project in {}", directory.display()),
             ))
         }
         Cmd::Save => {
@@ -252,7 +252,7 @@ fn run(args: Args) -> Result<Reply> {
             Ok(done(
                 "save",
                 json!({"changed":s.changed,"revision":s.revision}),
-                format!("WDoc enregistré · {}", s.revision),
+                format!("WDoc saved · {}", s.revision),
             ))
         }
         Cmd::History => {
@@ -276,7 +276,7 @@ fn run(args: Args) -> Result<Reply> {
             Ok(done(
                 "restore",
                 json!({"revision":revision,"directory":directory}),
-                format!("Révision restaurée dans {}", directory.display()),
+                format!("Restored revision to {}", directory.display()),
             ))
         }
         Cmd::Build => {
@@ -284,9 +284,9 @@ fn run(args: Args) -> Result<Reply> {
             let msg = format!(
                 "{} · {}\n{}",
                 if b.cache_hit {
-                    "Build en cache"
+                    "Using cached build"
                 } else {
-                    "Compilation réussie"
+                    "Build succeeded"
                 },
                 PROFILE,
                 b.package.display()
@@ -321,7 +321,7 @@ fn run(args: Args) -> Result<Reply> {
                 "play",
                 json!({"sha256":g.sha,"session":session,"recorded":record}),
                 format!(
-                    "{} · {} images",
+                    "{} · {} frames",
                     g.cart.manifest.title, session.emulated_frames
                 ),
             ))
@@ -332,7 +332,7 @@ fn run(args: Args) -> Result<Reply> {
             Ok(done(
                 "web",
                 json!({"path":out,"cartridge_sha256":g.sha}),
-                format!("Lecteur hors ligne prêt · {}", out.display()),
+                format!("Offline player ready · {}", out.display()),
             ))
         }
         Cmd::Inspect { cart } => {
@@ -350,7 +350,7 @@ fn run(args: Args) -> Result<Reply> {
             );
             for (n, s) in CHIPS {
                 human.push_str(&format!(
-                    "\n{n:10} {s:8} octets  {}",
+                    "\n{n:10} {s:8} bytes  {}",
                     g.cart.manifest.chips[n]
                 ));
             }
@@ -378,7 +378,7 @@ fn run(args: Args) -> Result<Reply> {
             Ok(done(
                 "render",
                 json!({"path":out,"frame":frame,"width":WIDTH,"height":HEIGHT,"rgba_sha256":digest,"cartridge_sha256":g.sha,"stats":m.stats()?,"ram":watched(&mut m,&g)?}),
-                format!("Image {frame} · {}\nRGBA SHA-256  {digest}", out.display()),
+                format!("Frame {frame} · {}\nRGBA SHA-256  {digest}", out.display()),
             ))
         }
         Cmd::Check {
@@ -484,11 +484,11 @@ fn run(args: Args) -> Result<Reply> {
                     "rgba_sha256": hash(m.pixels()?)
                 });
                 summary = format!(
-                    "\nÉmulation MVS · {frames} images · {} colonnes sur la ligne {} (image {}) · {} resets watchdog",
+                    "\nMVS emulation · {frames} frames · {} columns on scanline {} (frame {}) · {} watchdog resets",
                     peak.peak_columns, peak.scanline, peak.frame, st.watchdog_resets
                 );
                 if let Some(frame) = first_bank_frame {
-                    summary.push_str(&format!("\nSélection de banque sans puce P2 à l’image {frame}, adresse {:#08x}, PC {:#08x}", st.first_bank_address, st.first_bank_pc));
+                    summary.push_str(&format!("\nBank selected without a P2 chip at frame {frame}, address {:#08x}, PC {:#08x}", st.first_bank_address, st.first_bank_pc));
                 }
             }
             let status = if fail {
@@ -501,7 +501,7 @@ fn run(args: Args) -> Result<Reply> {
             let mut r = done(
                 "check",
                 json!({"status":status,"physical_aes":"NOT TESTED","physical_mvs":"NOT TESTED","cartridge_sha256":g.sha,"diagnostics":diagnostics,"findings":findings}),
-                format!("{status} · {PROFILE}{summary}\nConsole physique AES / MVS · NOT TESTED"),
+                format!("{status} · {PROFILE}{summary}\nPhysical AES / MVS · NOT TESTED"),
             );
             if fail {
                 r.code = 3;
@@ -531,21 +531,20 @@ fn run(args: Args) -> Result<Reply> {
                     .iter()
                     .map(|p| json!({"id":p.id,"title":p.title()}))
                     .collect();
-                let mut msg = String::from("Manuel PixelRonin\n");
+                let mut msg = String::from("PixelRonin manual\n");
                 for p in docs::PAGES {
                     msg.push_str(&format!("\n  {:16} {}", p.id, p.title()));
                 }
-                msg.push_str("\n\npixelronin docs show <page>\npixelronin docs search <mots>\npixelronin docs export <dossier>");
+                msg.push_str("\n\npixelronin docs show <page>\npixelronin docs search <words>\npixelronin docs export <directory>");
                 Ok(done("docs", json!({"pages":pages}), msg))
             }
             DocCmd::Show { id } => {
-                let p = docs::PAGES
-                    .iter()
-                    .find(|p| p.id == id)
-                    .with_context(|| format!("page inconnue {id}; lancez pixelronin docs"))?;
+                let p = docs::find(&id).with_context(|| {
+                    format!("unknown page {id}. Run pixelronin docs to list pages")
+                })?;
                 Ok(done(
                     "docs",
-                    json!({"id":id,"markdown":p.markdown}),
+                    json!({"id":p.id,"markdown":p.markdown}),
                     p.markdown.trim_end(),
                 ))
             }
@@ -561,7 +560,7 @@ fn run(args: Args) -> Result<Reply> {
                     "docs",
                     json!({"directory":directory,"count":docs::PAGES.len(),"index":"README.md"}),
                     format!(
-                        "{} pages Markdown dans {}",
+                        "Wrote {} Markdown pages to {}",
                         docs::PAGES.len(),
                         directory.display()
                     ),
@@ -571,12 +570,12 @@ fn run(args: Args) -> Result<Reply> {
                 let query = words.join(" ");
                 let results = docs::search(&query);
                 let msg = if results.is_empty() {
-                    format!("Aucun résultat pour « {query} ».")
+                    format!("No results for “{query}”.")
                 } else {
                     results
                         .iter()
                         .map(|r| {
-                            format!("{} · {} (ligne {})\n  {}", r.id, r.title, r.line, r.excerpt)
+                            format!("{} · {} (line {})\n  {}", r.id, r.title, r.line, r.excerpt)
                         })
                         .collect::<Vec<_>>()
                         .join("\n\n")
@@ -589,9 +588,9 @@ fn run(args: Args) -> Result<Reply> {
             let mut m = String::new();
             for (k, v) in [
                 ("Architecture", std::env::consts::ARCH),
-                ("Cible hôte", std::env::consts::OS),
+                ("Host OS", std::env::consts::OS),
                 ("Toolchain", tc.to_str().unwrap_or("?")),
-                ("Cartouche", PROFILE),
+                ("Cartridge", PROFILE),
             ] {
                 m.push_str(&format!("{k:14} {v}\n"));
             }

@@ -1,50 +1,54 @@
-# Backlog SDK
+# SDK backlog
 
-Les cases P0 suivent la première livraison. P1 regroupe la suite immédiate et P2 les travaux après le MVP. Le [rapport de validation](docs/rapport-validation.md) indique les cibles testées, les mesures et les étapes à reproduire.
+P0 tracks the first release. P1 covers the next development cycle and P2 covers later work. The [validation report](docs/validation-report.md) records tested targets, measurements and reproduction steps.
 
-## P0 — fondations et preuve native
-- [x] 01. Inventorier WDoc, licences, toolchains m68k/Z80, émulateurs candidats; ADR et matrice de compatibilité.
-- [x] 02. Workspace Cargo, rustfmt, clippy, CI macOS arm64 et compilation wasm; tests natifs et navigateur headless. Verrouiller versions et dépendances. Workflow fourni et contrôles exécutés localement. CI hébergée • NOT TESTED.
-- [x] 03. Spike ROM originale minimale : démarrage, VBlank, entrée manette, sprite, boucle native. Tester avec émulateur indépendant et définir le profil cartouche exact (mapping, tailles, banques, interleave, padding, headers).
-- [x] 04. Définir contrat portable Machine/Runner, horloge déterministe, framebuffer, inputs, audio et diagnostics; isoler accès OS.
-- [x] 05. Intégrer un coeur d'émulation licencié ou développer les composants nécessaires; valider CPU, interruptions, mémoire, vidéo, contrôleurs, BIOS et audio requis par la démo. Pas de réécriture complète obligatoire.
-- [x] 06. SDK C : init, VBlank, input, sprites, palettes, FIX, animation, collision AABB, RNG, score et scène. Allocation bornée et API documentée.
-- [x] 07. Pipeline PNG : tiles 16x16, transparence, quantification 15 couleurs visibles, palettes, flips/déduplication si compatibles, packing C/S et manifest. Diagnostics avec localisation des erreurs.
-- [x] 08. Build reproductible : compilation C, link, symboles/map, ROM audio minimale, package P/C/S/M/V selon profil, hashes et rapport tailles. Cache par contenu; erreurs explicites.
-- [x] 09. WDoc : adapter stockage, création/ouverture/enregistrement, révisions, assets binaires ou références selon capacités réelles; tests roundtrip, migration et conflits. Bloquant pour la persistance finale.
-- [x] 10. CLI : new, build, play, render, inspect, check, export, docs; sortie JSON versionnée, codes de retour, mode non interactif, chemins sûrs.
-- [x] 11. Runner macOS : fenêtre, pixels nets, clavier/manette, pause/reset, audio, chargement build; packaging CLI et runner.
-- [x] 12. Runner WASM : Canvas, inputs, audio WebAudio après geste utilisateur, pause/reset, import build, export ZIP; Web Worker si utile. Tester navigateur Safari et Chromium, gérer restrictions audio et stockage.
-- [x] 13. Démo Ronin Dodge : écran titre, déplacement, obstacles, collisions, score, game over, restart, sprites originaux et au moins un effet sonore. Jeu court complet; mêmes sources et ROM pour les deux runners.
-- [x] 14. Diagnostics : RAM, taille ROM, palettes, colonnes sprites globales/par ligne, timing CPU/VBlank lorsque mesurable; distinguer warning et erreur, fournir frame et coordonnées.
-- [x] 15. Validation du replay, des captures golden, des parcours longs et de l’export NeoSD. Comparaison indépendante dans MAME AES et MVS. Le rapport consigne les résultats par cible. Consoles AES/MVS et flashcart physiques • NOT TESTED.
-- [x] 16. Livraison du kit Apple Silicon, du lecteur WASM, de Ronin Dodge, des treize guides Markdown embarqués, des licences et des sources des outils. L’extraction hors ligne, la reconstruction, les limites et le protocole d’essai physique sont documentés. Workflow de CI vérifié localement. CI hébergée • NOT TESTED.
+## P0 — foundations and native cartridge
 
-## P1 — productivité
-- [ ] Connect local Rust : watch, sync WDoc, authentification, conflits et mode offline; pas de serveur local ouvert sans contrôle.
-- [ ] Hot reload assets en émulateur; rebuild code et restauration checkpoint logique si compatible.
-- [ ] Save states versionnés par hash ROM; input replay, lancement direct de scène.
-- [ ] Tiled JSON/TMX : couches, objets, collisions, streaming en colonnes sprites; budget par scanline.
-- [ ] Audio : driver Z80/YM2610, import WAV/ADPCM, priorités SFX, étudier Furnace.
-- [ ] Templates : plateforme/run & gun, shooter, top-down, combat, super scaler (sans Mode 7).
-- [ ] My Projects minimal avec WDoc, statut, révisions, preview; documentation CLI atomique et exemples exécutables.
+- [x] 01. Inventory WDoc, licenses, m68k/Z80 toolchains and candidate emulators. Record choices and compatibility.
+- [x] 02. Set up the Cargo workspace, rustfmt, Clippy, macOS arm64 CI, WASM builds, native tests and headless browser tests. Pin versions and dependencies. Workflow checks passed locally. Hosted CI is **NOT TESTED**.
+- [x] 03. Create an original bootable ROM exercising VBlank, input, sprites and a native loop. Check it in an independent emulator and define cartridge mapping, sizes, banks, interleaving, padding and headers.
+- [x] 04. Define the portable machine and player contract, deterministic clock, framebuffer, input, sound and diagnostics. Isolate OS access.
+- [x] 05. Integrate a licensed emulator core and validate the CPU, interrupts, memory, video, controllers, BIOS and audio required by the demo.
+- [x] 06. Provide a C SDK for initialization, VBlank, input, sprites, palettes, FIX, animation, AABB collisions, RNG, score and scenes. Bound allocations and document the API.
+- [x] 07. Convert PNGs into 16 × 16 sprite tiles and FIX tiles. Handle transparency, 15-color quantization, palettes, compatible flips and deduplication, C/S packing and manifests. Locate source errors.
+- [x] 08. Build reproducible C and audio ROMs. Include linking, symbols, maps, P/C/S/M/V packaging, hashes and size reports. Cache by content and report failures.
+- [x] 09. Implement WDoc creation, opening, saving, revisions and binary assets. Verify round trips, migration and conflicts against the actual format.
+- [x] 10. Supply CLI commands for new, build, play, render, inspect, check, export and docs, with versioned JSON, exit codes, safe paths and noninteractive operation.
+- [x] 11. Ship the macOS windowed player with crisp pixels, keyboard/controller support, pause, reset, audio and cartridge loading.
+- [x] 12. Ship the WASM player with Canvas, input, gesture-activated Web Audio, pause, reset, cartridge import and ZIP export. Exercise Safari and Chromium and their audio and storage restrictions.
+- [x] 13. Deliver Ronin Dodge with a title screen, movement, hazards, collisions, scoring, game over, restart, original sprites and sound. Both players use the same sources and ROM.
+- [x] 14. Report RAM, ROM size, palettes, global and per-scanline sprite columns, and measurable CPU/VBlank timing. Identify warnings, errors, frame numbers and coordinates.
+- [x] 15. Validate replays, golden frames, endurance and NeoSD export. Compare independently in MAME AES and MVS. Physical AES/MVS consoles and flashcarts are **NOT TESTED**.
+- [x] 16. Deliver the Apple Silicon kit, WASM player, Ronin Dodge, 13 embedded Markdown guides, notices and toolchain sources. Document offline extraction, source rebuilding, limits and the physical test procedure.
+
+## P1 — development workflow
+
+- [ ] Local Rust Connect with watch mode, WDoc sync, authentication, conflict handling and offline operation. Control access to the local server.
+- [ ] Reload assets in the emulator. Rebuild code and restore a logical checkpoint when compatible.
+- [ ] Version save states by ROM hash. Add scene launch and extend replay support.
+- [ ] Support Tiled JSON/TMX layers, objects, collisions and streaming through sprite columns within scanline limits.
+- [ ] Extend Z80/YM2610 audio with WAV/ADPCM import and sound-effect priorities. Evaluate Furnace.
+- [ ] Add platform, run-and-gun, shooter, top-down, fighting and super-scaler templates within Neo Geo graphics limits.
+- [ ] Add a minimal My Projects view for WDoc status, revisions and previews. Add task-focused CLI documentation and runnable examples.
 
 ## P2 — expansion
-- [ ] Linux et Windows : CI, packaging, chemins, manettes et audio.
-- [ ] Publication/fork, visibilité et licences explicites, modération et isolation des builds non fiables.
-- [ ] Déploiement physique automatisé via flashcart compatible; étude cartouche Wi-Fi séparée.
-- [ ] Profiler avancé, éditeurs hitbox/animation, optimiseur palettes, SDK Rust natif expérimental.
 
-## Matrice minimale de tests
-| Domaine | Tests requis |
+- [ ] Add Linux and Windows CI, packaging, path handling, controllers and audio.
+- [ ] Support publication and forks with explicit visibility, licensing, moderation and isolated builds for untrusted code.
+- [ ] Automate deployment to supported flashcarts. Investigate a Wi-Fi cartridge separately.
+- [ ] Add advanced profiling, hitbox and animation editors, palette optimization and an experimental native Rust SDK.
+
+## Minimum test matrix
+
+| Area | Required coverage |
 |---|---|
-| Assets | transparence, limites palette, packing, roundtrip, entrées invalides, déduplication |
-| SDK C | collision, input, animation, allocation, score, transitions; tests host et tests ROM |
-| Emulation | reset, endian, interruptions, mémoire, rendu, timing, input, audio requis; fixtures originales |
-| ROM | tailles, mapping, headers, hashes, interleave, export reproductible, rejet profils inconnus |
-| WDoc | roundtrip, binaires, révisions, conflits, corruption, migration selon contrat réel |
-| CLI | erreurs, JSON, chemins, build et export de bout en bout |
-| WASM | chargement, rendu, input, pause/reset, export, replay et parité macOS |
-| Régression | golden frames, replay score, comparaison oracle indépendant, test longue durée |
+| Assets | Transparency, palette limits, packing, round trip, invalid input, deduplication |
+| C SDK | Collision, input, animation, allocation, score and scene transitions on the host and in ROM |
+| Emulation | Reset, endianness, interrupts, memory, rendering, timing, input and audio with original fixtures |
+| ROM | Sizes, mapping, headers, hashes, interleaving, reproducible export and rejection of unknown profiles |
+| WDoc | Round trip, binary assets, revisions, conflicts, corruption and migration |
+| CLI | Errors, JSON, paths, end-to-end build and export |
+| WASM | Loading, rendering, input, pause/reset, export, replay and parity with macOS |
+| Regression | Golden frames, replay score, independent oracle and endurance |
 
-Critère final : tests automatisés verts sur cibles supportées; aucune validation matérielle inventée. Le MVP n'est pleinement validé sur console qu'après essai réel documenté.
+The release criterion requires passing automated tests on supported targets. Console validation requires a documented test on physical hardware.

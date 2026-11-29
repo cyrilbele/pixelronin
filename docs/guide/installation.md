@@ -1,6 +1,6 @@
-# Installer le SDK hors ligne
+# Install the offline SDK
 
-Décompressez l’archive `PixelRonin-macOS-arm64` dans un dossier accessible en écriture. Gardez `bin`, `toolchain`, `docs` et `licences` ensemble. Depuis le dossier extrait, la commande suivante rend le CLI disponible dans le terminal courant.
+Extract `PixelRonin-macOS-arm64.tar.gz` into a writable directory. Keep `bin`, `toolchain`, `docs` and `licenses` together. From the extracted directory, run the following commands to make the CLI available in your current terminal.
 
 ```sh
 export PATH="$PWD/bin:$PATH"
@@ -9,10 +9,10 @@ pixelronin doctor
 pixelronin docs search sprites
 ```
 
-`doctor` indique l’emplacement des outils de compilation. Le compilateur fonctionne hors ligne. Le lecteur, la recherche documentaire et la lecture d’un ZIP compilé fonctionnent aussi depuis le binaire seul. Si la sortie audio du Mac est indisponible, lancez `pixelronin play --mute`.
+`doctor` reports the toolchain location. Compilation works offline. The standalone CLI can also search the manual and play a compiled ZIP. If your Mac has no audio output available, use `pixelronin play --mute`.
 
-Le kit natif cible les Mac Apple Silicon à partir du M1, sous macOS 26 ou ultérieur. Les compilateurs et le lecteur s’exécutent directement en arm64. La construction du SDK depuis les sources est décrite dans `pixelronin docs show developpement`.
+The native kit requires an Apple Silicon Mac starting with M1 and macOS 26 or later. The compiler and player run directly as arm64 programs. To build the SDK from source, read `pixelronin docs show development`.
 
-## Utiliser une autre copie de la toolchain
+## Use a different toolchain copy
 
-`PIXELRONIN_TOOLCHAIN` désigne un répertoire à la même structure que `toolchain` dans le kit. Il contient `bin`, `include`, `lib` et les bibliothèques dynamiques relocalisées de macOS. La clé de compilation prend en compte le contenu des outils, des bibliothèques et des en-têtes.
+Set `PIXELRONIN_TOOLCHAIN` to a directory with the same structure as the kit's `toolchain`. It contains `bin`, `include`, `lib` and the relocated macOS dynamic libraries. The build cache key includes the contents of the tools, libraries and headers.

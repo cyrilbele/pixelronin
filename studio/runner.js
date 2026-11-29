@@ -73,12 +73,12 @@
     document.body.classList.toggle("playing", on);
     $("play").innerHTML = on
       ? '<span aria-hidden="true">Ⅱ</span> Pause'
-      : '<span aria-hidden="true">▶</span> Jouer';
+      : '<span aria-hidden="true">▶</span> Play';
     $("status").textContent = on
       ? replay
-        ? "Replay en cours"
-        : "En jeu"
-      : "En pause";
+        ? "Playing replay"
+        : "Playing"
+      : "Paused";
     if (!on) {
       pendingPress = 0;
       held.clear();
@@ -94,7 +94,7 @@
       if (audio?.state === "suspended") await audio.resume();
     } catch {
       muted = true;
-      $("mute").textContent = "Son coupé";
+      $("mute").textContent = "Sound off";
       $("mute").setAttribute("aria-pressed", "true");
     }
   }
@@ -170,7 +170,7 @@
       let advanced = false;
       try {
         while (debt >= period) {
-          if (core.pr_step(pad())) throw Error("Cartouche arrêtée");
+          if (core.pr_step(pad())) throw Error("Cartridge stopped");
           emitAudio();
           debt -= period;
           advanced = true;
@@ -189,12 +189,12 @@
   ) {
     const serial = ++generation;
     if (!data.length || data.length > 4 * 1024 * 1024)
-      throw Error("La cartouche doit tenir dans un ZIP de 4 Mio.");
+      throw Error("The cartridge ZIP must be 4 MiB or smaller.");
     const candidate = await WebAssembly.instantiate(await modulePromise, {});
     const e = candidate.exports;
-    if (e.pr_abi() !== 1) throw Error("Version du lecteur incompatible.");
+    if (e.pr_abi() !== 1) throw Error("Unsupported player version.");
     const addr = e.pr_reserve(data.length);
-    if (!addr) throw Error("Cartouche trop grande.");
+    if (!addr) throw Error("Cartridge is too large.");
     new Uint8Array(e.memory.buffer).set(data, addr);
     if (e.pr_load() !== 0) throw Error(text(e, "error"));
     if (preview) for (let i = 0; i < 8; i++) e.pr_step(0);
@@ -212,7 +212,7 @@
     draw();
     error("");
     transport(run);
-    if (!run) $("status").textContent = "Prêt à jouer";
+    if (!run) $("status").textContent = "Ready to play";
   }
   function attempt(action) {
     Promise.resolve()
@@ -236,7 +236,7 @@
     );
   $("mute").onclick = () => {
     muted = !muted;
-    $("mute").textContent = muted ? "Son coupé" : "Son activé";
+    $("mute").textContent = muted ? "Sound off" : "Sound on";
     $("mute").setAttribute("aria-pressed", String(muted));
     if (muted) hush();
     else unlockAudio();
@@ -254,7 +254,7 @@
       const file = event.target.files[0];
       event.target.value = "";
       if (!file) return;
-      if (file.size > 4194304) throw Error("ZIP limité à 4 Mio.");
+      if (file.size > 4194304) throw Error("The ZIP size limit is 4 MiB.");
       await load(new Uint8Array(await file.arrayBuffer()));
     });
   $("export").onclick = () => {
@@ -272,12 +272,12 @@
       const f = event.target.files[0];
       event.target.value = "";
       if (!f) return;
-      if (!core) throw Error("Chargez une cartouche.");
-      if (f.size > 1024 * 1024) throw Error("Replay limité à 1 Mio.");
+      if (!core) throw Error("Load a cartridge first.");
+      if (f.size > 1024 * 1024) throw Error("The replay size limit is 1 MiB.");
       const current = rom;
       const r = JSON.parse(await f.text());
       if (r.schema !== 1 || !Array.isArray(r.events))
-        throw Error("Format de replay inconnu.");
+        throw Error("Unknown replay format.");
       let previous = 0;
       for (const e of r.events) {
         if (
@@ -288,7 +288,7 @@
           e.buttons < 0 ||
           e.buttons > 511
         )
-          throw Error("Événement de replay invalide.");
+          throw Error("Invalid replay event.");
         previous = e.frame;
       }
       if (r.cartridge_sha256 != null) {
@@ -299,7 +299,7 @@
           Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("") !==
           r.cartridge_sha256
         )
-          throw Error("Le replay correspond à une autre cartouche.");
+          throw Error("This replay belongs to a different cartridge.");
       }
       if (current !== rom) return;
       unlockAudio();

@@ -41,12 +41,12 @@ fn manifestless_wrapped_project_migrates_and_preserves_custom_cover_and_attachme
     contents.remove("manifest.json");
     contents.insert(
         "index.html".into(),
-        b"<!doctype html><h1>Mon jeu</h1>".to_vec(),
+        b"<!doctype html><h1>My game</h1>".to_vec(),
     );
     contents.insert("wdoc-attachment/notes.txt".into(), b"a note".to_vec());
     let wrapped: Files = contents
         .iter()
-        .map(|(name, bytes)| (format!("Dossier/{name}"), bytes.clone()))
+        .map(|(name, bytes)| (format!("Folder/{name}"), bytes.clone()))
         .collect();
     let mut doc = Document::read(&archive::pack(&wrapped).unwrap()).unwrap();
     assert!(doc.save(&initial).unwrap());
@@ -166,23 +166,22 @@ fn replay_masks_have_frame_boundaries_validate_hashes_and_reject_bad_events() {
 
 #[test]
 fn embedded_markdown_can_be_found_by_terms_in_different_paragraphs() {
-    let hits = docs::search("RÉVISION sauvegarder");
-    assert_eq!(hits.first().unwrap().id, "projets-wdoc");
-    assert!(docs::search("inexistantdsjr").is_empty());
+    let hits = docs::search("RÉVISION archive");
+    assert_eq!(hits.first().unwrap().id, "wdoc-projects");
+    assert!(docs::search("absentxyzzy").is_empty());
     assert!(docs::search(" ").is_empty());
-    assert_eq!(docs::search("palette")[0].id, "graphismes");
-    let heart = docs::search("coeur");
-    assert!(heart.iter().any(|hit| hit.excerpt.contains("cœur")));
-    let stereo = docs::search("entrelacés")
+    assert_eq!(docs::search("palette")[0].id, "graphics");
+    assert_eq!(docs::find("graphismes").unwrap().id, "graphics");
+    let stereo = docs::search("interleaved")
         .into_iter()
         .find(|hit| hit.id == "machine")
         .unwrap();
-    assert!(stereo.excerpt.contains("entrelacés"));
-    let network = docs::search("reseau")
+    assert!(stereo.excerpt.contains("interleaved"));
+    let network = docs::search("network")
         .into_iter()
         .find(|hit| hit.id == "machine")
         .unwrap();
-    assert!(network.excerpt.starts_with('…') && network.excerpt.contains("réseau"));
+    assert!(network.excerpt.starts_with('…') && network.excerpt.contains("network"));
     let index = docs::markdown_index();
     assert!(docs::PAGES
         .iter()

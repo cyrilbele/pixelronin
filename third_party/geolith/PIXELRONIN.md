@@ -1,11 +1,11 @@
-# Adaptation du cœur Geolith
+# PixelRonin's Geolith adaptation
 
-Le kit utilise le cœur cartouche du commit `138ce218fd8ce43c39473f6495a0b4c0a6b61b6e`. Les sources C, les avis de chaque auteur, la ROM de zoom libre et le code du BIOS de remplacement sont disponibles dans le kit et les sources de distribution. [Révision Geolith](https://github.com/libretro/geolith-libretro/tree/138ce218fd8ce43c39473f6495a0b4c0a6b61b6e)
+The cartridge core comes from commit `138ce218fd8ce43c39473f6495a0b4c0a6b61b6e`. The kit and source distribution include C sources, individual author notices, the open-source zoom ROM and replacement BIOS source. [Geolith revision](https://github.com/libretro/geolith-libretro/tree/138ce218fd8ce43c39473f6495a0b4c0a6b61b6e)
 
-PixelRonin construit les modules listés dans `crates/wasm/build.rs`. Le wrapper `crates/wasm/native/board.c` branche les régions P/C/S/M/V validées en mémoire, les entrées actives à zéro, la sortie PCM stéréo et le framebuffer. Le loader de fichiers, le frontend libretro et les services du système hôte sont absents de ce module. Chaque mise sous tension crée une instance WASM neuve.
+PixelRonin builds the modules listed in `crates/wasm/build.rs`. The wrapper in `crates/wasm/native/board.c` connects validated in-memory P/C/S/M/V regions, active-low inputs, stereo PCM output and the framebuffer. Each power-on creates a fresh WASM instance. The module runs independently of the file loader, libretro frontend and host system services.
 
-Les modifications locales concernent l’initialisation depuis la mémoire, le calendrier déterministe, le chemin de faute de bus inutilisé sur le 68000 de cette carte, les limites de lecture des ROM, les compteurs du watchdog, les cycles du 68000 hors STOP et les colonnes de sprites avant la limite matérielle. Les interfaces vidéo et son restent celles des processeurs émulés. Les octets de ROM sont ceux du build exporté pour MAME.
+Local changes cover in-memory initialization, a deterministic calendar, the unused bus-fault path for this board's 68000, ROM read bounds, watchdog counters, 68000 cycles outside STOP and sprite columns before hardware clipping. Video and audio use the emulated processors. MAME receives the same exported ROM bytes.
 
-La sonde 68000 `tests/fixtures/memory.c` compare les lectures de ROM et de RAM, leurs miroirs et les deux banques de palette avec MAME. Une écriture de palette sur huit bits répète l’octet sur les deux voies et met à jour le convertisseur de couleur avec le mot complet. Une sélection de banque programme sur le profil P1 fixe laisse la carte dans son état courant et fournit l’adresse et le PC au diagnostic du CLI.
+The 68000 probe in `tests/fixtures/memory.c` compares ROM, RAM, mirrors and the two palette banks against MAME. An 8-bit palette write repeats the byte on both lanes and updates the color converter with the full word. A program bank selection on the fixed-P1 profile leaves the board state intact and reports the address and instruction PC to the CLI.
 
-Geolith porte une licence BSD à trois clauses. Les fichiers de Musashi portent l’avis MIT de Karl Stenerud, le moteur Z80 son avis MIT et YMFM les avis BSD à trois clauses d’Aaron Giles et de Rupert Carmichael.
+Geolith uses BSD-3-Clause. Musashi files carry Karl Stenerud's MIT notice, the Z80 engine carries its MIT notice, and YMFM carries BSD-3-Clause notices from Aaron Giles and Rupert Carmichael.

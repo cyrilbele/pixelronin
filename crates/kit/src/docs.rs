@@ -18,57 +18,68 @@ macro_rules! page {
 pub static PAGES: &[Page] = &[
     page!(
         "installation",
-        "installer offline hors ligne doctor toolchain GCC"
+        "install offline doctor toolchain GCC macOS Apple Silicon"
+    ),
+    page!("quickstart", "tutorial new build play first game beginner"),
+    page!(
+        "commands",
+        "CLI options commands JSON flags exit code export docs"
     ),
     page!(
-        "demarrage",
-        "quickstart tutoriel new build play premier jeu"
+        "wdoc-projects",
+        "save revision conflict archive history open restore attachments"
     ),
     page!(
-        "commandes",
-        "CLI options commandes JSON flags code retour export docs"
+        "c-sdk",
+        "API functions collision input score C VBlank RNG scene audio"
     ),
     page!(
-        "projets-wdoc",
-        "sauvegarder révision conflit archive historique open save restore"
+        "graphics",
+        "palette sprite PNG tile atlas colors transparency alpha deduplication FIX"
     ),
     page!(
-        "sdk-c",
-        "api fonctions collision input score C VBlank RNG scene audio"
+        "playback",
+        "macOS WASM web keyboard controller frame replay capture audio browser"
     ),
     page!(
-        "graphismes",
-        "palette sprite png tile atlas couleurs tuiles alpha transparence déduplication FIX"
-    ),
-    page!(
-        "lecture",
-        "macOS wasm web clavier manette frame replay capture audio navigateur"
-    ),
-    page!(
-        "cartouche",
+        "cartridge",
         "export ROM P1 C1 C2 S1 M1 V1 banks NeoSD flashcart format"
     ),
     page!(
         "validation",
-        "diagnostics hardware timing cycles limites RAM VRAM scanline tests"
+        "diagnostics hardware timing cycles limits RAM VRAM scanline tests"
     ),
     page!(
         "mame",
-        "émulateur indépendant BIOS hardware console physique oracle AES MVS"
+        "independent emulator BIOS hardware physical console oracle AES MVS"
     ),
     page!(
         "machine",
-        "ABI framebuffer audio VBlank horloge replay WASM noyau hôte"
+        "ABI framebuffer audio VBlank clock replay WASM kernel host"
     ),
+    page!("development", "build Rust WASM compile source code tools"),
     page!(
-        "developpement",
-        "build Rust WASM compilation code source outils"
-    ),
-    page!(
-        "licences",
+        "licenses",
         "sources copyright GCC LGPL MAME redistribution BIOS notices"
     ),
 ];
+
+pub fn find(id: &str) -> Option<&'static Page> {
+    // Keep bookmarked page IDs from the first release working.
+    let id = match id {
+        "demarrage" => "quickstart",
+        "commandes" => "commands",
+        "projets-wdoc" => "wdoc-projects",
+        "sdk-c" => "c-sdk",
+        "graphismes" => "graphics",
+        "lecture" => "playback",
+        "cartouche" => "cartridge",
+        "developpement" => "development",
+        "licences" => "licenses",
+        other => other,
+    };
+    PAGES.iter().find(|page| page.id == id)
+}
 impl Page {
     pub fn title(&self) -> &str {
         self.markdown
@@ -88,7 +99,7 @@ fn normalize(s: &str) -> String {
         .replace('’', "'")
 }
 pub fn markdown_index() -> String {
-    let mut index = String::from("# Manuel PixelRonin\n\n");
+    let mut index = String::from("# PixelRonin manual\n\n");
     for page in PAGES {
         index.push_str(&format!("- [{}]({}.md)\n", page.title(), page.id));
     }

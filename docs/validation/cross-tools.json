@@ -5,7 +5,7 @@
     "gcc-15.3.0.tar.xz": "fa59c1beef8995f27c4d71c1df227587189315d3e6faff1bb4306e61b0c530eb",
     "sdcc-src-4.4.0.tar.bz2": "ae8c12165eb17680dff44b328d8879996306b7241efa3a83b2e3b2d2f7906a75"
   },
-  "source_companion_sha256": "43f8426877457793e0e5e0e57b8a551e642270e85b10283ef864de9f64d3d384",
+  "source_companion_sha256": "2fbb0b96c59ec3c1af336f786b2567d112fb6e166bffe2ced3e3becb7d2c658d",
   "native_arch": "arm64",
   "native_target_cpu": "apple-m1",
   "assembler_target": "m68k-neogeo-elf",

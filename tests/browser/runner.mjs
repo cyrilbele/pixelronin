@@ -49,6 +49,7 @@ async function verify(engineName) {
   try {
     const context = await browser.newContext({
       viewport: { width: 1050, height: 850 },
+      locale: "fr-FR",
       acceptDownloads: true,
       offline: engineName === "chromium",
     });
@@ -79,7 +80,20 @@ async function verify(engineName) {
     await page.goto(pathToFileURL(path.resolve(html)).href);
     const status = page.locator("#status");
     await page.waitForFunction(() => !document.getElementById("play").disabled);
-    assert.equal(await status.textContent(), "Prêt à jouer");
+    assert.equal(await page.locator("html").getAttribute("lang"), "en");
+    assert.equal(
+      await page.getByRole("button", { name: "Play", exact: true }).count(),
+      1,
+    );
+    assert.equal(
+      await page.getByLabel("Import ROM", { exact: true }).count(),
+      1,
+    );
+    assert.equal(
+      await page.getByRole("button", { name: "Export ROM" }).count(),
+      1,
+    );
+    assert.equal(await status.textContent(), "Ready to play");
     assert.equal(await page.title(), "Ronin Dodge · PixelRonin");
     const package64 = await page.locator("#cartridge").textContent();
     const zip = Buffer.from(package64.trim(), "base64");
@@ -152,19 +166,19 @@ async function verify(engineName) {
     const canvas = () => page.locator("canvas").evaluate((c) => c.toDataURL());
     const readyImage = await canvas();
     await page.locator("#play").click();
-    assert.equal(await status.textContent(), "En jeu");
+    assert.equal(await status.textContent(), "Playing");
     await page.keyboard.press("Space");
     await waitForGameHud(page);
     await page.waitForFunction(() => window.testAudioPeak > 0);
     checked.web_audio_peak = await page.evaluate(() => window.testAudioPeak);
     await page.keyboard.press("KeyP");
-    assert.equal(await status.textContent(), "En pause");
+    assert.equal(await status.textContent(), "Paused");
     const paused = await canvas();
     await page.waitForTimeout(120);
     assert.equal(await canvas(), paused);
     await page.keyboard.press("KeyR");
     await page.waitForFunction(
-      () => document.querySelector("#status").textContent === "Prêt à jouer",
+      () => document.querySelector("#status").textContent === "Ready to play",
     );
     assert.equal(await canvas(), readyImage);
     await page.evaluate(() => {
@@ -185,7 +199,7 @@ async function verify(engineName) {
     await page.evaluate(() => delete navigator.getGamepads);
     await page.locator("#reset").click();
     await page.waitForFunction(
-      () => document.querySelector("#status").textContent === "Prêt à jouer",
+      () => document.querySelector("#status").textContent === "Ready to play",
     );
     await page.locator("#mute").click();
     assert.equal(
@@ -218,14 +232,17 @@ async function verify(engineName) {
       ),
     });
     await page.waitForFunction(() =>
-      document.getElementById("error").textContent.includes("autre cartouche"),
+      document
+        .getElementById("error")
+        .textContent.includes("different cartridge"),
     );
     await page.locator("#replay").setInputFiles(fixture);
     await page.waitForFunction(
-      () => document.getElementById("status").textContent === "Replay en cours",
+      () => document.getElementById("status").textContent === "Playing replay",
     );
+    await waitForGameHud(page);
     await page.evaluate(() => window.dispatchEvent(new Event("blur")));
-    assert.equal(await status.textContent(), "En pause");
+    assert.equal(await status.textContent(), "Paused");
     await page.setViewportSize({ width: 375, height: 740 });
     const overflow = await page.evaluate(() =>
       [...document.querySelectorAll("body *")]
@@ -237,10 +254,6 @@ async function verify(engineName) {
         ]),
     );
     assert.deepEqual(overflow, []);
-    await page.screenshot({
-      path: path.join(output, engineName + "-mobile.png"),
-      fullPage: true,
-    });
     const mobile = await browser.newContext({
       viewport: { width: 375, height: 740 },
       hasTouch: true,
@@ -253,6 +266,14 @@ async function verify(engineName) {
     await touch.waitForFunction(
       () => !document.getElementById("play").disabled,
     );
+    assert.equal(
+      await touch.locator("canvas").evaluate((c) => c.toDataURL()),
+      readyImage,
+    );
+    await touch.screenshot({
+      path: path.join(output, engineName + "-mobile.png"),
+      fullPage: true,
+    });
     await touch.locator('[data-pad="16"]').tap();
     await waitForGameHud(touch);
     await mobile.close();
@@ -266,6 +287,8 @@ async function verify(engineName) {
     return {
       engine: engineName,
       version: browser.version(),
+      browser_locale: await page.evaluate(() => navigator.language),
+      player_language: await page.locator("html").getAttribute("lang"),
       cartridge_sha256: zipHash,
       ...checked,
       remote_requests: remote.length,

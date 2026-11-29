@@ -1,21 +1,21 @@
-# Manuel PixelRonin
+# PixelRonin manual
 
-Lisez ces pages avec un éditeur de texte ou avec `pixelronin docs show IDENTIFIANT`. La commande `pixelronin docs search MOTS` renvoie les pages correspondantes avec un extrait et un numéro de ligne. Les recherches acceptent les variantes comme « cœur » et « coeur ». `pixelronin docs export mon-manuel` écrit les pages et leur sommaire `README.md` dans un dossier neuf.
+Read these Markdown pages in a text editor or run `pixelronin docs show PAGE`. Search from any directory with `pixelronin docs search WORDS`. Results include excerpts and line numbers. Search ignores case and accents. To save the complete manual and a linked index offline, run `pixelronin docs export my-manual`.
 
-| Pour… | Ouvrir |
+| Task | Guide |
 |---|---|
-| Installer les outils hors ligne | [Installation](guide/installation.md) |
-| Créer, modifier et jouer à son premier jeu | [Démarrage](guide/demarrage.md) |
-| Choisir une commande et comprendre sa sortie JSON | [Commandes](guide/commandes.md) |
-| Sauvegarder, migrer et restaurer le projet | [Projets WDoc](guide/projets-wdoc.md) |
-| Programmer en C | [SDK C](guide/sdk-c.md) |
-| Convertir les sprites et la couche FIX | [Graphismes](guide/graphismes.md) |
-| Jouer, enregistrer et rejouer des entrées | [Lecture](guide/lecture.md) |
-| Exporter la cartouche et comprendre ses octets | [Cartouche](guide/cartouche.md) |
-| Mesurer les ressources | [Validation](guide/validation.md) |
-| Comparer avec MAME et préparer un essai sur console | [MAME et matériel](guide/mame.md) |
-| Intégrer un lecteur ou observer son horloge | [Contrat machine](guide/machine.md) |
-| Reconstruire le SDK ou relier des objets | [Développement](guide/developpement.md) |
-| Retrouver les sources et les avis de licence | [Licences](guide/licences.md) |
+| Install the offline tools | [Installation](guide/installation.md) |
+| Create, edit and play your first game | [Quickstart](guide/quickstart.md) |
+| Choose a command or interpret JSON and exit codes | [CLI commands](guide/commands.md) |
+| Save, migrate and restore a project | [WDoc projects](guide/wdoc-projects.md) |
+| Write a game in C | [C SDK](guide/c-sdk.md) |
+| Convert sprites and FIX tiles | [Graphics](guide/graphics.md) |
+| Play, capture frames and record input | [Playback](guide/playback.md) |
+| Export a cartridge and inspect its byte layout | [Cartridge](guide/cartridge.md) |
+| Measure game resource use | [Validation](guide/validation.md) |
+| Compare with MAME and test a console | [MAME and physical hardware](guide/mame.md) |
+| Integrate a player or inspect its timing | [Machine contract](guide/machine.md) |
+| Rebuild the SDK or relink a game | [Development](guide/development.md) |
+| Find source code and license notices | [Licenses](guide/licenses.md) |
 
-Les [résultats de cette livraison](rapport-validation.md) consignent les contrôles effectivement effectués. Les [choix techniques](adr/0001-choix-du-sdk.md) détaillent les composants utilisés.
+For the release measurements and the reasons behind the implementation, see the [validation report](validation-report.md) and [architecture decision](adr/0001-sdk-design.md).

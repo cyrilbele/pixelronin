@@ -1,9 +1,9 @@
 # Ronin Dodge
 
-Traversez le col au crépuscule. Les flèches déplacent le rōnin, les shurikens terminent la manche et chaque sceau doré rapporte 25 points. Appuyez sur A ou Start pour commencer ou rejouer. Au clavier, Z et la barre d’espace correspondent à A. Entrée correspond à Start.
+Cross the mountain pass at dusk. Use the arrow keys to move. A shuriken ends the round and each gold seal earns 25 points. Press A or Start to begin or play again. On a keyboard, Z and Space map to A, and Enter maps to Start.
 
-Modifiez `src/main.c`, puis lancez `pixelronin build` et `pixelronin play`. Pour un premier changement visible, remplacez `25` par `50` dans le calcul du bonus. Le jeu réserve les colonnes de sprites 1 à 20 au paysage, 24 et 25 au personnage et 32 à 41 aux objets.
+Edit `src/main.c`, then run `pixelronin build` and `pixelronin play`. For a visible first change, replace `25` with `50` in the seal bonus calculation. The game reserves sprite columns 1–20 for the landscape, 24–25 for the player and 32–41 for objects.
 
-Les deux atlas PNG sont originaux. Les 14 premières rangées de `assets/sprites.png` dessinent le décor. Le personnage et les objets occupent les deux rangées suivantes. Dans `assets/fix.png`, les 160 premières tuiles comprennent la police ASCII et la suite forme l’écran titre. Le fichier `pixelronin.json` sélectionne les atlas et impose la palette stricte.
+Both PNG atlases are original. The first 14 rows of `assets/sprites.png` draw the scenery. The player and objects occupy the next two rows. In `assets/fix.png`, the first 160 tiles include the ASCII font and the remaining tiles form the title screen. The `pixelronin.json` manifest selects both atlases and enables strict palette conversion.
 
-`pixelronin docs search palette` retrouve les règles de conversion. `pixelronin docs show sdk-c` affiche les fonctions de dessin, d’entrée et de collision utilisables dans un jeu.
+Use `pixelronin docs search palette` for the conversion rules and `pixelronin docs show c-sdk` for the drawing, input and collision functions.

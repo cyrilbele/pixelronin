@@ -6,28 +6,28 @@
       "format": "valid",
       "verdict": "valid",
       "checks": [],
-      "sha256": "77ff3e16f1ce732b458bbc932ba32d023ad836f2c6715c79db567de2c60c2d30"
+      "sha256": "242f5c88fb6ab0f8ec7640a4157acc86e422b3bc8222380a078f94d367a71923"
     },
     {
       "file": "revised.wdoc",
       "format": "valid",
       "verdict": "valid",
       "checks": [],
-      "sha256": "ce4b0b6baf7a0b99d18df3e040c6f289c885e9963e80bc12bfc6cbf3d98706c9"
+      "sha256": "b8ae8ec2274b9184b9fd257e4e5ed8f3449182428cd0dd8c0a3dad2bf1436930"
     },
     {
       "file": "restored.wdoc",
       "format": "valid",
       "verdict": "valid",
       "checks": [],
-      "sha256": "712ec4b3d8eec8a9fedbd731d26a86e79f5ca969fb586d196fd47276d02abeae"
+      "sha256": "6720491088a0c0a0bb6a104dcc54363ce6357704a220fb8b116682591c417223"
     },
     {
       "file": "migrated.wdoc",
       "format": "valid",
       "verdict": "valid",
       "checks": [],
-      "sha256": "3bd1b85e3b0d473cdafbdc3bf7741cb1879b32f67ee3d030509b95fda2c26948"
+      "sha256": "fc7eafbb6e909aa46d00305af8f2ea1bd3da93155b8b8ee6f95ed1524f440c8b"
     }
   ]
 }

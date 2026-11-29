@@ -18,7 +18,7 @@ jobs:
       HOMEBREW_NO_AUTO_UPDATE: 1
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-      - name: Préparer les outils de développement
+      - name: Set up development tools
         run: |
           test "$(uname -m)" = arm64
           brew install cmake mame
@@ -28,7 +28,7 @@ jobs:
           .tools/art-venv/bin/python -m pip install Pillow==11.3.0
           npm ci --prefix tests/browser --ignore-scripts --no-fund --no-audit
           tests/browser/node_modules/.bin/playwright-core install chromium webkit
-      - name: Tester Rust et C
+      - name: Test Rust and C
         run: |
           mkdir -p .work/evidence
           cargo fmt --all --check
@@ -39,21 +39,21 @@ jobs:
           .tools/art-venv/bin/python scripts/draw-demo.py --out .work/art
           cmp examples/ronin-dodge/assets/sprites.png .work/art/sprites.png
           cmp examples/ronin-dodge/assets/fix.png .work/art/fix.png
-      - name: Reconstruire le noyau et le SDK
+      - name: Rebuild the kernel and SDK
         run: |
           sh scripts/build-kernel.sh
           python3 scripts/notices.py --scope web --zip runtime/notices.zip
           python3 scripts/cargo-build.py cli
-          python3 scripts/check-source-build.py --output .work/evidence/reconstruction.json
+          python3 scripts/check-source-build.py --output .work/evidence/source-rebuild.json
           target/release/pixelronin new .work/demo
           target/release/pixelronin --project .work/demo build
           target/release/pixelronin --project .work/demo web --out .work/player.html
-      - name: Vérifier les commandes et les navigateurs
+      - name: Verify the CLI and browser players
         run: |
           python3 scripts/check-cli.py --output .work/cli
           node tests/browser/runner.mjs .work/player.html .work/browser chromium webkit
           cp .work/cli/cli.json .work/browser/chromium.json .work/browser/webkit.json .work/evidence/
-      - name: Comparer les cartouches à MAME et à ngdevkit
+      - name: Compare cartridges with MAME and ngdevkit
         run: |
           mkdir -p .work/reference
           tar xzf third_party/ngdevkit/ngdevkit-source.tar.gz -C .work/reference
@@ -62,7 +62,7 @@ jobs:
           python3 scripts/bus-oracle.py --output .work/bus
           .tools/art-venv/bin/python scripts/oracle.py --project .work/demo --output .work/oracle --romtool "$romtool"
           cp .work/spike/spike.json .work/oracle/result.json .work/bus/bus.json .work/evidence/
-      - name: Assembler et extraire le SDK
+      - name: Package and extract the SDK
         run: |
           python3 scripts/package.py --project .work/demo --evidence .work/evidence
           /usr/bin/sandbox-exec -p '(version 1) (allow default) (deny network*)' "$(command -v python3)" scripts/check-distribution.py dist/PixelRonin-macOS-arm64.tar.gz --check-network-denied --output .work/evidence/distribution.json

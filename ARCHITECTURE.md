@@ -1,31 +1,32 @@
-# Architecture proposée
+# PixelRonin architecture
 
+## Repository layout
+
+```text
+crates/core             bounded archive reader, ROM format and machine constants
+crates/kit              WDoc storage, compiler, PNG conversion, exports and manual
+crates/wasm             portable cartridge core and memory interface
+crates/cli              command line, native player and standalone HTML generator
+sdk/{include,src,audio} C game API, runtime and Z80 audio driver
+studio/                 offline player HTML, CSS and JavaScript
+examples/ronin-dodge/   original cartridge sources and graphics
+tests/                  host, ROM, browser and golden-frame fixtures
+docs/                   user manual, architecture decisions and measured results
+branding/               project artwork and brand brief
 ```
-pixelronin/
-  crates/{core,assets,rom,runner,storage,cli,wasm,macos}/
-  sdk/{include,src,audio,linker}/
-  studio/                 # TypeScript minimal + WASM
-  examples/ronin-dodge/
-  tests/{fixtures,golden,integration}/
-  docs/{notes,adr}/
-  branding/
-```
-Les noms sont indicatifs. Ne pas fragmenter prématurément les crates. Core expose une API déterministe sans I/O implicites; les runners gèrent horloge réelle, entrées et sorties. Build et stockage derrière interfaces. WDoc reste la source de vérité; un dossier de travail local est une projection pour les outils externes, pas un second stockage concurrent. Définir le modèle de conflits après inspection de WDoc.
 
-## Contraintes Neo Geo
-68000 12 MHz, RAM principale 64 KiB, VRAM 68 KiB, affichage usuel 320x224, fréquence proche de 59,2 Hz (pas 60 exact), jusqu'à 381 colonnes de sprites et 96 par ligne selon règles matérielles; tiles sprites 16x16, 15 couleurs visibles par palette, couche FIX distincte. Réduction matérielle des sprites, pas de rotation ni agrandissement arbitraire ni Mode 7. YM2610 et Z80 séparés. Vérifier les détails de comptage, timing et profils ROM avec la documentation et l'oracle avant de les encoder. Ne pas confondre entrées de palette et couleurs simultanément visibles.
+The core exposes deterministic operations with explicit inputs and outputs. Players handle wall time, input devices, display and audio. The kit handles building and persistence. WDoc is the authoritative project archive. The local directory exposes its editable files to external tools. An external archive change and divergent working edits produce an explicit conflict.
 
-## Références à consulter
-- https://wiki.neogeodev.org/
-- https://github.com/dciabrin/ngdevkit
-- https://github.com/mamedev/mame
-- https://github.com/LioraLabs/ppu.toys (inspiration; licence à vérifier avant réutilisation)
+## Neo Geo constraints
 
-## Critères de sécurité et portabilité
-Pas de BIOS propriétaire embarqué. Builds de code utilisateur isolés si service distant, limites CPU/mémoire/temps, aucun secret exposé. Import ZIP borné et sans traversée de chemins. Pas de dépendance native non isolée dans core. Tester wasm avec navigateur réel/headless; vérifier packaging macOS. Linux/Windows restent des cibles futures.
+The 68000 runs at 12 MHz with 64 KiB of main RAM. The machine has 68 KiB of VRAM, a typical visible area of 320 × 224 and a refresh rate near 59.2 Hz. It supports up to 381 sprite columns globally and 96 per scanline. Sprite tiles measure 16 × 16 pixels and share 15 visible colors per palette. FIX is a separate foreground layer. Hardware supports shrinking sprites. Arbitrary enlargement, rotation and Mode 7 are outside its feature set. The Z80 and YM2610 handle audio.
 
-## Implémentation livrée
+Verify counting rules, timing and ROM profiles against documentation and an independent oracle. Palette storage capacity and simultaneously visible colors are separate quantities. References include the [Neo Geo Development Wiki](https://wiki.neogeodev.org/), [ngdevkit](https://github.com/dciabrin/ngdevkit) and [MAME](https://github.com/mamedev/mame). [ppu.toys](https://github.com/LioraLabs/ppu.toys) informed the CLI and offline manual.
 
-`crates/core` définit le ZIP borné, le format ROM et les constantes de la machine. `crates/kit` contient la persistance WDoc, la compilation, la conversion PNG, les exports et les pages Markdown incluses au moment de construire le binaire. `crates/wasm` relie le cœur cartouche et la façade mémoire. `crates/cli` fournit le binaire public, l’hôte Wasmtime/SDL et la génération du lecteur autonome.
+## Portability and trust boundaries
 
-Le studio utilise du JavaScript sans dépendance livrée. Le build insère le module WASM, le ZIP, les styles, le script et les avis dans le HTML. Le SDK C, le BIOS de développement et la toolchain sont locaux. Les décisions et le contrat d’exécution figurent dans [l’ADR](docs/adr/0001-choix-du-sdk.md) et la [référence machine](docs/guide/machine.md).
+Ship the open-source replacement BIOS. Bound ZIP imports and reject path traversal. Isolate any future remote build service with CPU, memory and time limits and keep credentials outside user builds. Keep native dependencies outside the portable core. Test WASM in a browser and verify macOS packaging. Linux and Windows remain future targets.
+
+## Shipped implementation
+
+The native player uses Wasmtime and SDL. The browser player uses plain JavaScript and runs the same WASM. The HTML generator embeds the module, cartridge ZIP, styles, script and notices. The C SDK, development BIOS and cross-toolchain run locally. See the [architecture decision](docs/adr/0001-sdk-design.md) and the [machine contract](docs/guide/machine.md).

@@ -216,5 +216,103 @@
     ],
     "rgba_sha256_at_216000": "4689a20c73e9125f188f8fac2844f7af9d58f687b7c57d5f6300bcb5746f7bdd",
     "rgba_sha256_at_552000": "4689a20c73e9125f188f8fac2844f7af9d58f687b7c57d5f6300bcb5746f7bdd"
+  },
+  "english_cli_diagnostic": {
+    "start_utc": "2026-11-29T12:08:12.489854+00:00",
+    "frames": 12000,
+    "mode": "check",
+    "cartridge_sha256": "f334a97e53c8aa72ca66733d1aa2985bde06046469e5eb29bfcf729d6e246df3",
+    "cli_sha256": "0c3b11c05285eb7492547c416ddaa63b1c81cdb742b0b250a66dba6e7635757e",
+    "kernel_sha256": "768f878ab60e68dbe5fa26294941e7026d6a64cbf62cc18565edc3bd6726da98",
+    "replay_sha256": "c81fbd2b3059c1b2106a68b5b40e11f1ca70489e057790e0e835beaa7645851e",
+    "events": 300,
+    "end_utc": "2026-11-29T12:08:56.896549+00:00",
+    "elapsed_seconds": 44.39512854197528,
+    "exit_code": 0,
+    "result": {
+      "command": "check",
+      "data": {
+        "cartridge_sha256": "f334a97e53c8aa72ca66733d1aa2985bde06046469e5eb29bfcf729d6e246df3",
+        "diagnostics": {
+          "audio_peak_i16": 10921,
+          "build_resources": {
+            "fix": {
+              "height": 256,
+              "packed_tiles": 183,
+              "quantized": false,
+              "source_colors": 6,
+              "source_tiles": 1280,
+              "visible_colors": 6,
+              "width": 320
+            },
+            "program_bytes": 7860,
+            "ram_static_bytes": 120,
+            "sprites": {
+              "height": 256,
+              "packed_tiles": 250,
+              "quantized": false,
+              "source_colors": 15,
+              "source_tiles": 320,
+              "visible_colors": 15,
+              "width": 320
+            },
+            "stack_top": 1110784
+          },
+          "chip_bytes": {
+            "pr-c1.c1": 524288,
+            "pr-c2.c2": 524288,
+            "pr-m1.m1": 131072,
+            "pr-p1.p1": 1048576,
+            "pr-s1.s1": 131072,
+            "pr-v1.v1": 524288
+          },
+          "end_pc_at_max_cpu": 5098,
+          "frame_cpu_cycles_nominal": 202752,
+          "frames": 12000,
+          "global_columns_frame": 138,
+          "last_frame": {
+            "audio_frames": 939,
+            "cpu_cycles": 202752,
+            "enabled_sprite_columns": 25,
+            "first_bank_address": 0,
+            "first_bank_pc": 0,
+            "frame": 12000,
+            "non_stopped_cycles": 1874,
+            "pc": 4810,
+            "peak_columns": 23,
+            "populated_palettes": 2,
+            "scanline": 120,
+            "unsupported_bank_writes": 0,
+            "watchdog_resets": 0
+          },
+          "max_cpu_frame": 3,
+          "max_enabled_sprite_columns": 27,
+          "max_non_stopped_cpu_cycles": 202756,
+          "max_populated_palettes": 2,
+          "max_sprite_columns_per_line": 23,
+          "palettes_per_bank": 256,
+          "peak_frame": 107,
+          "peak_y": 170,
+          "ram": {
+            "game_best": 24,
+            "game_scene": 2,
+            "game_score": 5,
+            "game_tick": 65,
+            "game_x": 144,
+            "game_y": 120
+          },
+          "rgba_sha256": "4689a20c73e9125f188f8fac2844f7af9d58f687b7c57d5f6300bcb5746f7bdd",
+          "sprite_column_capacity": 381,
+          "vram_capacity": 69632,
+          "work_ram_capacity": 65536
+        },
+        "findings": [],
+        "physical_aes": "NOT TESTED",
+        "physical_mvs": "NOT TESTED",
+        "status": "PASS"
+      },
+      "ok": true,
+      "schema": 1
+    }
   }
 }

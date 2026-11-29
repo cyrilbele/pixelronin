@@ -1,22 +1,22 @@
-# Lire les résultats de validation
+# Interpret validation results
 
-`pixelronin check --hardware` vérifie le profil de cartouche et exécute le jeu avec le cœur d’émulation. Les compteurs sont des mesures en émulation MVS à l’horloge maître de 24 MHz, soit 405 504 cycles maîtres par image. L’affichage progresse d’environ 59,1856 images par seconde. L’occupation CPU indique les cycles pendant lesquels le cœur 68000 était sorti de STOP. La pile et le timing électrique sur console nécessitent des mesures matérielles.
+`pixelronin check --hardware` verifies the cartridge profile and runs the game in the emulation core. MVS counters use a 24 MHz master clock and 405,504 master cycles per frame, or about 59.1856 frames per second. CPU usage counts 68000 cycles spent outside STOP. Stack usage and electrical timing on a console require physical measurements.
 
-`report.json` donne la taille de la partie utile de P1, la RAM statique du programme liée par GCC, les couleurs utilisées et les tuiles packées. `check` rapporte la ligne la plus chargée, le nombre maximal de colonnes et les resets du watchdog sur la durée du replay. Les 96 colonnes par ligne et le budget global de 381 colonnes appartiennent au matériel. Un dépassement de ligne peut rendre des sprites invisibles.
+The build's `report.json` lists the useful P1 program size, static RAM linked by GCC, palette colors and packed tiles. `check` reports the busiest scanline, peak column count and watchdog resets over the replay. The hardware allows up to 96 sprite columns per scanline and 381 across the scene. Exceeding the scanline limit may hide sprites.
 
-Sur la cartouche de démonstration, le replay de 430 images atteint 50 points, redémarre puis affiche 2 points. Le lecteur macOS et le lecteur navigateur donnent les mêmes empreintes aux six captures de référence. MAME 0.289 retrouve les mêmes valeurs en RAM sur ses machines AES et MVS à sept jalons. L’export NeoSD a aussi été comparé octet par octet au convertisseur ngdevkit.
+During the 430-frame demo replay, the score reaches 50 and reads 2 after a restart. The Mac and browser players match all six reference frames. MAME 0.289 matches RAM values on its AES and MVS machines at seven checkpoints. The NeoSD export also matches ngdevkit's converter byte for byte.
 
-## Matériel
+## Physical hardware
 
-| Cible physique | État |
+| Target | Status |
 |---|---|
-| Console AES et flashcart | NOT TESTED |
-| Console MVS et flashcart | NOT TESTED |
+| AES console and flashcart | NOT TESTED |
+| MVS console and flashcart | NOT TESTED |
 
-Le protocole de contrôle physique se trouve dans `pixelronin docs show mame`. Le rapport de livraison du dépôt détaille les builds, replays et comparaisons effectivement exécutés.
+The physical test procedure is in `pixelronin docs show mame`. The release validation report identifies the exact builds, replays and comparisons exercised.
 
-Un diagnostic `unsupported_bank_select` indique que le jeu a écrit dans le sélecteur de banques programme du 68000 alors que le profil utilise une seule puce P1 fixe. Le JSON contient l’image du premier accès, le PC de l’instruction et l’adresse du sélecteur. Cette erreur et un reset par watchdog donnent le code de sortie 3.
+An `unsupported_bank_select` diagnostic means that the 68000 wrote to a program bank selector on a fixed-P1 cartridge. The JSON includes the first affected frame, the instruction's program counter and the selector address. This error and a watchdog reset both return exit code 3.
 
-Le JSON indique la frame et l’ordonnée du pic de colonnes par ligne avant la coupure à 96. Il relève aussi les colonnes activées globalement dans SCB3, y compris les colonnes chaînées, et les palettes de la banque active contenant au moins un mot non nul. Une palette noire définie uniquement avec des zéros ne contribue pas à ce dernier compteur. `max_cpu_frame` localise le pic de cycles hors STOP. `end_pc_at_max_cpu` est le PC de fin de cette image. Les fenêtres de mesure et le replay déterminent ces maximums.
+The JSON identifies the frame and y coordinate with the most sprite columns before clipping to 96. It also reports enabled SCB3 columns, including chained columns, and palettes in the active bank with at least one nonzero word. An all-zero black palette does not increment that counter. `max_cpu_frame` identifies the peak number of cycles outside STOP. `end_pc_at_max_cpu` gives the program counter at the end of that frame. The measured interval and replay determine the peaks.
 
-Dans un projet, `build_resources` fournit également la taille du programme, les octets de RAM statique issus des symboles de liens et les rapports des deux atlas. Pour un ZIP seul, cette propriété vaut `null`. Les six tailles physiques des puces restent disponibles pour les deux entrées.
+Inside a project, `build_resources` includes the program size, static RAM bytes from linker symbols and both atlas reports. With a standalone ZIP this field is `null`. Both inputs expose all six physical chip sizes.

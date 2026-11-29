@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="fr"><meta charset="utf-8"><title>PixelRonin · Vérification Safari</title>
+<html lang="en"><meta charset="utf-8"><title>PixelRonin · Safari verification</title>
 <style>
   body {margin:1rem auto;max-width:68rem;background:#111319;color:#f2e8d5;font:16px system-ui}
   iframe {width:100%;height:75vh;border:0} output {display:block;padding:.8rem}
 </style>
-<output id="result" aria-live="polite">Vérification du lecteur local…</output>
-<iframe title="Lecteur hors ligne livré"></iframe>
+<output id="result" aria-live="polite">Checking the local player…</output>
+<iframe title="Bundled offline player"></iframe>
 <script>
 const frame = document.querySelector('iframe');
 const golden = {{EXPECTED}};
@@ -16,10 +16,11 @@ async function run() {
     const doc=frame.contentDocument;
     for(let i=0; i<200 && doc.getElementById('play').disabled; ++i)
         await new Promise(ok=>setTimeout(ok,50));
-    if(doc.getElementById('play').disabled) throw Error('Le lecteur ne démarre pas.');
+    if(doc.getElementById('play').disabled) throw Error('Player failed to start.');
+    if(doc.documentElement.lang!=='en' || doc.getElementById('status').textContent!=='Ready to play') throw Error('Unexpected player language or status.');
     const canvas=doc.querySelector('canvas');
     const first=await digest(canvas.getContext('2d').getImageData(0,0,320,224).data);
-    if(first!==golden.title['8']) throw Error('Capture initiale différente.');
+    if(first!==golden.title['8']) throw Error('Initial framebuffer mismatch.');
     const raw=id=>Uint8Array.from(atob(doc.getElementById(id).textContent.trim()),c=>c.charCodeAt(0));
     const mod=await WebAssembly.compile(raw('kernel'));
     const rom=raw('cartridge'), samples={};
@@ -28,25 +29,25 @@ async function run() {
         const e=(await WebAssembly.instantiate(mod,{})).exports;
         const romAddress=e.pr_reserve(rom.length);
             new Uint8Array(e.memory.buffer).set(rom,romAddress);
-        if(e.pr_load()) throw Error('Erreur de chargement.');
+        if(e.pr_load()) throw Error('Cartridge load failed.');
         let event=0,mask=0;
         for(let n=1;n<=Math.max(...Object.keys(frames).map(Number));++n){
             if(mode==='replay' && replay[event]?.frame===n) mask=replay[event++].buttons;
-            if(e.pr_step(mask) || e.pr_stat(0)!==n || e.pr_stat(6)!==0) throw Error('Erreur de synchronisation.');
+            if(e.pr_step(mask) || e.pr_stat(0)!==n || e.pr_stat(6)!==0) throw Error('Frame timing mismatch.');
             const pcm=new Int16Array(e.memory.buffer,e.pr_audio(),e.pr_stat(1)*2);
             for(const s of pcm) audioPeak=Math.max(audioPeak,Math.abs(s));
             if(frames[n]){
                 const rgba=new Uint8Array(e.memory.buffer,e.pr_pixels(),320*224*4);
                 const got=await digest(rgba);
-                if(got!==frames[n]) throw Error('Image différente à '+mode+'/'+n);
+                if(got!==frames[n]) throw Error('Frame mismatch at '+mode+'/'+n);
                 samples[mode+'/'+n]=got;
             }
         }
     }
     const button=doc.getElementById('play'),status=()=>doc.getElementById('status').textContent;
-    button.click();if(status()!=='En jeu')throw Error('La commande de lecture a échoué.');
-    button.click();if(status()!=='En pause')throw Error('La commande de pause a échoué.');
-    if(!audioPeak)throw Error('Signal audio silencieux.');
+    button.click();if(status()!=='Playing')throw Error('Play control failed.');
+    button.click();if(status()!=='Paused')throw Error('Pause control failed.');
+    if(!audioPeak)throw Error('No audio signal.');
     return {status:'PASS',user_agent:navigator.userAgent,rgba_sha256:first,
             cartridge_sha256:await digest(rom),imports:WebAssembly.Module.imports(mod).length,
             samples,audio_peak:audioPeak,transport:'play/pause',title:doc.title};
@@ -54,7 +55,7 @@ async function run() {
 frame.onload=async()=>{
     let result;
     try {result=await run();} catch(error){result={status:'FAIL',error:String(error)};}
-    document.getElementById('result').textContent=result.status+' · Vérification locale de PixelRonin';
+    document.getElementById('result').textContent=result.status+' · Local PixelRonin verification';
     await fetch('result',{method:'POST',body:JSON.stringify(result)});
 };
 frame.src='player.html';

@@ -1,6 +1,9 @@
-# PixelRonin — direction de marque
+# PixelRonin brand direction
 
-Nom : PixelRonin. Slogan exact : **New games. Legendary hardware.**
-Identité : ronin vu de dos, soleil vermillon, silhouette pixel art, indépendance créative et arcade japonaise. Pas de logo SNK ni personnage commercial. Palette proposée : vermillon #D74740, ivoire #F2E8D5, noir #0E0F14, ardoise #475569, accent or #FBBF24. Typographie titres arcade, interface lisible (Inter / IBM Plex Mono, licences à vérifier).
+The name is **PixelRonin**. The tagline is **New games. Legendary hardware.**
 
-branding-study.png : étude visuelle approuvée comme direction. icon.png : extraction du favicon de cette étude, agrandie en nearest-neighbor; provisoire, non vectorielle. Prévoir une version redessinée nette en SVG/PNG et variantes 16/32/64/128/256/512, monochrome et macOS avant publication. Le domaine et les antériorités de marque ne sont pas validés; ne pas présenter .toys comme acquis.
+Use a rear-view ronin, a vermilion sun and a pixel-art silhouette to evoke creative independence and Japanese arcades. Use original characters and artwork. The proposed palette is vermilion `#D74740`, ivory `#F2E8D5`, near-black `#0E0F14`, slate `#475569` and gold `#FBBF24`. Use arcade-style titles and legible interface text. Inter and IBM Plex Mono are candidates subject to license review.
+
+`branding-study.png` is the English edition of the original visual brief. `icon.png` is a provisional raster favicon extracted from the original study and enlarged with nearest-neighbor sampling. Before public release, redraw a crisp SVG/PNG icon and prepare 16, 32, 64, 128, 256 and 512 pixel sizes, monochrome artwork and a macOS variant.
+
+Domain availability and trademark clearance remain unverified.

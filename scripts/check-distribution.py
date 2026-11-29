@@ -43,7 +43,7 @@ def main():
     env.update(PATH="/usr/bin:/bin", LC_ALL="C")
     output = args.output.resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="PixelRonin essai été ") as tmp:
+    with tempfile.TemporaryDirectory(prefix="PixelRonin kit test ☕ ") as tmp:
         dest = Path(tmp)
         with tarfile.open(args.archive, "r:gz") as package:
             package.extractall(dest, filter="data")
@@ -80,6 +80,15 @@ def main():
             assert proc.returncode == 0, (cmd, proc.stdout, proc.stderr)
             return json.loads(proc.stdout)["data"]
 
+        # The source manual, shipped notices and embedded MAME instructions must agree.
+        assert (
+            (root / "licenses/cargo-index.md")
+            .read_text()
+            .startswith("# Distributed Cargo packages")
+        )
+        with zipfile.ZipFile(root / "examples/Ronin-Dodge-MAME.zip") as mame:
+            assert mame.read("README.md").startswith(b"# Ronin Dodge in MAME")
+            assert "licenses/ngdevkit/COPYING" in mame.namelist()
         d = run(dest, "doctor")
         assert Path(d["toolchain"]).samefile(root / "toolchain")
         binaries = [
@@ -122,7 +131,7 @@ def main():
             assert "@@HOMEBREW_PREFIX@@" not in cmds and "/opt/homebrew" not in cmds, (
                 binary
             )
-        project = dest / "Ma cartouche à compiler"
+        project = dest / "My test cartridge"
         sample = root / "examples"
         run(dest, "open", sample / "Ronin-Dodge.wdoc", project)
         build = run(project, "build")
@@ -136,7 +145,7 @@ def main():
             == sha(cart)
             == sha(new / new_build["package"])
         )
-        guide = run(dest, "docs", "show", "sdk-c")["markdown"]
+        guide = run(dest, "docs", "show", "c-sdk")["markdown"]
         example = re.search(r"```c\n(#include.*?)\n```", guide, re.S).group(1)
         (new / "src/main.c").write_text(example + "\n")
         run(new, "build")
@@ -181,7 +190,7 @@ def main():
             dest / "clone.neo",
         )
         assert sha(dest / "clone.neo") == sha(sample / "Ronin-Dodge.neo")
-        isolated_dir = dest / "Binaire isolé"
+        isolated_dir = dest / "Standalone binary"
         isolated_dir.mkdir()
         standalone = isolated_dir / "pixelronin"
         shutil.copy2(cli, standalone)
@@ -193,7 +202,7 @@ def main():
                 )
             )["data"]
 
-        manuals = dest / "Mon manuel"
+        manuals = dest / "My manual"
         pages = read_standalone("docs", "export", manuals)["count"]
         guide_files = sorted((root / "docs/guide").glob("*.md"))
         assert pages == len(guide_files) == d["manual_pages"]
@@ -207,14 +216,14 @@ def main():
                 manuals / f.name
             ).read_bytes() == f.read_bytes() and f"]({f.name})" in index
         assert (
-            read_standalone("docs", "show", "graphismes")["markdown"]
-            == (manuals / "graphismes.md").read_text()
+            read_standalone("docs", "show", "graphics")["markdown"]
+            == (manuals / "graphics.md").read_text()
         )
         assert (
-            read_standalone("docs", "search", "palette", "transparence")["results"][0][
+            read_standalone("docs", "search", "palette", "transparency")["results"][0][
                 "id"
             ]
-            == "graphismes"
+            == "graphics"
         )
         isolated = read_standalone(
             "render",
@@ -225,20 +234,20 @@ def main():
             "--replay",
             sample / "replay.json",
             "--out",
-            dest / "seul.png",
+            dest / "standalone.png",
         )
         assert isolated["rgba_sha256"] == shot["rgba_sha256"]
         relink = dest / "relink"
         with zipfile.ZipFile(sample / "relink.zip") as z:
             z.extractall(relink)
         subprocess.run(
-            ["/bin/sh", "relink-game.sh", root / "toolchain", "refait.elf"],
+            ["/bin/sh", "relink-game.sh", root / "toolchain", "relinked.elf"],
             cwd=relink,
             env=env,
             capture_output=True,
             check=True,
         )
-        binary = (relink / "refait.elf.bin").read_bytes().ljust(0x100000, b"\xff")
+        binary = (relink / "relinked.elf.bin").read_bytes().ljust(0x100000, b"\xff")
         p1 = bytearray(binary)
         p1[::2], p1[1::2] = binary[1::2], binary[::2]
         with zipfile.ZipFile(cart) as z:
@@ -255,6 +264,7 @@ def main():
                 key=lambda value: tuple(map(int, value.split("."))),
             ),
             "network_denial_verified": args.check_network_denied,
+            "cli_sha256": sha(cli),
             "local_document_links": links,
             "manual_c_example_built": True,
             "standalone_read_and_render": True,

@@ -38,19 +38,38 @@ def main():
     cli = args.cli.resolve()
     out = args.output.resolve()
     out.mkdir(exist_ok=True, parents=True)
-    with tempfile.TemporaryDirectory(dir=out, prefix="Essais été ") as directory:
+    with tempfile.TemporaryDirectory(dir=out, prefix="Build tests ☕ ") as directory:
         folder = Path(directory)
         first = folder / "demo"
-        alias = folder / "Copie à compiler"
-        result = {}
+        alias = folder / "Copy to compile"
+        language_env = {**os.environ, "LC_ALL": "fr_FR.UTF-8"}
+        help_text = subprocess.check_output(
+            [cli, "--help"], cwd=folder, env=language_env, text=True
+        )
+        assert (
+            "Search the offline manual with pixelronin docs search <words>" in help_text
+        )
+        no_match = subprocess.check_output(
+            [cli, "docs", "search", "absentxyzzy"],
+            cwd=folder,
+            env=language_env,
+            text=True,
+        )
+        assert no_match.strip() == "No results for “absentxyzzy”."
+        result = {"cli_locale_tested": language_env["LC_ALL"], "output_language": "en"}
         run(cli, folder, "new", "demo", "--template", "ronin-dodge")
         run(cli, folder, "new", "demo", code=1)
         run(cli, folder, "--unknown", code=2)
         assert run(cli, folder, "docs", "search", "ReViSion", "archive")["results"]
         run(cli, folder, "docs", "show", "unknown", code=1)
-        doc = run(cli, folder, "docs", "show", "demarrage")
-        assert doc["markdown"].startswith("# ")
-        docs_dir = folder / "manuel hors ligne"
+        doc = run(cli, folder, "docs", "show", "quickstart")
+        assert doc["markdown"].startswith("# Create and play your first game")
+        with zipfile.ZipFile(first / "game.wdoc") as archive:
+            assert b'lang="en"' in archive.read("index.html")
+            assert b"# Ronin Dodge\n\nCross the mountain pass" in archive.read(
+                "wdoc-attachment/project/README.md"
+            )
+        docs_dir = folder / "Offline manual"
         assert run(cli, folder, "docs", "export", docs_dir)["count"] == len(
             list((ROOT / "docs/guide").glob("*.md"))
         )
@@ -124,7 +143,7 @@ def main():
         (out / "migrated.wdoc").write_bytes((migrated / "game.wdoc").read_bytes())
         run(cli, restored, "build")
         assert run(cli, restored, "inspect")["package_sha256"] == initial_sha
-        raw = folder / "puces.zip"
+        raw = folder / "chips.zip"
         run(cli, restored, "export", "--target", "mvs-linear-v1", "--out", raw)
         assert hashlib.sha256(raw.read_bytes()).hexdigest() == initial_sha
         run(

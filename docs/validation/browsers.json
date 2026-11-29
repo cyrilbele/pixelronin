@@ -2,6 +2,8 @@
   "chrome": {
     "engine": "chromium",
     "version": "158.0.8127.38",
+    "browser_locale": "fr-FR",
+    "player_language": "en",
     "cartridge_sha256": "f334a97e53c8aa72ca66733d1aa2985bde06046469e5eb29bfcf729d6e246df3",
     "imports": [],
     "samples": {
@@ -25,6 +27,8 @@
   "webkit": {
     "engine": "webkit",
     "version": "26.4",
+    "browser_locale": "fr-FR",
+    "player_language": "en",
     "cartridge_sha256": "f334a97e53c8aa72ca66733d1aa2985bde06046469e5eb29bfcf729d6e246df3",
     "imports": [],
     "samples": {
@@ -61,7 +65,61 @@
     },
     "audio_peak": 10921,
     "transport": "play/pause",
-    "title": "Ronin Dodge · PixelRonin"
+    "title": "Ronin Dodge \u00b7 PixelRonin"
   },
-  "html_sha256": "7d5600e475be0b828cf7d1af9c08d6fc90bd1ce576f5db72c0913bc4f4f930cc"
+  "html_sha256": "b279756fa4ffb8c792ccf8f1848ffcc5b3d91fd81c902f8faf38fd8c34844ea3",
+  "realtime": {
+    "chrome": {
+      "status": "PASS",
+      "engine": "chromium",
+      "browser": "158.0.8127.38",
+      "expected_min_frames": 3600,
+      "start_utc": "2026-11-29T12:10:15.682Z",
+      "real_play_seconds": 60.842,
+      "frame": 3601,
+      "watchdog_resets": 0,
+      "pc": 4810,
+      "unsupported_bank_writes": 0,
+      "wasm_memory_bytes": 8126464,
+      "rgba_sha256": "a4684c446bf97eb781b1c3db5a6beb91083d0c6aca9eaac2057b9e14661fbd2a",
+      "audio": {
+        "started": 3608,
+        "ended": 3605,
+        "maxPending": 8,
+        "peak": 0.333282470703125
+      },
+      "cartridge_sha256": "f334a97e53c8aa72ca66733d1aa2985bde06046469e5eb29bfcf729d6e246df3",
+      "cli_sha256": "0c3b11c05285eb7492547c416ddaa63b1c81cdb742b0b250a66dba6e7635757e",
+      "html_sha256": "b279756fa4ffb8c792ccf8f1848ffcc5b3d91fd81c902f8faf38fd8c34844ea3",
+      "replay_sha256": "c81fbd2b3059c1b2106a68b5b40e11f1ca70489e057790e0e835beaa7645851e",
+      "native_rgba_sha256": "a4684c446bf97eb781b1c3db5a6beb91083d0c6aca9eaac2057b9e14661fbd2a",
+      "remote_requests": 0
+    },
+    "webkit": {
+      "status": "PASS",
+      "engine": "webkit",
+      "browser": "26.4",
+      "expected_min_frames": 3600,
+      "start_utc": "2026-11-29T12:11:29.319Z",
+      "real_play_seconds": 60.915,
+      "frame": 3606,
+      "watchdog_resets": 0,
+      "pc": 5680,
+      "unsupported_bank_writes": 0,
+      "wasm_memory_bytes": 8126464,
+      "rgba_sha256": "75c7a6e846822d095bccbf02ce288facceab74e824134b7e80b19341ac8337c0",
+      "audio": {
+        "started": 3607,
+        "ended": 3607,
+        "maxPending": 5,
+        "peak": 0.333282470703125
+      },
+      "cartridge_sha256": "f334a97e53c8aa72ca66733d1aa2985bde06046469e5eb29bfcf729d6e246df3",
+      "cli_sha256": "0c3b11c05285eb7492547c416ddaa63b1c81cdb742b0b250a66dba6e7635757e",
+      "html_sha256": "b279756fa4ffb8c792ccf8f1848ffcc5b3d91fd81c902f8faf38fd8c34844ea3",
+      "replay_sha256": "c81fbd2b3059c1b2106a68b5b40e11f1ca70489e057790e0e835beaa7645851e",
+      "native_rgba_sha256": "75c7a6e846822d095bccbf02ce288facceab74e824134b7e80b19341ac8337c0",
+      "remote_requests": 0
+    }
+  }
 }

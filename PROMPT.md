@@ -1,23 +1,28 @@
-# PixelRonin SDK — prompt de développement
+# PixelRonin SDK development brief
 
-Tu es le lead engineer de PixelRonin, un SDK de création de nouveaux jeux Neo Geo assistée par IA. Slogan : **New games. Legendary hardware.** Construis un produit fonctionnel, pas une simple maquette. Lis TASKS.md, ARCHITECTURE.md et branding/BRAND.md avant de commencer. Travaille par incréments testables, maintiens la checklist et documente les décisions. Ne prétends jamais avoir validé du matériel non testé.
+Build PixelRonin, an SDK for creating new Neo Geo games with AI assistance. Its tagline is **New games. Legendary hardware.** Read TASKS.md, ARCHITECTURE.md and branding/BRAND.md before implementation. Work in testable increments, keep the checklist current, and record decisions and the hardware actually tested.
 
-## Objectif de livraison
-Un utilisateur peut créer un projet, modifier un jeu original en C, compiler, jouer dans un runner macOS et dans un navigateur via WASM, puis exporter un jeu natif sous forme de ROM P/C/S/M/V adaptée à un profil de cartouche documenté. Le même build doit être vérifiable dans un émulateur indépendant. La validation sur une vraie AES/MVS est un jalon explicite, pas une propriété déduite de l'émulation.
+## Delivery objective
 
-## Contraintes
-- Rust stable, workspace Cargo, coeur portable sans dépendance OS ou navigateur. Cible native macOS arm64 sur Apple Silicon à partir du M1, wasm32-unknown-unknown pour navigateur. Préparer Linux et Windows sans promettre leur support initial.
-- Jeux C via toolchain m68k existante, audio Z80 si nécessaire. Pas de transpileur Rust/Lua dans le MVP. Pas de simulation qui masque les limites de la console.
-- WDoc est le stockage de projets imposé. Localiser le projet WDoc existant et lire son API, ses licences, son modèle de données et ses tests avant intégration. Si inaccessible, signaler le blocage et créer uniquement un adaptateur provisoire clairement identifié, sans inventer son API ni prétendre à une intégration réussie.
-- Aucune ROM commerciale, aucun BIOS propriétaire distribué. Auditer licences des dépendances, assets, émulateurs et toolchains; produire THIRD_PARTY_NOTICES. Utiliser des assets originaux. BIOS de remplacement indépendant si nécessaire, ou import local légal; ne pas supposer que tous les jeux fonctionnent sans BIOS.
-- CLI-first; pas de MCP obligatoire. Interface web minimale jouable. Ne pas construire une plateforme communautaire avant la boucle de développement.
-- Ne pas supposer que GCC m68k fonctionne dans WASM. Choisir et documenter un backend de compilation (local via Connect, service isolé, ou toolchain WASM prouvée). Le navigateur doit au minimum jouer un build et exporter son package; documenter les prérequis de compilation.
+A user can create a project, edit an original C game, compile it, play it in native macOS and browser WASM players, and export native P/C/S/M/V ROM chips for a documented cartridge profile. The same build must run in an independent emulator. Validation on a physical AES or MVS is a separate milestone that requires a real console.
 
-## Méthode
-1. Inspecter le dépôt, WDoc et les composants existants. Proposer ADR pour émulateur, toolchain, format ROM et compilation web. Faire un spike ROM minimal avant d'investir dans le studio.
-2. Implémenter les tâches P0 dans l'ordre de dépendance. Pour chaque tâche : tests, documentation, commandes reproductibles, commit cohérent si autorisé. Ne pas masquer les échecs ni remplacer des tests par des mocks sans le dire.
-3. Utiliser des fixtures originales et déterministes. Comparer les sorties avec MAME ou un autre oracle indépendant. Mesurer le timing et les budgets; distinguer estimations et mesures.
-4. Livrer un README quickstart, un exemple complet, les binaires/builds disponibles, un rapport de tests et une liste des limitations restantes.
+## Constraints
 
-## Démonstration attendue
-`pixelronin new demo --template ronin-dodge`, `pixelronin build`, `pixelronin play`, `pixelronin render --frame 120`, `pixelronin check --hardware`, `pixelronin export --target <profil>` (syntaxe proposée à stabiliser). Ouvrir le même build dans le runner web. Vérifier le package dans MAME, puis sur une cartouche compatible et une console réelle si disponibles. En absence de matériel, noter précisément NOT TESTED.
+- Use stable Rust and a Cargo workspace. Keep the portable core independent of host OS and browser APIs. Target native Apple Silicon Macs starting with M1 and `wasm32-unknown-unknown` for browsers. Keep Linux and Windows ports possible for a later release.
+- Compile C games with an existing 68000 toolchain and use Z80 for audio as needed. Exclude Rust/Lua transpilers from the MVP. Expose the console's actual limits in the SDK.
+- Use WDoc for project storage. Inspect the existing WDoc implementation, API, licenses, data model and tests before integrating. If it is inaccessible, record the blocker and identify any temporary adapter explicitly. Verify integration against the real format.
+- Use original assets. Distribute only ROMs and BIOS files you have the right to redistribute. Audit dependency, asset, emulator and toolchain licenses and supply THIRD_PARTY_NOTICES. An independent replacement BIOS or a lawful local import may be needed. Identify which BIOS each supported game requires.
+- Put the CLI first and provide a minimal playable web interface. Keep MCP optional. Prioritize the edit–build–play loop over a community platform.
+- Select and document a proven compilation backend for the browser workflow. Options include local compilation via Connect, an isolated service or a working WASM toolchain. Verify m68k GCC on WASM before offering it. The browser must play a build and export its package. Document the requirements for compilation.
+- Use English throughout the product and its documentation.
+
+## Implementation and verification
+
+1. Inspect the repository, WDoc and existing components. Record the emulator, toolchain, ROM format and web compilation choices in an ADR. Build a minimal test ROM before investing in the studio.
+2. Complete P0 tasks in dependency order. Include tests, documentation, reproducible commands and a coherent commit when authorized. Document failures and identify any tests that use mocks.
+3. Use original deterministic fixtures. Compare output with MAME or another independent oracle. Measure timing and resource use and label estimates explicitly.
+4. Deliver a quickstart, a complete example, the available builds, a test report and the remaining limitations.
+
+## Demonstration
+
+Exercise `pixelronin new demo --template ronin-dodge`, `pixelronin build`, `pixelronin play`, `pixelronin render --frame 120`, `pixelronin check --hardware` and `pixelronin export --target <profile>`. Open the same build in the web player. Verify the package in MAME and, when available, on a compatible flashcart and console. Record **NOT TESTED** for unavailable hardware.

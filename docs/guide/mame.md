@@ -1,6 +1,6 @@
-# Vérifier le build dans MAME
+# Verify a build in MAME
 
-L’export MAME contient les ROM du jeu, une liste logicielle `hash/neogeo.xml` et les BIOS de remplacement ngdevkit pour AES et MVS. Les six puces proviennent du ZIP joué par PixelRonin. MAME reste un outil indépendant à installer pour ce contrôle.
+The MAME export includes your game ROMs, the `hash/neogeo.xml` software list and the ngdevkit replacement BIOS for AES and MVS. The six game chips come directly from the ZIP used by PixelRonin. Install MAME separately for an independent check.
 
 ```sh
 pixelronin export --target mame --out verification.zip
@@ -10,8 +10,8 @@ mame aes demo -rompath roms -hashpath hash
 mame neogeo demo -bios euro -rompath roms -hashpath hash
 ```
 
-Ces commandes correspondent au projet créé par `pixelronin new demo`. Pour un autre identifiant, utilisez celui de `pixelronin inspect` à la place de `demo`. La liste logicielle fournit le CRC, le SHA-1, la taille et le signal de chargement de chaque ROM. MAME compare le BIOS libre aux sommes de son catalogue propriétaire. L’avertissement sur l’empreinte du BIOS de remplacement est attendu. Une erreur sur une puce `pr-*` du jeu doit être examinée.
+These commands assume `pixelronin new demo`. For another project, substitute the ID from `pixelronin inspect`. The software list gives the CRC, SHA-1, size and load flag of every chip. MAME checks the replacement BIOS against the hashes in its catalog, so a BIOS checksum warning is expected. Investigate any error on a `pr-*` game chip.
 
-## Essai physique AES ou MVS
+## Test a physical AES or MVS
 
-Consignez la version du SDK, le SHA-256 du `.neo`, la révision de la console, le modèle et le micrologiciel de la flashcart. Console éteinte, installez la cartouche conformément à sa notice. Allumez et vérifiez démarrage à froid, affichage sur les bords, directions, bouton A, son de départ, collision, score et reprise. Recommencez après un second démarrage à froid. Conservez photo ou capture, résultat par étape et date. L’état `NOT TESTED` du kit reste distinct de votre propre fiche d’essai.
+Record the SDK version, `.neo` SHA-256, console revision, and flashcart model and firmware. With the console off, install the cartridge according to the manufacturer's instructions. Power on and check cold boot, the edges of the display, directional input, button A, the start sound, collision, scoring and restart. Repeat from a second cold boot. Keep a photo or capture, the date and a result for each step. The kit records its own physical tests as **NOT TESTED**.
