@@ -21,6 +21,7 @@ The binary kit can compile and play offline. Rebuilding the SDK itself uses Rust
 
 ```sh
 python3 scripts/bootstrap-macos.py
+cargo fetch --locked --target aarch64-apple-darwin --target wasm32-unknown-unknown
 export WASI_SDK_PATH="$PWD/.tools/wasi-sdk-25.0-arm64-macos"
 export PIXELRONIN_TOOLCHAIN="$PWD/.tools/embedded"
 sh scripts/build-kernel.sh
