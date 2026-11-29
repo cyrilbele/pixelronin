@@ -27,6 +27,7 @@ jobs:
           brew install cmake mame
           rustup show active-toolchain
           rustup component add llvm-tools-preview
+          cargo fetch --locked --target aarch64-apple-darwin --target wasm32-unknown-unknown
           python3 scripts/bootstrap-macos.py
           python3 -m venv .tools/art-venv
           # The arm64 Pillow wheel bundles the PNG encoder used for the reference atlases.
