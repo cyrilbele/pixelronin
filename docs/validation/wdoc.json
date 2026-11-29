@@ -13,21 +13,21 @@
       "format": "valid",
       "verdict": "valid",
       "checks": [],
-      "sha256": "ba2724808d6056a80b7121e3b054099ed72f385ac0771000180dde26dd89cd16"
+      "sha256": "ce4b0b6baf7a0b99d18df3e040c6f289c885e9963e80bc12bfc6cbf3d98706c9"
     },
     {
       "file": "restored.wdoc",
       "format": "valid",
       "verdict": "valid",
       "checks": [],
-      "sha256": "e3383ebac54da52716db8985dc647641f769e984a34d4d214604b0c685e2b45c"
+      "sha256": "712ec4b3d8eec8a9fedbd731d26a86e79f5ca969fb586d196fd47276d02abeae"
     },
     {
       "file": "migrated.wdoc",
       "format": "valid",
       "verdict": "valid",
       "checks": [],
-      "sha256": "aa7dad01129e0d232c9a1c3738f72e0d49ee52015f7518f26ef6e7089bf03568"
+      "sha256": "3bd1b85e3b0d473cdafbdc3bf7741cb1879b32f67ee3d030509b95fda2c26948"
     }
   ]
 }

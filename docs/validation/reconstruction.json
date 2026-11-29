@@ -6,8 +6,8 @@
       "rebuild": "768f878ab60e68dbe5fa26294941e7026d6a64cbf62cc18565edc3bd6726da98"
     },
     "target/release/pixelronin": {
-      "reference": "fa5e728bf2c49e3cef276e202e1453bcc70edc31fe4a77224893f293cceedd5e",
-      "rebuild": "fa5e728bf2c49e3cef276e202e1453bcc70edc31fe4a77224893f293cceedd5e"
+      "reference": "9fab447b3400f4176ee4896fba635b71b5a70df9ece2d33421f670565cd0819a",
+      "rebuild": "9fab447b3400f4176ee4896fba635b71b5a70df9ece2d33421f670565cd0819a"
     }
   },
   "cargo_offline": true

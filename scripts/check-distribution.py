@@ -88,6 +88,10 @@ def main():
             *sorted((root / "toolchain/dylibs").iterdir()),
         ]
         for binary in binaries:
+            architectures = subprocess.check_output(
+                ["/usr/bin/lipo", "-archs", binary], env=env, text=True
+            ).split()
+            assert architectures == ["arm64"], (binary.name, architectures)
             subprocess.run(
                 ["/usr/bin/codesign", "--verify", "--strict", binary],
                 env=env,
@@ -228,6 +232,7 @@ def main():
             "offline_path": env["PATH"],
             "pages": pages,
             "macho_signatures_verified": len(binaries),
+            "macho_architectures": ["arm64"],
             "network_denial_verified": args.check_network_denied,
             "local_document_links": links,
             "manual_c_example_built": True,

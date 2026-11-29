@@ -45,10 +45,6 @@ pub static PAGES: &[Page] = &[
         "macOS wasm web clavier manette frame replay capture audio navigateur"
     ),
     page!(
-        "lecteur-intel",
-        "Mac Intel x86_64 Rosetta lecture émulation binaire cartouche"
-    ),
-    page!(
         "cartouche",
         "export ROM P1 C1 C2 S1 M1 V1 banks NeoSD flashcart format"
     ),

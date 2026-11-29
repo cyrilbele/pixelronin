@@ -11,7 +11,6 @@ Lisez ces pages avec un éditeur de texte ou avec `pixelronin docs show IDENTIFI
 | Programmer en C | [SDK C](guide/sdk-c.md) |
 | Convertir les sprites et la couche FIX | [Graphismes](guide/graphismes.md) |
 | Jouer, enregistrer et rejouer des entrées | [Lecture](guide/lecture.md) |
-| Utiliser le lecteur x86_64 avec une ROM déjà compilée | [Lecteur macOS Intel](guide/lecteur-intel.md) |
 | Exporter la cartouche et comprendre ses octets | [Cartouche](guide/cartouche.md) |
 | Mesurer les ressources | [Validation](guide/validation.md) |
 | Comparer avec MAME et préparer un essai sur console | [MAME et matériel](guide/mame.md) |

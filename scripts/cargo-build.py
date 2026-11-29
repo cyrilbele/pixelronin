@@ -5,6 +5,7 @@ import argparse
 from contextlib import contextmanager
 import os
 from pathlib import Path
+import platform
 import shlex
 import subprocess
 import tempfile
@@ -33,15 +34,13 @@ def compiler_flags(flags):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("target", choices=["kernel", "cli"])
-    p.add_argument(
-        "--darwin-target",
-        choices=["aarch64-apple-darwin", "x86_64-apple-darwin"],
-        help="Build the native reader for a specific macOS architecture.",
-    )
     args = p.parse_args()
-    if args.darwin_target and args.target != "cli":
-        p.error("--darwin-target requires cli")
     env = os.environ.copy()
+    if args.target == "cli" and (platform.system(), platform.machine()) != (
+        "Darwin",
+        "arm64",
+    ):
+        p.error("The native release targets an Apple Silicon Mac.")
     flags = (
         env["CARGO_ENCODED_RUSTFLAGS"].split("\x1f")
         if env.get("CARGO_ENCODED_RUSTFLAGS")
@@ -63,10 +62,13 @@ def main():
     # rustc uses the last applicable mapping. Nested directory rules come last.
     maps = [(ROOT, "/pixelronin"), (cargo, "/cargo"), (sysroot, "/rust")]
     flags.extend(f"--remap-path-prefix={local}={stable}" for local, stable in maps)
-    env["CARGO_ENCODED_RUSTFLAGS"] = "\x1f".join(flags)
     cflags = shlex.split(env.get("CFLAGS", "")) + [
         f"-ffile-prefix-map={local}={stable}" for local, stable in maps
     ]
+    if args.target == "cli":
+        flags.append("-Ctarget-cpu=apple-m1")
+        cflags.append("-mcpu=apple-m1")
+    env["CARGO_ENCODED_RUSTFLAGS"] = "\x1f".join(flags)
     env["CC_SHELL_ESCAPED_FLAGS"] = "1"
     options = (
         [
@@ -80,8 +82,6 @@ def main():
         if args.target == "kernel"
         else ["--release", "-p", "pixelronin"]
     )
-    if args.darwin_target:
-        options.extend(["--target", args.darwin_target])
     with compiler_flags(cflags) as value:
         env["CFLAGS"] = value
         subprocess.run(

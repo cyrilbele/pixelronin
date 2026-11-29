@@ -8,7 +8,7 @@ Dans la distribution extraite, ouvrez **`examples/Ronin-Dodge.html`**. Cliquez s
 
 ## Créer et compiler sur Mac
 
-Extrayez `PixelRonin-macOS-arm64.tar.gz`, ouvrez un terminal dans le dossier extrait et lancez les commandes suivantes. La cible vérifiée est macOS 26 sur Apple Silicon. Les outils de compilation fournis demandent macOS 26 ou ultérieur.
+Extrayez `PixelRonin-macOS-arm64.tar.gz`, ouvrez un terminal dans le dossier extrait et lancez les commandes suivantes. Le kit natif cible les Mac Apple Silicon à partir du M1. Les outils de compilation fournis demandent macOS 26 ou ultérieur.
 
 Après assemblage depuis les sources, le dossier `dist/` contient les archives et une copie du kit déjà extraite.
 
@@ -20,8 +20,6 @@ cd demo
 pixelronin build
 pixelronin play
 ```
-
-Le paquet `PixelRonin-lecteur-macOS-x86_64.tar.gz` permet de lire une cartouche déjà compilée. Son binaire a été vérifié sous Rosetta sur Apple Silicon. Le [guide du lecteur Intel](docs/guide/lecteur-intel.md) indique les commandes et l’état du test sur Mac Intel physique.
 
 Modifiez `src/main.c` ou les PNG sous `assets/`, puis relancez `pixelronin build`. Cette commande enregistre les sources dans `game.wdoc`. Le dernier build réussi reste disponible quand le compilateur signale une erreur.
 

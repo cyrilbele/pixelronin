@@ -112,6 +112,15 @@ def main():
         )["data"]
 
     info = cli("doctor")
+    if (
+        info["os"] != "macos"
+        or info["arch"] != "aarch64"
+        or subprocess.check_output(
+            ["/usr/bin/lipo", "-archs", binary], text=True
+        ).strip()
+        != "arm64"
+    ):
+        raise SystemExit("The release requires a native arm64 macOS CLI.")
     toolchain = Path(info["toolchain"])
     b = cli("build")
     build = Path(b["directory"])

@@ -27,7 +27,7 @@ sh scripts/build-kernel.sh
 python3 scripts/cargo-build.py cli
 ```
 
-La recette de livraison remplace les chemins locaux du dépôt et des dépendances par des chemins stables dans les deux binaires. Une fois le cache Cargo rempli, la commande suivante reconstruit les sources dans un autre dossier, en mode Cargo hors ligne, et compare le SHA-256 du CLI macOS et du noyau WASM octet par octet.
+La recette de livraison compile le CLI et sa bibliothèque SDL pour le processeur `apple-m1`. Elle remplace les chemins locaux du dépôt et des dépendances par des chemins stables. Une fois le cache Cargo rempli, la commande suivante reconstruit les sources dans un autre dossier, en mode Cargo hors ligne, et compare le SHA-256 du CLI macOS et du noyau WASM octet par octet.
 
 ```sh
 python3 scripts/check-source-build.py --output .work/reconstruction.json

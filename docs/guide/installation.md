@@ -11,7 +11,7 @@ pixelronin docs search sprites
 
 `doctor` indique l’emplacement des outils de compilation. Le compilateur fonctionne hors ligne. Le lecteur, la recherche documentaire et la lecture d’un ZIP compilé fonctionnent aussi depuis le binaire seul. Si la sortie audio du Mac est indisponible, lancez `pixelronin play --mute`.
 
-Le kit de cette livraison cible macOS Apple Silicon. L’exécution sur Intel, Linux et Windows figure dans le rapport de validation. La construction du SDK depuis les sources est décrite dans `pixelronin docs show developpement`.
+Le kit natif cible les Mac Apple Silicon à partir du M1, sous macOS 26 ou ultérieur. Les compilateurs et le lecteur s’exécutent directement en arm64. La construction du SDK depuis les sources est décrite dans `pixelronin docs show developpement`.
 
 ## Utiliser une autre copie de la toolchain
 
