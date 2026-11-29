@@ -41,6 +41,7 @@ def copy_sources(target):
             ignore=shutil.ignore_patterns("node_modules", "__pycache__", ".DS_Store"),
         )
     for name in [
+        ".cargo/config.toml",
         ".gitignore",
         "AGENTS.md",
         "Cargo.lock",
@@ -53,7 +54,9 @@ def copy_sources(target):
         "design-qa.md",
         "THIRD_PARTY_NOTICES.md",
     ]:
-        shutil.copy2(ROOT / name, target / name)
+        destination = target / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / name, destination)
     # Git does not track empty directories. A working copy and a fresh clone must ship the same tree.
     for directory, _, _ in os.walk(target, topdown=False):
         folder = Path(directory)
