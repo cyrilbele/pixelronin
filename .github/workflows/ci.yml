@@ -18,6 +18,9 @@ jobs:
       HOMEBREW_NO_AUTO_UPDATE: 1
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
       - name: Set up development tools
         run: |
           test "$(uname -m)" = arm64
@@ -26,7 +29,8 @@ jobs:
           rustup component add llvm-tools-preview
           python3 scripts/bootstrap-macos.py
           python3 -m venv .tools/art-venv
-          .tools/art-venv/bin/python -m pip install Pillow==11.3.0
+          # The arm64 Pillow wheel bundles the PNG encoder used for the reference atlases.
+          .tools/art-venv/bin/python -m pip install --only-binary=:all: Pillow==11.3.0
           npm ci --prefix studio/editor --ignore-scripts --no-fund --no-audit
           npm ci --prefix tests/browser --ignore-scripts --no-fund --no-audit
           tests/browser/node_modules/.bin/playwright-core install chromium webkit

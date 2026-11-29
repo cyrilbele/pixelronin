@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Regenerate Ronin Dodge's original, hard-edged pixel atlases (Pillow 11.3)."""
+"""Regenerate Ronin Dodge's original pixel atlases.
+
+The reference PNGs use the macOS arm64 Pillow 11.3.0 wheel for CPython 3.13.
+"""
 
 import argparse
 from pathlib import Path
