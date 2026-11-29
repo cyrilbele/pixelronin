@@ -17,8 +17,8 @@ Les cases P0 suivent la première livraison. P1 regroupe la suite immédiate et 
 - [x] 12. Runner WASM : Canvas, inputs, audio WebAudio après geste utilisateur, pause/reset, import build, export ZIP; Web Worker si utile. Tester navigateur Safari et Chromium, gérer restrictions audio et stockage.
 - [x] 13. Démo Ronin Dodge : écran titre, déplacement, obstacles, collisions, score, game over, restart, sprites originaux et au moins un effet sonore. Jeu court complet; mêmes sources et ROM pour les deux runners.
 - [x] 14. Diagnostics : RAM, taille ROM, palettes, colonnes sprites globales/par ligne, timing CPU/VBlank lorsque mesurable; distinguer warning et erreur, fournir frame et coordonnées.
-- [ ] 15. Validation : replay déterministe, captures golden, comparaison indépendante, export flashcart documenté, test physique AES/MVS si disponible. Rapport PASS/FAIL/NOT TESTED par cible.
-- [ ] 16. Livraison : quickstart, documentation atomique, exemples, licences, artefacts macOS/WASM, rapport CI, limitations et instructions de test physique.
+- [x] 15. Validation du replay, des captures golden, des parcours longs et de l’export NeoSD. Comparaison indépendante dans MAME AES et MVS. Le rapport consigne les résultats par cible. Consoles AES/MVS et flashcart physiques • NOT TESTED.
+- [x] 16. Livraison du kit Apple Silicon, du lecteur WASM, de Ronin Dodge, des treize guides Markdown embarqués, des licences et des sources des outils. L’extraction hors ligne, la reconstruction, les limites et le protocole d’essai physique sont documentés. Workflow de CI vérifié localement. CI hébergée • NOT TESTED.
 
 ## P1 — productivité
 - [ ] Connect local Rust : watch, sync WDoc, authentification, conflits et mode offline; pas de serveur local ouvert sans contrôle.

@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "engine": "webkit",
+  "browser": "26.4",
+  "expected_min_frames": 120000,
+  "start_utc": "2026-11-29T11:07:25.088Z",
+  "real_play_seconds": 2028.294,
+  "frame": 120000,
+  "watchdog_resets": 0,
+  "pc": 4810,
+  "unsupported_bank_writes": 0,
+  "wasm_memory_bytes": 8126464,
+  "rgba_sha256": "4689a20c73e9125f188f8fac2844f7af9d58f687b7c57d5f6300bcb5746f7bdd",
+  "audio": {
+    "started": 120001,
+    "ended": 120001,
+    "maxPending": 7,
+    "peak": 0.333282470703125
+  },
+  "cartridge_sha256": "f334a97e53c8aa72ca66733d1aa2985bde06046469e5eb29bfcf729d6e246df3",
+  "cli_sha256": "9fab447b3400f4176ee4896fba635b71b5a70df9ece2d33421f670565cd0819a",
+  "html_sha256": "7d5600e475be0b828cf7d1af9c08d6fc90bd1ce576f5db72c0913bc4f4f930cc",
+  "replay_sha256": "6fd2c0a1457e578c602bcdf1d94d52e509ffbd189548f11192c25eb52b2dc0df",
+  "native_rgba_sha256": "4689a20c73e9125f188f8fac2844f7af9d58f687b7c57d5f6300bcb5746f7bdd",
+  "remote_requests": 0
+}
