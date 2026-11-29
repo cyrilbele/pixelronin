@@ -181,23 +181,35 @@ def main():
             dest / "clone.neo",
         )
         assert sha(dest / "clone.neo") == sha(sample / "Ronin-Dodge.neo")
-        manuals = dest / "Mon manuel"
-        pages = run(dest, "docs", "export", manuals)["count"]
-        index = (manuals / "README.md").read_text()
-        for f in (root / "docs/guide").glob("*.md"):
-            assert (
-                manuals / f.name
-            ).read_bytes() == f.read_bytes() and f"]({f.name})" in index
-        standalone = dest / "lecteur-seul"
+        isolated_dir = dest / "Binaire isolé"
+        isolated_dir.mkdir()
+        standalone = isolated_dir / "pixelronin"
         shutil.copy2(cli, standalone)
 
         def read_standalone(*args):
             return json.loads(
                 subprocess.check_output(
-                    [standalone, "--json", *args], cwd=dest, env=env
+                    [standalone, "--json", *args], cwd=isolated_dir, env=env
                 )
             )["data"]
 
+        manuals = dest / "Mon manuel"
+        pages = read_standalone("docs", "export", manuals)["count"]
+        guide_files = sorted((root / "docs/guide").glob("*.md"))
+        assert pages == len(guide_files) == d["manual_pages"]
+        assert {f.name for f in manuals.iterdir()} == {
+            "README.md",
+            *(f.name for f in guide_files),
+        }
+        index = (manuals / "README.md").read_text()
+        for f in guide_files:
+            assert (
+                manuals / f.name
+            ).read_bytes() == f.read_bytes() and f"]({f.name})" in index
+        assert (
+            read_standalone("docs", "show", "graphismes")["markdown"]
+            == (manuals / "graphismes.md").read_text()
+        )
         assert (
             read_standalone("docs", "search", "palette", "transparence")["results"][0][
                 "id"
@@ -246,6 +258,7 @@ def main():
             "local_document_links": links,
             "manual_c_example_built": True,
             "standalone_read_and_render": True,
+            "standalone_manual_pages_verified": pages,
             "package_sha256": sha(args.archive),
             "cart_sha256": sha(cart),
             "kernel_sha256": d["kernel_sha256"],

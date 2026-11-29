@@ -17,8 +17,10 @@ Essais locaux du 29 novembre 2026 sur un Mac Apple M4 Pro, sous macOS 26.6.2. La
 | WDoc | PASS | Le validateur officiel à la révision `ece3013` accepte le document initial, une révision, une restauration et une migration depuis un projet sans manifeste. Les tests Rust couvrent aussi corruption, conflits d’écriture, couverture personnalisée et octets binaires. |
 | SDK C et import PNG | PASS | Tests hôte pour AABB, score, transitions, animation, entrées, RNG, allocation et débordement de compteur. Les deux atlas redessinés depuis le générateur original sont identiques aux PNG livrés. Les tests de packing décodent chaque pixel C et FIX et couvrent la transparence, les flips et la quantification. |
 | Budgets et diagnostics | PASS | Une fixture de 99 colonnes signale la ligne 80 à l’image 2, limite 96. Une autre déclenche six resets en cinquante images, premier reset à l’image 8. Une sélection de banque P hors profil donne l’image 1, l’adresse 0x2FFFF0 et le PC 0x1810. Les deux erreurs donnent le code de sortie 3. |
-| Exécution native et diagnostic de longue durée | EN COURS | Deux exécutions distinctes de 552 000 images sont suivies. Le relevé final précisera les versions de l’hôte et les chronologies. |
-| Kit extrait sur Mac et manuel autonome | PASS | Le test extrait le kit hors du dépôt, interdit le réseau au niveau de macOS et limite le `PATH` à `/usr/bin:/bin`. Il vérifie la tranche arm64 unique et la signature des 16 fichiers Mach-O, recompile le WDoc, le modèle neuf et le C copié du manuel, puis reconstruit P1 avec les objets de relink. Une copie isolée du CLI retrouve la documentation et produit la capture attendue. |
+| Diagnostic du CLI M1 livré sur 552 000 images | PASS | En 29 min 44 s, le replay a appliqué 13 800 changements de boutons. Aucun reset watchdog, aucune sélection de banque hors profil. L’image finale a pour SHA-256 `4689a20c73e9125f188f8fac2844f7af9d58f687b7c57d5f6300bcb5746f7bdd`. |
+| Chrome à cadence réelle | PASS | Après 50 min 41 s, les pixels du Canvas et le PC 68000 de l’image 180 004 concordent avec le rendu natif. Zéro requête distante, zéro reset et 8 126 464 octets de mémoire WASM du début à la fin. WebAudio a émis 180 010 tampons, avec huit au maximum en attente de fin. [Relevé Chrome](validation/endurance-chrome.json) |
+| Sessions longues SDL et WebKit | EN COURS | Sessions à cadence réelle en cours de comparaison avec le rendu natif. |
+| Kit extrait sur Mac et manuel autonome | PASS | Le test extrait le kit hors du dépôt, interdit le réseau au niveau de macOS et limite le `PATH` à `/usr/bin:/bin`. Il vérifie la tranche arm64 unique et la signature des 16 fichiers Mach-O, recompile le WDoc, le modèle neuf et le C copié du manuel, puis reconstruit P1 avec les objets de relink. Une copie isolée du CLI exporte les 13 pages Markdown à l’octet près, retrouve le guide des graphismes par recherche et produit la capture attendue. |
 | Reconstruction du SDK | PASS | Après déplacement des sources dans un chemin extérieur avec espaces et accent, le CLI macOS et le module WASM reconstruits avec le cache Cargo hors ligne ont chacun la même empreinte SHA-256 que leur référence. Un clone Git neuf du commit `01a3879` a aussi reproduit ces deux fichiers et la cartouche complète. |
 | Sources de la chaîne 68000 et Z80 | PASS | Les Command Line Tools d’Apple ont recompilé les neuf exécutables à partir du compagnon de sources, avec le réseau interdit par macOS. GCC 15.3.0, binutils 2.44 et les outils Z80 de SDCC 4.4.0 ont produit la même cartouche avec les bibliothèques cibles du kit. Le contrôle des cinq binutils seuls retrouve aussi les mêmes octets. [Neuf exécutables](validation/outils-croises.json) · [Binutils seuls](validation/binutils.json) |
 | CI GitHub hébergée | NOT TESTED | Le workflow macOS arm64 est fourni et ses commandes s’exécutent localement. Aucun résultat de CI distante n’est revendiqué. |
@@ -60,6 +62,8 @@ Le rapport des navigateurs contient les six empreintes par moteur. Les captures 
 
 Les relevés de l’hôte et du validateur WDoc précisent les résultats et les empreintes de leurs entrées. [Tests hôte](validation/hote.json) · [Validateur WDoc](validation/wdoc.json) · [Reconstruction hors ligne](validation/reconstruction.json) · [Reconstruction depuis Git](validation/clone.json)
 
+Le contrôle hors ligne donne la tranche native et la version minimale de macOS inscrite dans chaque exécutable et bibliothèque. Il identifie aussi les octets de la cartouche, du lecteur HTML, de l’export NeoSD et de P1 reconstruite. Le fichier `verification-distribution.json` qui accompagne l’archive ajoute son empreinte et le nombre de liens documentaires vérifiés. [Kit extrait et manuel embarqué](validation/kit-hors-ligne.json)
+
 ## Empreintes de référence
 
 | Fichier | SHA-256 |
@@ -69,6 +73,8 @@ Les relevés de l’hôte et du validateur WDoc précisent les résultats et les
 | Pixels du titre à l’image 120 | `0fbc12eea9ab6320a78f86058dbbb33d57febb23b984922e015c5e96c5ba6fbe` |
 | Noyau WASM livré | `768f878ab60e68dbe5fa26294941e7026d6a64cbf62cc18565edc3bd6726da98` |
 | CLI macOS arm64 livré | `9fab447b3400f4176ee4896fba635b71b5a70df9ece2d33421f670565cd0819a` |
+| Lecteur autonome avec Ronin Dodge | `7d5600e475be0b828cf7d1af9c08d6fc90bd1ce576f5db72c0913bc4f4f930cc` |
+| Paquet compagnon des sources de la chaîne | `43f8426877457793e0e5e0e57b8a551e642270e85b10283ef864de9f64d3d384` |
 
 ## Reproduire
 
@@ -116,8 +122,10 @@ Le parcours applique 13 800 changements d’entrées sur 552 000 images. Le test
 ```sh
 cart="$(target/release/pixelronin --json --project .work/demo build | python3 -c 'import json,sys; print(json.load(sys.stdin)["data"]["package"])')"
 python3 scripts/endurance.py --cli target/release/pixelronin --cart "$cart" --mode play --output .work/endurance
+python3 scripts/endurance.py --cli dist/PixelRonin-macOS-arm64/bin/pixelronin --cart "$cart" --mode play --frames 216000 --output .work/endurance-kit
 python3 scripts/endurance.py --cli target/release/pixelronin --cart "$cart" --project .work/demo --mode check --output .work/endurance-diagnostic
 node tests/browser/endurance.mjs .work/player.html .work/endurance/inputs.json target/release/pixelronin "$cart" 180000 .work/endurance-chrome
+node tests/browser/endurance.mjs .work/player.html .work/endurance/inputs.json target/release/pixelronin "$cart" 120000 .work/endurance-webkit webkit
 ```
 
-Le dernier test charge le replay dans le lecteur HTML, laisse tourner le Canvas et WebAudio à cadence réelle, puis demande au CLI natif de rendre le numéro d’image effectivement observé par Chrome. Il compare l’empreinte des pixels et le compteur programme 68000. `PIXELRONIN_CHROME` peut désigner l’exécutable d’un Chrome déjà installé.
+Les essais navigateur chargent le replay dans le lecteur HTML et laissent tourner le Canvas et WebAudio à cadence réelle. Ils demandent ensuite au CLI natif de rendre le numéro d’image effectivement observé et comparent l’empreinte des pixels et le compteur programme 68000. WebKit charge le HTML et le replay locaux avec les requêtes HTTP(S) bloquées, puis le banc d’essai active aussi son mode hors ligne. `PIXELRONIN_CHROME` peut désigner l’exécutable d’un Chrome déjà installé.

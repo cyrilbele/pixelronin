@@ -31,7 +31,13 @@ def main():
     if args.project and args.mode != "check":
         parser.error("--project is used with --mode check")
     binary = args.cli.resolve()
-    doctor = json.loads(subprocess.check_output([binary, "--json", "doctor"]))["data"]
+    # A copied reader can play a cartridge with no compiler next to it. Doctor also checks the compiler.
+    doctor = subprocess.run([binary, "--json", "doctor"], capture_output=True)
+    kernel = (
+        json.loads(doctor.stdout)["data"]["kernel_sha256"]
+        if doctor.returncode == 0
+        else None
+    )
     dest = args.output.resolve()
     dest.mkdir(parents=True, exist_ok=True)
     cart = args.cart.resolve()
@@ -67,7 +73,7 @@ def main():
         "mode": args.mode,
         "cartridge_sha256": sha,
         "cli_sha256": hashlib.sha256(binary.read_bytes()).hexdigest(),
-        "kernel_sha256": doctor["kernel_sha256"],
+        "kernel_sha256": kernel,
         "replay_sha256": hashlib.sha256(record.read_bytes()).hexdigest(),
         "events": len(events),
     }

@@ -52,6 +52,11 @@ def copy_sources(target):
         "THIRD_PARTY_NOTICES.md",
     ]:
         shutil.copy2(ROOT / name, target / name)
+    # Git does not track empty directories. A working copy and a fresh clone must ship the same tree.
+    for directory, _, _ in os.walk(target, topdown=False):
+        folder = Path(directory)
+        if folder != target and not any(folder.iterdir()):
+            folder.rmdir()
 
 
 def archive(tree, output):
