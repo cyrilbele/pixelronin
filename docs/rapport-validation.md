@@ -19,7 +19,8 @@ Essais locaux du 29 novembre 2026 sur un Mac Apple M4 Pro, sous macOS 26.6.2. La
 | Budgets et diagnostics | PASS | Une fixture de 99 colonnes signale la ligne 80 à l’image 2, limite 96. Une autre déclenche six resets en cinquante images, premier reset à l’image 8. Une sélection de banque P hors profil donne l’image 1, l’adresse 0x2FFFF0 et le PC 0x1810. Les deux erreurs donnent le code de sortie 3. |
 | Exécution native et diagnostic de longue durée | EN COURS | Deux exécutions distinctes de 552 000 images sont suivies. Le relevé final précisera les versions de l’hôte et les chronologies. |
 | Kit extrait sur Mac et manuel autonome | PASS | Le test extrait le kit hors du dépôt, interdit le réseau au niveau de macOS et limite le `PATH` à `/usr/bin:/bin`. Il vérifie la tranche arm64 unique et la signature des 16 fichiers Mach-O, recompile le WDoc, le modèle neuf et le C copié du manuel, puis reconstruit P1 avec les objets de relink. Une copie isolée du CLI retrouve la documentation et produit la capture attendue. |
-| Reconstruction du SDK | PASS | Après déplacement des sources dans un chemin extérieur avec espaces et accent, le CLI macOS et le module WASM reconstruits avec le cache Cargo hors ligne ont chacun la même empreinte SHA-256 que leur référence. |
+| Reconstruction du SDK | PASS | Après déplacement des sources dans un chemin extérieur avec espaces et accent, le CLI macOS et le module WASM reconstruits avec le cache Cargo hors ligne ont chacun la même empreinte SHA-256 que leur référence. Un clone Git neuf du commit `01a3879` a aussi reproduit ces deux fichiers et la cartouche complète. |
+| Sources de la chaîne 68000 et Z80 | PASS | Les Command Line Tools d’Apple ont recompilé les neuf exécutables à partir du compagnon de sources, avec le réseau interdit par macOS. GCC 15.3.0, binutils 2.44 et les outils Z80 de SDCC 4.4.0 ont produit la même cartouche avec les bibliothèques cibles du kit. Le contrôle des cinq binutils seuls retrouve aussi les mêmes octets. [Neuf exécutables](validation/outils-croises.json) · [Binutils seuls](validation/binutils.json) |
 | CI GitHub hébergée | NOT TESTED | Le workflow macOS arm64 est fourni et ses commandes s’exécutent localement. Aucun résultat de CI distante n’est revendiqué. |
 | AES/MVS physiques, flashcart NeoSD, Linux, Windows | NOT TESTED | Aucune console ni cartouche matérielle n’a participé à cette session. La chaîne de compilation du jeu distribuée est arm64. Les étapes sur console sont dans le [manuel MAME et matériel](guide/mame.md). |
 
@@ -57,7 +58,7 @@ Les mesures sont conservées avec la cartouche de référence. [Comparaison MAME
 
 Le rapport des navigateurs contient les six empreintes par moteur. Les captures montrent la lecture du HTML autonome sur un écran de bureau et dans une fenêtre de 375 pixels de large. [Mesures des navigateurs](validation/navigateurs.json) · [Capture bureau](validation/lecteur-bureau.png) · [Capture mobile](validation/lecteur-mobile.png)
 
-Les relevés de l’hôte et du validateur WDoc précisent les résultats et les empreintes de leurs entrées. [Tests hôte](validation/hote.json) · [Validateur WDoc](validation/wdoc.json) · [Reconstruction hors ligne](validation/reconstruction.json)
+Les relevés de l’hôte et du validateur WDoc précisent les résultats et les empreintes de leurs entrées. [Tests hôte](validation/hote.json) · [Validateur WDoc](validation/wdoc.json) · [Reconstruction hors ligne](validation/reconstruction.json) · [Reconstruction depuis Git](validation/clone.json)
 
 ## Empreintes de référence
 
@@ -101,9 +102,12 @@ python3 scripts/package.py --project .work/demo
 python3 scripts/check-source-build.py --output .work/reconstruction.json
 /usr/bin/sandbox-exec -p '(version 1) (allow default) (deny network*)' "$(command -v python3)" scripts/check-distribution.py dist/PixelRonin-macOS-arm64.tar.gz --check-network-denied --output .work/distribution.json
 python3 scripts/toolchain-sources.py --out dist/PixelRonin-toolchain-sources.tar
+python3 scripts/check-toolchain-sources.py --kit dist/PixelRonin-macOS-arm64 --sources dist/PixelRonin-toolchain-sources.tar --output .work/binutils.json
 ```
 
 La construction de jeux, le manuel et la lecture fonctionnent hors ligne avec le kit extrait. Les installations de dépendances ci-dessus concernent la reconstruction et la validation du SDK. Les commandes de création utilisent des dossiers neufs. Le kit macOS porte des signatures ad hoc, sans notarisation Apple.
+
+Pour reconstruire les neuf exécutables de la chaîne croisée, ajoutez `--full` à la commande `check-toolchain-sources.py`. Ce contrôle utilise les bibliothèques de développement GMP, MPFR, MPC et isl et les en-têtes Boost pour configurer SDCC. Le contrôle local a utilisé Boost 1.87.0. Les options et les chemins sont décrits dans le fichier `source/third_party/toolchain/README.md` du kit. [Empreinte de l’archive Boost utilisée](https://archives.boost.io/release/1.87.0/source/boost_1_87_0.tar.bz2.json)
 
 ## Reproduire les essais d’endurance
 

@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "source_archives_sha256": {
+    "binutils-2.44.tar.bz2": "f66390a661faa117d00fab2e79cf2dc9d097b42cc296bf3f8677d1e7b452dc3a"
+  },
+  "source_companion_sha256": "43f8426877457793e0e5e0e57b8a551e642270e85b10283ef864de9f64d3d384",
+  "native_arch": "arm64",
+  "native_target_cpu": "apple-m1",
+  "assembler_target": "m68k-neogeo-elf",
+  "rebuilt_tools": [
+    "as",
+    "ld",
+    "nm",
+    "objcopy",
+    "size"
+  ],
+  "system_path": "/usr/bin:/bin:/usr/sbin:/sbin",
+  "target_runtime": "from the extracted kit",
+  "cartridge_sha256": "f334a97e53c8aa72ca66733d1aa2985bde06046469e5eb29bfcf729d6e246df3",
+  "reference_cartridge_sha256": "f334a97e53c8aa72ca66733d1aa2985bde06046469e5eb29bfcf729d6e246df3"
+}

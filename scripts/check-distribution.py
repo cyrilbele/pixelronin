@@ -87,6 +87,7 @@ def main():
             *sorted((root / "toolchain/bin").iterdir()),
             *sorted((root / "toolchain/dylibs").iterdir()),
         ]
+        deployment_targets = {}
         for binary in binaries:
             architectures = subprocess.check_output(
                 ["/usr/bin/lipo", "-archs", binary], env=env, text=True
@@ -115,6 +116,9 @@ def main():
             cmds = subprocess.check_output(
                 ["/usr/bin/otool", "-l", binary], env=env, text=True
             )
+            minimum = re.search(r"^\s*minos\s+([\d.]+)\s*$", cmds, re.M)
+            assert minimum, (binary.name, "missing macOS deployment target")
+            deployment_targets[str(binary.relative_to(root))] = minimum.group(1)
             assert "@@HOMEBREW_PREFIX@@" not in cmds and "/opt/homebrew" not in cmds, (
                 binary
             )
@@ -233,6 +237,11 @@ def main():
             "pages": pages,
             "macho_signatures_verified": len(binaries),
             "macho_architectures": ["arm64"],
+            "macho_minimum_macos": deployment_targets,
+            "kit_minimum_macos": max(
+                deployment_targets.values(),
+                key=lambda value: tuple(map(int, value.split("."))),
+            ),
             "network_denial_verified": args.check_network_denied,
             "local_document_links": links,
             "manual_c_example_built": True,

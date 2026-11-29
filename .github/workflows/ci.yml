@@ -67,6 +67,7 @@ jobs:
           python3 scripts/package.py --project .work/demo --evidence .work/evidence
           /usr/bin/sandbox-exec -p '(version 1) (allow default) (deny network*)' "$(command -v python3)" scripts/check-distribution.py dist/PixelRonin-macOS-arm64.tar.gz --check-network-denied --output .work/evidence/distribution.json
           python3 scripts/toolchain-sources.py --out dist/PixelRonin-toolchain-sources.tar
+          python3 scripts/check-toolchain-sources.py --kit dist/PixelRonin-macOS-arm64 --sources dist/PixelRonin-toolchain-sources.tar --output .work/evidence/binutils.json
           (cd dist && shasum -a 256 PixelRonin-macOS-arm64.tar.gz PixelRonin-toolchain-sources.tar > SHA256SUMS)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

@@ -65,6 +65,7 @@ def main():
                 "scripts/relocate-toolchain.py",
                 "scripts/bootstrap-macos.py",
                 "scripts/toolchain-sources.py",
+                "scripts/check-toolchain-sources.py",
                 "THIRD_PARTY_NOTICES.md",
             ]:
                 bundle.add(

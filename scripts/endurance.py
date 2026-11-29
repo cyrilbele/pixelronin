@@ -26,6 +26,12 @@ def main():
         "--project", type=Path, help="Read debug symbols from this build when checking."
     )
     args = parser.parse_args()
+    if args.frames < 1:
+        parser.error("--frames must be positive")
+    if args.project and args.mode != "check":
+        parser.error("--project is used with --mode check")
+    binary = args.cli.resolve()
+    doctor = json.loads(subprocess.check_output([binary, "--json", "doctor"]))["data"]
     dest = args.output.resolve()
     dest.mkdir(parents=True, exist_ok=True)
     cart = args.cart.resolve()
@@ -60,7 +66,9 @@ def main():
         "frames": args.frames,
         "mode": args.mode,
         "cartridge_sha256": sha,
-        "cli_sha256": hashlib.sha256(args.cli.read_bytes()).hexdigest(),
+        "cli_sha256": hashlib.sha256(binary.read_bytes()).hexdigest(),
+        "kernel_sha256": doctor["kernel_sha256"],
+        "replay_sha256": hashlib.sha256(record.read_bytes()).hexdigest(),
         "events": len(events),
     }
     start = time.monotonic()
@@ -68,18 +76,16 @@ def main():
     env = {**os.environ, "SDL_VIDEODRIVER": "dummy", "SDL_AUDIODRIVER": "dummy"}
     source = ["--cart", cart]
     if args.project:
-        if args.mode != "check":
-            parser.error("--project is used with --mode check")
         inspection = json.loads(
             subprocess.check_output(
-                [args.cli.resolve(), "--json", "--project", args.project, "inspect"]
+                [binary, "--json", "--project", args.project, "inspect"]
             )
         )
         if inspection["data"]["package_sha256"] != sha:
             raise ValueError("Project and cartridge differ")
         source = ["--project", args.project]
     command = [
-        args.cli.resolve(),
+        binary,
         "--json",
         args.mode,
         *source,
