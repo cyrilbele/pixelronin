@@ -7,9 +7,14 @@ struct StudioFailure: LocalizedError {
   var errorDescription: String? { message }
 }
 
+protocol StudioBackend {
+  func request(_ message: [String: Any], completion: @escaping (Result<Any, Error>) -> Void)
+  func close()
+}
+
 /// A window owns one SDK process. The serial queue preserves request order and
 /// keeps compilation and pipe I/O off the application thread.
-final class Backend {
+final class Backend: StudioBackend {
   private let queue = DispatchQueue(label: "org.pixelronin.studio.sdk", qos: .userInitiated)
   private let executable: URL
   private let cache: URL
@@ -104,7 +109,7 @@ final class Backend {
     try start()
     let method = message["method"] as? String ?? ""
     if !projectLoaded, let projectPath,
-      ["read", "save", "copy", "reload", "build", "lastBuild", "audioLibrary", "audioPreview", "midiSong"].contains(method)
+      ["read", "save", "copy", "reload", "build", "lastBuild", "spriteOp", "audioLibrary", "audioPreview", "midiSong"].contains(method)
     {
       _ = try send(["method": "open", "path": projectPath])
       projectLoaded = true

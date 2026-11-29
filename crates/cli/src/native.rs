@@ -69,7 +69,18 @@ pub fn play(
     replay: Option<&Replay>,
     record: bool,
 ) -> Result<Session> {
-    let mut machine = Machine::new(rom)?;
+    play_with_machine(Machine::new(rom)?, rom, title, limit, mute, replay, record)
+}
+
+fn play_with_machine(
+    mut machine: Machine,
+    rom: &[u8],
+    title: &str,
+    limit: Option<u32>,
+    mute: bool,
+    replay: Option<&Replay>,
+    record: bool,
+) -> Result<Session> {
     let context = sdl(sdl2::init())?;
     let video = sdl(context.video())?;
     let controllers = sdl(context.game_controller())?;
@@ -280,60 +291,5 @@ pub fn play(
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-    use sdl2::sys;
-
-    #[test]
-    fn sdl_virtual_controller_maps_digital_and_analog_inputs() {
-        let sdl = sdl2::init().unwrap();
-        let controllers = sdl.game_controller().unwrap();
-        // This test creates only an SDL virtual device and never writes to a physical one.
-        let index = unsafe {
-            sys::SDL_JoystickAttachVirtual(
-                sys::SDL_JoystickType::SDL_JOYSTICK_TYPE_GAMECONTROLLER,
-                6,
-                21,
-                0,
-            )
-        };
-        assert!(index >= 0, "{}", sdl2::get_error());
-        let controller = controllers.open(index as u32).unwrap();
-        let joystick = unsafe { sys::SDL_JoystickFromInstanceID(controller.instance_id() as i32) };
-        assert!(!joystick.is_null());
-        unsafe {
-            assert_eq!(
-                sys::SDL_JoystickSetVirtualButton(joystick, Button::A as i32, 1),
-                0
-            );
-            assert_eq!(
-                sys::SDL_JoystickSetVirtualButton(joystick, Button::DPadRight as i32, 1),
-                0
-            );
-            assert_eq!(
-                sys::SDL_JoystickSetVirtualAxis(joystick, Axis::LeftY as i32, -24000),
-                0
-            );
-            sys::SDL_JoystickUpdate();
-        }
-        assert_eq!(controller_pad(&controller), A | RIGHT | UP);
-        unsafe {
-            assert_eq!(
-                sys::SDL_JoystickSetVirtualButton(joystick, Button::A as i32, 0),
-                0
-            );
-            assert_eq!(
-                sys::SDL_JoystickSetVirtualButton(joystick, Button::DPadRight as i32, 0),
-                0
-            );
-            assert_eq!(
-                sys::SDL_JoystickSetVirtualAxis(joystick, Axis::LeftY as i32, 1000),
-                0
-            );
-            sys::SDL_JoystickUpdate();
-        }
-        assert_eq!(controller_pad(&controller), 0);
-        drop(controller);
-        assert_eq!(unsafe { sys::SDL_JoystickDetachVirtual(index) }, 0);
-    }
-}
+#[path = "../tests/unit/native.rs"]
+mod tests;

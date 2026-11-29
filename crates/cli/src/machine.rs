@@ -157,3 +157,9 @@ impl Machine {
         Ok((hi << 8) | lo)
     }
 }
+
+#[cfg(test)]
+#[path = "../tests/unit/machine.rs"]
+mod test_machine;
+#[cfg(test)]
+pub(crate) use test_machine::fixture;

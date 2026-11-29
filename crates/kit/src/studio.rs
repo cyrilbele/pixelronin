@@ -144,10 +144,10 @@ impl Session {
         let parent = path.parent().context("missing project folder")?;
         let checkout = path.file_name().is_some_and(|v| v == workspace::ARCHIVE)
             && parent.join(workspace::BASE).is_file();
-        fs::create_dir_all(cache)?;
         let cache = if checkout {
             parent.to_owned()
         } else {
+            fs::create_dir_all(cache)?;
             workspace::private_dir(cache, &hash(path.as_os_str().as_encoded_bytes()))?
         };
         let _guard = workspace::lock(&cache)?;
@@ -338,7 +338,8 @@ fn location(root: &Path, name: &str) -> Result<PathBuf> {
     Ok(at)
 }
 
-pub(crate) fn differences(old: &Files, new: &Files) -> Changes {
+/// Compute the byte-level overlay needed to turn one project draft into another.
+pub fn differences(old: &Files, new: &Files) -> Changes {
     let mut changes: Changes = new
         .iter()
         .filter(|(k, v)| old.get(*k) != Some(v))
@@ -419,3 +420,7 @@ pub(crate) fn publish_checkout(
     // The CLI also reconciles a stale base if the committed archive matches the projection.
     workspace::write_atomic(&root.join(workspace::BASE), hash(next_archive).as_bytes())
 }
+
+#[cfg(test)]
+#[path = "../tests/unit/session.rs"]
+mod tests;

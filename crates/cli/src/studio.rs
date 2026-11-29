@@ -329,9 +329,15 @@ fn dispatch(req: Request, open: &mut Option<Session>, cache: &Path) -> Result<Va
 
 /// One editor window owns a private pipe. stdout contains only framed JSON replies.
 pub fn serve(cache: &Path) -> Result<()> {
+    serve_io(
+        cache,
+        io::stdin().lock(),
+        io::BufWriter::new(io::stdout().lock()),
+    )
+}
+
+fn serve_io(cache: &Path, mut stdin: impl BufRead, mut stdout: impl Write) -> Result<()> {
     let mut open = None;
-    let mut stdin = io::stdin().lock();
-    let mut stdout = io::BufWriter::new(io::stdout().lock());
     let mut buffer = Vec::new();
     loop {
         buffer.clear();
@@ -360,19 +366,5 @@ pub fn serve(cache: &Path) -> Result<()> {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn embedded_cli_opens_its_own_renamed_app() {
-        let tmp = tempfile::tempdir().unwrap();
-        let renamed = tmp.path().join("My Studio Ω.app");
-        for bundle in [&renamed, &tmp.path().join(APP)] {
-            let bin = bundle.join("Contents/MacOS");
-            std::fs::create_dir_all(&bin).unwrap();
-            std::fs::write(bin.join("PixelRoninStudio"), []).unwrap();
-        }
-        let cli = renamed.join("Contents/Resources/SDK/bin/pixelronin");
-        assert_eq!(find_app(&cli).unwrap(), renamed);
-    }
-}
+#[path = "../tests/unit/studio.rs"]
+mod tests;

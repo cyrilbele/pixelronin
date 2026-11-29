@@ -95,11 +95,14 @@ final class Probe: NSObject, WKScriptMessageHandler {
     guard !finished else { return }
     if Date().timeIntervalSince(start) > limit {
       window.web.evaluateJavaScript(
-        "JSON.stringify({url:location.href,status:document.getElementById('status')?.textContent,error:document.getElementById('error-detail')?.textContent,body:document.body?.innerText.slice(0,1000)})"
+        "JSON.stringify({url:location.href,visibility:document.visibilityState,status:document.getElementById('status')?.textContent,error:document.getElementById('error-detail')?.textContent,body:document.body?.innerText.slice(0,1000)})"
       ) { value, error in
+        let session = CGSessionCopyCurrentDictionary() as? [String: Any]
         self.finish(
           [
             "error": "Native probe timed out",
+            "screen_locked": session?["CGSSessionScreenIsLocked"] as? Bool ?? false,
+            "display_asleep": CGDisplayIsAsleep(CGMainDisplayID()) != 0,
             "window": value as? String ?? error?.localizedDescription ?? "",
           ], success: false)
       }

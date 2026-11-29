@@ -23,9 +23,11 @@ jobs:
           test "$(uname -m)" = arm64
           brew install cmake mame
           rustup show active-toolchain
+          rustup component add llvm-tools-preview
           python3 scripts/bootstrap-macos.py
           python3 -m venv .tools/art-venv
           .tools/art-venv/bin/python -m pip install Pillow==11.3.0
+          npm ci --prefix studio/editor --ignore-scripts --no-fund --no-audit
           npm ci --prefix tests/browser --ignore-scripts --no-fund --no-audit
           tests/browser/node_modules/.bin/playwright-core install chromium webkit
       - name: Test Rust and C
@@ -39,6 +41,17 @@ jobs:
           .tools/art-venv/bin/python scripts/draw-demo.py --out .work/art
           cmp examples/ronin-dodge/assets/sprites.png .work/art/sprites.png
           cmp examples/ronin-dodge/assets/fix.png .work/art/fix.png
+      - name: Enforce 80 percent product unit coverage
+        run: python3 scripts/check-unit-coverage.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: PixelRonin-unit-coverage
+          path: |
+            .work/unit-coverage/report.json
+            .work/unit-coverage/lcov.info
+          include-hidden-files: true
+          if-no-files-found: ignore
       - name: Rebuild the kernel and SDK
         run: |
           sh scripts/build-kernel.sh

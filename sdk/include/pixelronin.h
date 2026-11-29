@@ -2,6 +2,14 @@
 #define PIXELRONIN_H
 #include <stdint.h>
 
+/* Memory-mapped cartridge bus. Host-side SDK tests can supply a register bank. */
+#ifndef PR_MMIO8
+#define PR_MMIO8(address) (*(volatile uint8_t *)(address))
+#endif
+#ifndef PR_MMIO16
+#define PR_MMIO16(address) (*(volatile uint16_t *)(address))
+#endif
+
 #define PR_WIDTH 320
 #define PR_HEIGHT 224
 #define PR_UP 1u
@@ -32,7 +40,7 @@ PrInput pr_input(void);
 void pr_sound(uint8_t command);
 /* Include generated pr_audio.h for PR_SONG_* and PR_EFFECT_* constants. */
 static inline void pr_audio_command(uint8_t command) {
-    volatile uint8_t *latch = (volatile uint8_t *)0x320000;
+    volatile uint8_t *latch = &PR_MMIO8(0x320000);
     uint8_t previous = *latch;
     *latch = command;
     /* The library driver toggles its reply for each queued command, including repeats. */
@@ -106,8 +114,8 @@ static inline void pr_graphic_zoom(const PrGraphic *clip, uint16_t column,
                                    uint16_t horizontal, uint16_t vertical) {
     if (!clip || !column || column > 381 || clip->columns > 382u - column ||
         horizontal > 15 || vertical > 255) return;
-    volatile uint16_t *address = (volatile uint16_t *)0x3c0000;
-    volatile uint16_t *data = (volatile uint16_t *)0x3c0002;
+    volatile uint16_t *address = &PR_MMIO16(0x3c0000);
+    volatile uint16_t *data = &PR_MMIO16(0x3c0002);
     for (uint16_t i = 0; i < clip->columns; ++i) {
         *address = 0x8000 + column + i;
         *data = (horizontal << 8) | vertical;

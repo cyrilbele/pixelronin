@@ -73,3 +73,7 @@ impl<'de> Visitor<'de> for Node {
         Ok(Value::Object(out))
     }
 }
+
+#[cfg(test)]
+#[path = "../tests/unit/json.rs"]
+mod tests;

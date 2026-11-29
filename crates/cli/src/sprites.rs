@@ -1,9 +1,8 @@
 use crate::{done, Reply};
-use anyhow::{Context, Result};
+use anyhow::Result;
 use clap::{Args, Subcommand, ValueEnum};
 use pixelronin_kit::{
     graphics::{self, Kind, Operation},
-    studio::{Changes, Session},
     workspace,
 };
 use serde_json::json;
@@ -118,13 +117,17 @@ pub enum Action {
     },
 }
 pub fn run(project: &Path, action: Action, json_output: bool) -> Result<Reply> {
-    let cache = PathBuf::from(std::env::var_os("HOME").context("missing user home directory")?)
-        .join("Library/Caches/org.pixelronin.studio/Projects");
-    let mut session = Session::open(project, &cache)?;
-    let version = session.info()?.version.to_owned();
-    let mut files = session.draft(&Changes::new())?;
-    let before = files.clone();
-    session.sync_graphics(&mut files)?;
+    crate::asset_document::run(project, |session, _, _, files| {
+        session.sync_graphics(files)?;
+        edit(files, action, json_output)
+    })
+}
+
+pub(super) fn edit(
+    files: &mut pixelronin_core::archive::Files,
+    action: Action,
+    json_output: bool,
+) -> Result<(Reply, bool)> {
     if let Action::Sample {
         target: Frame {
             id,
@@ -135,20 +138,23 @@ pub fn run(project: &Path, action: Action, json_output: bool) -> Result<Reply> {
         y,
     } = &action
     {
-        let lib = graphics::seed(&mut files)?;
+        let lib = graphics::seed(files)?;
         let r = lib.resource(id)?;
         let a = r.animation(animation)?;
         anyhow::ensure!(
             *x < r.width && *y < r.height,
             "pixel is outside the full frame"
         );
-        let pixels = graphics::frame_pixels(&files, r, a, *frame)?;
+        let pixels = graphics::frame_pixels(files, r, a, *frame)?;
         let offset = (usize::from(*y) * usize::from(r.width) + usize::from(*x)) * 4;
         let color = &pixels[offset..offset + 4];
-        return Ok(done(
-            "sprites",
-            json!({"id":id,"animation":animation,"frame":frame,"x":x,"y":y,"rgba":color}),
-            format!("#{color}", color = hex::encode(color)),
+        return Ok((
+            done(
+                "sprites",
+                json!({"id":id,"animation":animation,"frame":frame,"x":x,"y":y,"rgba":color}),
+                format!("#{color}", color = hex::encode(color)),
+            ),
+            false,
         ));
     }
     if let Action::Play {
@@ -157,7 +163,7 @@ pub fn run(project: &Path, action: Action, json_output: bool) -> Result<Reply> {
         cycles,
     } = &action
     {
-        let lib = graphics::seed(&mut files)?;
+        let lib = graphics::seed(files)?;
         let r = lib.resource(id)?;
         let a = r.animation(animation)?;
         let paths = (1..=a.frames)
@@ -165,7 +171,7 @@ pub fn run(project: &Path, action: Action, json_output: bool) -> Result<Reply> {
             .collect::<Result<Vec<_>>>()?;
         if !json_output && io::stdout().is_terminal() {
             let frames = (1..=a.frames)
-                .map(|f| graphics::frame_pixels(&files, r, a, f))
+                .map(|f| graphics::frame_pixels(files, r, a, f))
                 .collect::<Result<Vec<_>>>()?;
             let step = usize::from(r.width)
                 .div_ceil(64)
@@ -213,13 +219,16 @@ pub fn run(project: &Path, action: Action, json_output: bool) -> Result<Reply> {
                 }
             }
         }
-        return Ok(done(
-            "sprites",
-            json!({"id":id,"animation":animation,"frames":paths,"fps":a.fps,"loop":a.looping,"cycles":cycles}),
-            format!(
-                "{} / {} · {} frames at {} FPS",
-                r.name, a.name, a.frames, a.fps
+        return Ok((
+            done(
+                "sprites",
+                json!({"id":id,"animation":animation,"frames":paths,"fps":a.fps,"loop":a.looping,"cycles":cycles}),
+                format!(
+                    "{} / {} · {} frames at {} FPS",
+                    r.name, a.name, a.frames, a.fps
+                ),
             ),
+            false,
         ));
     }
     let mut png = None;
@@ -347,28 +356,23 @@ pub fn run(project: &Path, action: Action, json_output: bool) -> Result<Reply> {
             Operation::List
         }
     };
-    let lib = graphics::operate(&mut files, &op, png.as_deref())?;
+    let lib = graphics::operate(files, &op, png.as_deref())?;
     if let Some((out, id, anim, frame)) = output {
         let r = lib.resource(&id)?;
         let a = r.animation(&anim)?;
         let data = match frame {
             Some(f) => files[&r.frame_path(a, f)?].clone(),
-            None => graphics::preview(&files, r, a)?,
+            None => graphics::preview(files, r, a)?,
         };
         workspace::write_atomic(&out, &data)?;
-        return Ok(done(
-            "sprites",
-            json!({"path":out,"animation":anim,"frames":frame.map_or(a.frames,|_|1),"bytes":data.len()}),
-            format!("Exported {}", out.display()),
+        return Ok((
+            done(
+                "sprites",
+                json!({"path":out,"animation":anim,"frames":frame.map_or(a.frames,|_|1),"bytes":data.len()}),
+                format!("Exported {}", out.display()),
+            ),
+            false,
         ));
-    }
-    if write {
-        let updates = files
-            .iter()
-            .filter(|(k, v)| before.get(*k) != Some(v))
-            .map(|(k, v)| (k.clone(), Some(v.clone())))
-            .collect();
-        session.save(&version, &updates)?;
     }
     let mut lines = Vec::new();
     for r in &lib.resources {
@@ -391,9 +395,8 @@ pub fn run(project: &Path, action: Action, json_output: bool) -> Result<Reply> {
     if lines.is_empty() {
         lines.push("No graphics resources yet.".into());
     }
-    Ok(done(
-        "sprites",
-        json!({"library":lib,"revision":session.info()?.revision,"version":session.info()?.version}),
-        lines.join("\n"),
+    Ok((
+        done("sprites", json!({"library":lib}), lines.join("\n")),
+        write,
     ))
 }

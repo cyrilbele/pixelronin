@@ -17,7 +17,7 @@ Read these Markdown pages in a text editor or run `pixelronin docs show PAGE`. S
 | Measure game resource use | [Validation](guide/validation.md) |
 | Compare with MAME and test a console | [MAME and physical hardware](guide/mame.md) |
 | Integrate a player or inspect its timing | [Machine contract](guide/machine.md) |
-| Rebuild the SDK or relink a game | [Development](guide/development.md) |
+| Rebuild the SDK, measure unit test coverage or relink a game | [Development](guide/development.md) |
 | Find source code and license notices | [Licenses](guide/licenses.md) |
 
 The release records cover Studio’s edit–save–play workflow, cartridge compatibility and implementation decisions. [Studio validation](studio-validation.md), [first SDK validation](validation-report.md) and [architecture decision](adr/0001-sdk-design.md).

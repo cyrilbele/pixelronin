@@ -2,6 +2,12 @@
 
 Studio was tested locally on an Apple M4 Pro running macOS 26.6.2 (25G83). The kit targets Apple Silicon starting with M1 and requires macOS 26. The editor, compiler, emulator and manual are bundled in **PixelRonin Studio.app**. [Launch and editing guide](guide/studio.md)
 
+## Unit test coverage
+
+On November 29, 2026 the unit tests covered **9,343 of 10,808 executable product lines (86.45%)**. Replaying the earlier suite on revision `8bd8f5b` measured 2,429 of 10,751 lines (22.59%). Every measured component cleared 80%. The source checkout includes an 80% overall gate and reports uncovered lines for each file. [Coverage by component](validation/unit-coverage.json) · [Run the gate](guide/development.md#measure-unit-test-coverage)
+
+The packaged Chromium and WebKit workflows also passed. They edited code, animation frames, music and sound effects, reopened the saved WDoc, played its cartridge and searched the embedded manual. Native launch and SDK recovery passed. The Mac display was locked during the separate onscreen playback check, and WebKit suspended its animation frames. These runs are independent of the unit-coverage measurement.
+
 ## Visual audio workspace
 
 The packaged editor created and duplicated songs, renamed one, changed its tempo, placed a piano-roll note in the second half of a reused eight-measure block and preserved the edit through save and reopen. A two-note MIDI chord was assigned to separate FM voices with a selected preset. The effect editor imported a WAV, changed layer timing, trim, fade and normalization, edited a synth envelope and played the result over the selected song in the running game. Chromium and WebKit ran this workflow offline. The native AppKit window also reopened a migrated song and produced PCM from its cartridge.

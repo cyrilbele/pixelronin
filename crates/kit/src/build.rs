@@ -499,7 +499,14 @@ pub(crate) fn build_with(
     root: &Path,
     snapshot: impl FnOnce() -> Result<workspace::Snapshot>,
 ) -> Result<Build> {
-    let tc = toolchain()?;
+    build_with_tools(root, &toolchain()?, snapshot)
+}
+
+fn build_with_tools(
+    root: &Path,
+    tc: &Path,
+    snapshot: impl FnOnce() -> Result<workspace::Snapshot>,
+) -> Result<Build> {
     let build_root = workspace::private_dir(root, "build")?;
     let lock_path = build_root.join(".build.lock");
     if let Ok(m) = fs::symlink_metadata(&lock_path) {
@@ -512,7 +519,7 @@ pub(crate) fn build_with(
         .open(lock_path)?;
     guard.lock_exclusive()?;
     let snapshot = snapshot()?;
-    let key = fingerprint(&snapshot.files, &tc)?;
+    let key = fingerprint(&snapshot.files, tc)?;
     let dir = build_root.join(&key);
     let (sha, hit) = if let Ok(sha) = checked_build(&dir, &key) {
         (sha, true)
@@ -524,7 +531,7 @@ pub(crate) fn build_with(
         let out = stage.path().join("output");
         fs::create_dir(&work)?;
         fs::create_dir(&out)?;
-        let sha = compile(&snapshot.files, &tc, &work.canonicalize()?, &out, &key)?;
+        let sha = compile(&snapshot.files, tc, &work.canonicalize()?, &out, &key)?;
         fs::write(
             out.join("artifacts.json"),
             serde_json::to_vec_pretty(&output_hashes(&out)?)?,
@@ -578,3 +585,7 @@ pub fn current(root: &Path) -> Result<PathBuf> {
     );
     Ok(dir)
 }
+
+#[cfg(test)]
+#[path = "../tests/unit/build.rs"]
+mod tests;

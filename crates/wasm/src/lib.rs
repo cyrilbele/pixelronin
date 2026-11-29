@@ -1,5 +1,5 @@
 //! A fresh WebAssembly instance represents a power-on. Its exports never reach the host OS.
-#![cfg(target_arch = "wasm32")]
+#![cfg(any(target_arch = "wasm32", test))]
 use pixelronin_core::{archive, Cartridge, CHIPS, PACKAGE_LIMIT};
 use std::cell::RefCell;
 
@@ -150,3 +150,7 @@ pub extern "C" fn pr_id_ptr() -> *const u8 {
 pub extern "C" fn pr_id_len() -> usize {
     GUEST.with_borrow(|g| g.id.len())
 }
+
+#[cfg(all(test, not(target_arch = "wasm32")))]
+#[path = "../tests/unit/abi.rs"]
+mod tests;

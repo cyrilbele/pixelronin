@@ -1,11 +1,12 @@
 #include "pixelronin.h"
 #include "pr_assets.h"
 
-#define REG8(a) (*(volatile uint8_t *)(a))
-#define REG16(a) (*(volatile uint16_t *)(a))
-#define VRAM_ADDR REG16(0x3c0000)
-#define VRAM_DATA REG16(0x3c0002)
-#define VRAM_MOD REG16(0x3c0004)
+#ifndef PR_WAIT_INTERRUPT
+#define PR_WAIT_INTERRUPT() __asm__ volatile ("stop #0x2000" ::: "memory")
+#endif
+#define VRAM_ADDR PR_MMIO16(0x3c0000)
+#define VRAM_DATA PR_MMIO16(0x3c0002)
+#define VRAM_MOD PR_MMIO16(0x3c0004)
 
 static volatile uint16_t vblank_count;
 static uint16_t previous_input;
@@ -20,23 +21,23 @@ static void vram(uint16_t address, uint16_t value) {
 
 uint16_t pr_vblank(void) {
     uint16_t previous = vblank_count;
-    while (previous == vblank_count) __asm__ volatile ("stop #0x2000" ::: "memory");
+    while (previous == vblank_count) PR_WAIT_INTERRUPT();
     return vblank_count;
 }
 
 PrInput pr_input(void) {
-    uint16_t held = (uint8_t)~REG8(0x300000);
-    if (!(REG8(0x380000) & 1)) held |= PR_START;
+    uint16_t held = (uint8_t)~PR_MMIO8(0x300000);
+    if (!(PR_MMIO8(0x380000) & 1)) held |= PR_START;
     PrInput result = pr_input_edges(previous_input, held);
     previous_input = held;
     return result;
 }
 
-void pr_sound(uint8_t command) { REG8(0x320000) = command; }
-void pr_background(uint16_t color) { REG16(0x401ffe) = color; }
+void pr_sound(uint8_t command) { PR_MMIO8(0x320000) = command; }
+void pr_background(uint16_t color) { PR_MMIO16(0x401ffe) = color; }
 void pr_palette(uint16_t bank, const uint16_t colors[16]) {
     if (bank >= 256) return;
-    volatile uint16_t *dest = (volatile uint16_t *)0x400000 + bank * 16;
+    volatile uint16_t *dest = &PR_MMIO16(0x400000) + bank * 16;
     for (uint16_t i = 0; i < 16; ++i) dest[i] = colors[i];
 }
 void pr_fix_clear(void) {
@@ -44,9 +45,9 @@ void pr_fix_clear(void) {
     for (uint16_t i = 0; i < 40*32; ++i) VRAM_DATA = 0;
 }
 void pr_init(void) {
-    REG8(0x3a001b) = 0;
-    REG8(0x3a001f) = 0;
-    REG8(0x3a0001) = 0;
+    PR_MMIO8(0x3a001b) = 0;
+    PR_MMIO8(0x3a001f) = 0;
+    PR_MMIO8(0x3a0001) = 0;
     VRAM_MOD = 1; VRAM_ADDR = 0x8200;
     for (uint16_t i = 0; i < 382; ++i) VRAM_DATA = 0;
     pr_fix_clear();

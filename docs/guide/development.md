@@ -40,9 +40,34 @@ open "target/studio/PixelRonin Studio.app"
 
 The AppKit window loads the bundled editor and starts a private SDK process for the open project. The compiler, local WebKit player and Markdown manual travel inside the app. The checked-in JavaScript library is ready to use offline. To reproduce it after changing editor dependencies, install the pinned npm packages with `npm ci --prefix studio/editor --ignore-scripts` and run `python3 scripts/studio-vendor.py` using Bun 1.3.8.
 
+## Measure unit test coverage
+
+From the source checkout on an Apple Silicon Mac with Xcode, Python 3.11 or newer, Node, and the bootstrapped SDK toolchain, install the development-only coverage dependencies once.
+
+```sh
+rustup component add llvm-tools-preview
+npm ci --prefix studio/editor --ignore-scripts
+npm ci --prefix tests/browser --ignore-scripts
+tests/browser/node_modules/.bin/playwright-core install chromium
+```
+
+Run the gate from a Mac desktop session. It exits with a failure if fewer than 80% of the product's executable source lines run in isolated tests. The Mac window tests use a temporary document and scripted file choices. The Studio panel tests use a headless browser and a recording SDK bridge.
+
+```sh
+python3 scripts/check-unit-coverage.py
+```
+
+The table breaks down the Rust CLI and runtime, Studio JavaScript, Swift window controllers, C SDK and board adapter, Z80 drivers, bundled games and the cartridge relink helper. Each source line counts once. Rust, Swift and C use LLVM source coverage. JavaScript uses Istanbul statement lines. Driver coverage matches executed instruction addresses to assembler source listings. The shell helper uses command tracing.
+
+The per-file totals and uncovered line ranges are in `.work/unit-coverage/report.json`. Coverage viewers can open `.work/unit-coverage/lcov.info`. GitHub Actions runs the same gate for pushes and pull requests and uploads both files. Use `--output DIRECTORY` to choose another destination.
+
+The metric excludes third-party code, generated bundles, build and release tooling, tests, documentation and assets. The test inputs include a fixture machine, in-memory document drafts, a recording linker and simulated hardware registers. Save/reopen workflows, full-app browser checks, Launch Services, MAME comparisons and physical hardware checks have separate results.
+
 ## Verify Studio
 
 From a Mac desktop session, the following check launches the signed application through Launch Services with a fresh WDoc. It also exercises code, sprite and score edits, reopening, manual search and cartridge playback in the production WebKit window. It writes the edited WDoc, screenshots and measurements into the output directory.
+
+Keep the display awake and unlocked during this onscreen check. WebKit suspends animation frames when the test window is hidden. A timeout report includes the screen-lock state, display sleep state and page visibility.
 
 ```sh
 python3 scripts/check-studio-macos.py --app "target/studio/PixelRonin Studio.app" --output .work/native

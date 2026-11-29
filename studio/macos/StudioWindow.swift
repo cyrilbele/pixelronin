@@ -2,11 +2,23 @@ import AppKit
 import UniformTypeIdentifiers
 import WebKit
 
+struct StudioDialogs {
+  var choose: (NSSavePanel, NSWindow, @escaping ([URL]?) -> Void) -> Void = { panel, window, reply in
+    panel.beginSheetModal(for: window) { response in
+      guard response == .OK else { return reply(nil) }
+      if let open = panel as? NSOpenPanel { reply(open.urls) }
+      else { reply(panel.url.map { [$0] }) }
+    }
+  }
+  var confirm: (NSAlert) -> NSApplication.ModalResponse = { $0.runModal() }
+}
+
 final class StudioWindow: NSWindowController, NSWindowDelegate, WKNavigationDelegate, WKUIDelegate,
   WKScriptMessageHandlerWithReply
 {
   let web: WKWebView
-  let backend: Backend
+  let backend: StudioBackend
+  private let dialogs: StudioDialogs
   private let entry: URL
   private var initial: URL?
   private let recentKey = "RecentProjects"
@@ -14,11 +26,13 @@ final class StudioWindow: NSWindowController, NSWindowDelegate, WKNavigationDele
 
   init(
     resources: URL, cache: URL, initial: URL?,
-    configuration: WKWebViewConfiguration = WKWebViewConfiguration()
+    configuration: WKWebViewConfiguration = WKWebViewConfiguration(), dialogs: StudioDialogs = StudioDialogs(),
+    backend: StudioBackend? = nil
   ) {
+    self.dialogs = dialogs
     self.initial = initial
     entry = resources.appendingPathComponent("Editor/index.html")
-    backend = Backend(resources: resources, cache: cache)
+    self.backend = backend ?? Backend(resources: resources, cache: cache)
     configuration.mediaTypesRequiringUserActionForPlayback = []
     web = WKWebView(frame: .zero, configuration: configuration)
     let panel = NSWindow(
@@ -89,8 +103,8 @@ final class StudioWindow: NSWindowController, NSWindowDelegate, WKNavigationDele
     panel.canChooseDirectories = true
     panel.allowsMultipleSelection = false
     panel.allowedContentTypes = [UTType(filenameExtension: "wdoc") ?? .data]
-    panel.beginSheetModal(for: window) { response in
-      guard response == .OK, let url = panel.url else { return reply(NSNull(), nil) }
+    dialogs.choose(panel, window) { urls in
+      guard let url = urls?.first else { return reply(NSNull(), nil) }
       self.ask(["method": "open", "path": url.path], opened: true, reply)
     }
   }
@@ -115,8 +129,8 @@ final class StudioWindow: NSWindowController, NSWindowDelegate, WKNavigationDele
       choices.setFrameSize(choices.fittingSize)
       panel.accessoryView = choices
     }
-    panel.beginSheetModal(for: window) { response in
-      guard response == .OK, let url = panel.url else { return reply(NSNull(), nil) }
+    dialogs.choose(panel, window) { urls in
+      guard let url = urls?.first else { return reply(NSNull(), nil) }
       var request: [String: Any] = ["method": copying ? "copy" : "create", "path": url.path]
       if copying {
         request["changes"] = message["changes"] ?? [:]
@@ -172,7 +186,7 @@ final class StudioWindow: NSWindowController, NSWindowDelegate, WKNavigationDele
     prompt.addButton(withTitle: "Save")
     prompt.addButton(withTitle: "Cancel")
     prompt.addButton(withTitle: "Discard Changes")
-    switch prompt.runModal() {
+    switch dialogs.confirm(prompt) {
     case .alertFirstButtonReturn:
       web.callAsyncJavaScript(
         "return await window.pixelroninCommand('save')", arguments: [:], in: nil, in: .page
@@ -232,9 +246,7 @@ final class StudioWindow: NSWindowController, NSWindowDelegate, WKNavigationDele
       else if accept.contains("mid") { panel.allowedContentTypes = [midi] }
       else { panel.allowedContentTypes = [.png, .wav, midi] }
       panel.allowsMultipleSelection = parameters.allowsMultipleSelection
-      panel.beginSheetModal(for: window) { response in
-        completionHandler(response == .OK ? panel.urls : nil)
-      }
+      self.dialogs.choose(panel, window, completionHandler)
     }
   }
 }

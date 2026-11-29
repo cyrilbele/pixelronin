@@ -3,7 +3,6 @@ use anyhow::{ensure, Context, Result};
 use clap::{Subcommand, ValueEnum};
 use pixelronin_kit::{
     composer::{self as lib, midi::Midi, sample::Wave, Library},
-    studio::{Changes, Session},
     workspace,
 };
 use serde_json::json;
@@ -90,16 +89,6 @@ pub enum Action {
         out: PathBuf,
     },
 }
-fn diff(
-    before: &pixelronin_core::archive::Files,
-    after: &pixelronin_core::archive::Files,
-) -> Changes {
-    after
-        .iter()
-        .filter(|(k, v)| before.get(*k) != Some(*v))
-        .map(|(k, v)| (k.clone(), Some(v.clone())))
-        .collect()
-}
 pub fn run(root: &Path, action: Action) -> Result<Reply> {
     if let Action::MidiInfo { file } = &action {
         let midi = Midi::parse(&workspace::read_bounded(file, 10_000_000)?)?;
@@ -109,15 +98,23 @@ pub fn run(root: &Path, action: Action) -> Result<Reply> {
             serde_json::to_string_pretty(&midi.info)?,
         ));
     }
-    let cache = PathBuf::from(std::env::var_os("HOME").context("missing home directory")?)
-        .join("Library/Caches/org.pixelronin.studio/Projects");
-    let mut session = Session::open(root, &cache)?;
-    let version = session.info()?.version.to_owned();
-    let mut files = session.draft(&Changes::new())?;
-    let before = files.clone();
+    crate::asset_document::run(root, |session, version, before, files| {
+        edit(files, version, action, |draft| {
+            let build = session.audition(&pixelronin_kit::studio::differences(before, draft))?;
+            Machine::new(&std::fs::read(build.package)?)
+        })
+    })
+}
+
+pub(super) fn edit(
+    files: &mut pixelronin_core::archive::Files,
+    version: &str,
+    action: Action,
+    audition: impl FnOnce(&pixelronin_core::archive::Files) -> Result<Machine>,
+) -> Result<(Reply, bool)> {
     let mut library = if let Action::Set { file, if_version } = &action {
         ensure!(
-            if_version.as_ref().is_none_or(|v| v == &version),
+            if_version.as_ref().is_none_or(|v| v == version),
             "WDoc version has changed; read the current library before applying edits"
         );
         let replacement: Library =
@@ -130,11 +127,11 @@ pub fn run(root: &Path, action: Action) -> Result<Reply> {
                 .iter()
                 .any(|s| !files.contains_key(&s.path))
         {
-            lib::seed(&mut files)?;
+            lib::seed(files)?;
         }
         replacement
     } else {
-        lib::seed(&mut files)?
+        lib::seed(files)?
     };
     let mut write = true;
     match action {
@@ -298,9 +295,8 @@ pub fn run(root: &Path, action: Action) -> Result<Reply> {
                 song.is_some() || effect.is_some(),
                 "choose a song or an effect"
             );
-            library.store(&mut files)?;
-            let build = session.audition(&diff(&before, &files))?;
-            let mut m = Machine::new(&std::fs::read(build.package)?)?;
+            library.store(files)?;
+            let mut m = audition(files)?;
             for _ in 0..12 {
                 m.step(0)?;
             }
@@ -344,24 +340,22 @@ pub fn run(root: &Path, action: Action) -> Result<Reply> {
                 wav.extend(n.to_le_bytes());
             }
             workspace::write_atomic(&out, &wav)?;
-            return Ok(done(
-                "audio",
-                json!({"path":out,"sample_rate":55556,"frames":want,"peak":peak}),
-                format!("Rendered {} ms to {}", duration_ms, out.display()),
+            return Ok((
+                done(
+                    "audio",
+                    json!({"path":out,"sample_rate":55556,"frames":want,"peak":peak}),
+                    format!("Rendered {} ms to {}", duration_ms, out.display()),
+                ),
+                false,
             ));
         }
         Action::MidiInfo { .. } => unreachable!(),
     }
     if write {
-        library.store(&mut files)?;
-        session.save(&version, &diff(&before, &files))?;
+        library.store(files)?;
     }
     let text = summary(&library);
-    Ok(done(
-        "audio",
-        json!({"library":library,"version":session.info()?.version,"revision":session.info()?.revision}),
-        text,
-    ))
+    Ok((done("audio", json!({"library":library}), text), write))
 }
 fn summary(lib: &Library) -> String {
     let mut lines = vec![format!(

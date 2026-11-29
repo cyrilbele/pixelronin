@@ -1,3 +1,4 @@
+mod asset_document;
 mod composer;
 mod machine;
 mod native;
@@ -235,6 +236,10 @@ fn png_bytes(rgba: &[u8]) -> Result<Vec<u8>> {
     Ok(out)
 }
 fn run(args: Args) -> Result<Reply> {
+    run_with_machine(args, Machine::new)
+}
+
+fn run_with_machine(args: Args, machine: impl Fn(&[u8]) -> Result<Machine>) -> Result<Reply> {
     let root = &args.project;
     match args.command {
         Cmd::Audio { action } => composer::run(root, action),
@@ -403,7 +408,7 @@ fn run(args: Args) -> Result<Reply> {
         } => {
             let g = load(root, &cart)?;
             let replay = replay(&path, &g)?;
-            let mut m = Machine::new(&g.data)?;
+            let mut m = machine(&g.data)?;
             for f in 1..=frame {
                 m.step(replay.buttons(f))?;
             }
@@ -429,7 +434,7 @@ fn run(args: Args) -> Result<Reply> {
             let mut summary = String::new();
             let mut fail = false;
             if hardware {
-                let mut m = Machine::new(&g.data)?;
+                let mut m = machine(&g.data)?;
                 let mut peak = Stats::default();
                 let mut max_running = 0;
                 let mut global_columns = 0;
@@ -695,3 +700,7 @@ fn main() -> ExitCode {
         }
     }
 }
+
+#[cfg(test)]
+#[path = "../tests/unit/commands.rs"]
+mod tests;

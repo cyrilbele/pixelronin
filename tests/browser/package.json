@@ -6,6 +6,9 @@
     "test": "node runner.mjs"
   },
   "devDependencies": {
+    "esbuild": "0.25.12",
+    "istanbul-lib-coverage": "3.2.2",
+    "istanbul-lib-instrument": "6.0.3",
     "playwright-core": "1.59.1",
     "prettier": "3.6.2"
   }

@@ -750,3 +750,7 @@ pub(crate) fn synchronize(previous: &Files, next: &mut Files) -> Result<()> {
 pub fn frame_pixels(files: &Files, r: &Resource, a: &Animation, frame: u16) -> Result<Vec<u8>> {
     Ok(frame_image(files, r, a, frame)?.pixels)
 }
+
+#[cfg(test)]
+#[path = "../tests/unit/graphics.rs"]
+mod tests;
