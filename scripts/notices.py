@@ -84,10 +84,10 @@ def cargo_notices(packages):
     return files
 
 
-def collect(scope):
+def collect(scope, platform):
     packages = cargo_graph("pixelronin-wasm", "wasm32-unknown-unknown")
-    if scope == "native":
-        host = cargo_graph("pixelronin", "aarch64-apple-darwin")
+    if scope in ("native", "reader"):
+        host = cargo_graph("pixelronin", platform)
         packages = list({p["id"]: p for p in packages + host}.values())
     files = cargo_notices(packages)
     for directory in ["ngdevkit", "wdoc"]:
@@ -134,12 +134,17 @@ def collect(scope):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--scope", choices=["native", "web"], required=True)
+    parser.add_argument("--scope", choices=["native", "web", "reader"], required=True)
+    parser.add_argument(
+        "--platform",
+        choices=["aarch64-apple-darwin", "x86_64-apple-darwin"],
+        default="aarch64-apple-darwin",
+    )
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--directory", type=Path)
     group.add_argument("--zip", type=Path)
     args = parser.parse_args()
-    files = collect(args.scope)
+    files = collect(args.scope, args.platform)
     if args.zip:
         with zipfile.ZipFile(args.zip, "w") as bundle:
             for k, data in sorted(files.items()):

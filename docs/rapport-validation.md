@@ -11,17 +11,18 @@ Essais locaux du 29 novembre 2026 sur Apple Silicon, macOS 26.6.2. Le projet de 
 | Export NeoSD | PASS | Les 2 887 680 octets du fichier ont été comparés à la sortie du `romtool.py` ngdevkit verrouillé. |
 | Noyau WASM et hôte natif | PASS | Import système nul. Six empreintes RGBA de référence, suivi du watchdog et signal PCM stéréo. |
 | Fenêtre et sortie son natives | PASS | La vraie fenêtre SDL du Mac a exécuté 150 images avec la sortie audio ouverte. 140 800 paires stéréo et pic i16 de 10 921. |
+| Lecteur macOS x86_64 sous Rosetta | PASS | Le binaire Intel signé ad hoc a produit les captures, exécuté 430 images de diagnostic, consulté le manuel et régénéré le HTML et le NeoSD. Deux essais de 150 images ont utilisé les pilotes SDL virtuels puis la vraie fenêtre et CoreAudio sur Apple Silicon. [Relevés du lecteur Intel](validation/lecteur-intel.json) |
 | Manette | PASS sur périphérique SDL virtuel | Boutons numériques, diagonale, axe analogique et zone morte testés par l’API de manette SDL. Manette matérielle branchée • NOT TESTED. |
 | Chrome 158.0.8127.38 et WebKit Playwright 26.4 | PASS | Fichier HTML ouvert avec `file://`, six images identiques à l’hôte Mac, détection des imports invalides, export du ZIP exact, replay, pause et reset. Aucune requête HTTP(S). |
 | Safari 26.6.2 installé | PASS | Un banc d’essai sur 127.0.0.1 a servi le HTML livré sans en changer les octets. Le code exécuté dans Safari a contrôlé la première image de son Canvas, les six empreintes, le PCM et les commandes lecture/pause. WebDriver est désactivé sur ce Mac. La sortie physique des haut-parleurs dans Safari reste NOT TESTED. |
 | WDoc | PASS | Le validateur officiel à la révision `ece3013` accepte le document initial, une révision, une restauration et une migration depuis un projet sans manifeste. Les tests Rust couvrent aussi corruption, conflits d’écriture, couverture personnalisée et octets binaires. |
-| SDK C et import PNG | PASS | Tests hôte pour AABB, score, transitions, animation, entrées, RNG, allocation et débordement de compteur. Tests de packing décodant chaque pixel C et FIX, transparence, flips, palette stricte et quantification. |
+| SDK C et import PNG | PASS | Tests hôte pour AABB, score, transitions, animation, entrées, RNG, allocation et débordement de compteur. Les deux atlas redessinés depuis le générateur original sont identiques aux PNG livrés. Les tests de packing décodent chaque pixel C et FIX et couvrent la transparence, les flips et la quantification. |
 | Budgets et diagnostics | PASS | Une fixture de 99 colonnes signale la ligne 80 à l’image 2, limite 96. Une autre déclenche six resets en cinquante images, premier reset à l’image 8. Une sélection de banque P hors profil donne l’image 1, l’adresse 0x2FFFF0 et le PC 0x1810. Les deux erreurs donnent le code de sortie 3. |
 | Exécution native et diagnostic de longue durée | EN COURS | Deux exécutions distinctes de 552 000 images sont suivies. Le relevé final précisera les versions de l’hôte et les chronologies. |
 | Kit extrait sur Mac et manuel autonome | PASS | Le test extrait le kit hors du dépôt, interdit le réseau au niveau de macOS et limite le `PATH` à `/usr/bin:/bin`. Il vérifie les 16 signatures Mach-O, recompile le WDoc, le modèle neuf et le C copié du manuel, puis reconstruit P1 avec les objets de relink. Une copie isolée du CLI retrouve la documentation et produit la capture attendue. |
 | Reconstruction du SDK | PASS | Après déplacement des sources dans un chemin extérieur avec espaces et accent, le CLI macOS et le module WASM reconstruits avec le cache Cargo hors ligne ont chacun la même empreinte SHA-256 que leur référence. |
 | CI GitHub hébergée | NOT TESTED | Le workflow macOS arm64 est fourni et ses commandes s’exécutent localement. Aucun résultat de CI distante n’est revendiqué. |
-| AES/MVS physiques, flashcart NeoSD, Mac Intel, Linux, Windows | NOT TESTED | Aucune console ni cartouche matérielle n’a participé à cette session. Les étapes d’essai sont dans le [manuel MAME et matériel](guide/mame.md). |
+| AES/MVS physiques, flashcart NeoSD, Mac Intel physique, Linux, Windows | NOT TESTED | Aucune console ni cartouche matérielle n’a participé à cette session. La chaîne de compilation du jeu distribuée est arm64. Les étapes sur console sont dans le [manuel MAME et matériel](guide/mame.md). |
 
 ## Mesures sur la démo
 
@@ -53,6 +54,12 @@ Les [empreintes de référence](../tests/golden/frames.json) portent sur 320 × 
 
 MAME et Geolith appliquent deux modèles de conversion de palette. Sur les sept captures, les 15 couleurs visibles se correspondent une à une, avec un écart maximal de 9 unités sur un canal RGB. Le rapport de l’oracle conserve les différences au même numéro d’image et à l’image suivante. Pour l’écran titre, la géométrie concorde à l’image 16. En jeu, le callback de capture MAME voit le raster correspondant à l’image publiée suivante de PixelRonin. À l’image 90, 315 pixels diffèrent au même numéro, puis aucun après alignement et conversion de palette. Le test fixe ces conventions avant la comparaison des sept captures. Les valeurs RAM se comparent au même numéro dans les deux modes.
 
+Les mesures sont conservées avec la cartouche de référence. [Comparaison MAME](validation/mame.json) · [Sonde du bus](validation/bus.json) · [Spike VBlank](validation/spike.json) · [Diagnostics du CLI](validation/cli.json)
+
+Le rapport des navigateurs contient les six empreintes par moteur. Les captures montrent la lecture du HTML autonome sur un écran de bureau et dans une fenêtre de 375 pixels de large. [Mesures des navigateurs](validation/navigateurs.json) · [Capture bureau](validation/lecteur-bureau.png) · [Capture mobile](validation/lecteur-mobile.png)
+
+Les relevés de l’hôte et du validateur WDoc précisent les résultats et les empreintes de leurs entrées. [Tests hôte](validation/hote.json) · [Validateur WDoc](validation/wdoc.json) · [Reconstruction hors ligne](validation/reconstruction.json)
+
 ## Empreintes de référence
 
 | Fichier | SHA-256 |
@@ -61,7 +68,8 @@ MAME et Geolith appliquent deux modèles de conversion de palette. Sur les sept 
 | Export NeoSD | `de083991dbb10764568e722ac8739c0bd62fd44c7915bc7758bdc4b44e4f3c59` |
 | Pixels du titre à l’image 120 | `0fbc12eea9ab6320a78f86058dbbb33d57febb23b984922e015c5e96c5ba6fbe` |
 | Noyau WASM livré | `768f878ab60e68dbe5fa26294941e7026d6a64cbf62cc18565edc3bd6726da98` |
-| CLI macOS arm64 livré | `fda7b7611d6d526e93b8832213f7215e9b3c8dfab5e1572af7babfd97abe0259` |
+| CLI macOS arm64 livré | `fa5e728bf2c49e3cef276e202e1453bcc70edc31fe4a77224893f293cceedd5e` |
+| Lecteur macOS x86_64 signé | `0d85934bf1ff77be038cc8ac660fecb061894acdd1c93fbb4e80b7dea35b3bf7` |
 
 ## Reproduire
 
@@ -74,6 +82,9 @@ cargo test --workspace --locked
 mkdir -p .work
 cc -std=c11 -Wall -Wextra -Werror -pedantic -Isdk/include tests/host/sdk.c sdk/src/logic.c -o .work/sdk-test
 .work/sdk-test
+python3 scripts/draw-demo.py --out .work/art
+cmp examples/ronin-dodge/assets/sprites.png .work/art/sprites.png
+cmp examples/ronin-dodge/assets/fix.png .work/art/fix.png
 target/release/pixelronin new .work/demo
 target/release/pixelronin --project .work/demo build
 target/release/pixelronin --project .work/demo web --out .work/player.html
@@ -92,6 +103,15 @@ python3 scripts/package.py --project .work/demo
 python3 scripts/check-source-build.py --output .work/reconstruction.json
 /usr/bin/sandbox-exec -p '(version 1) (allow default) (deny network*)' "$(command -v python3)" scripts/check-distribution.py dist/PixelRonin-macOS-arm64.tar.gz --check-network-denied --output .work/distribution.json
 python3 scripts/toolchain-sources.py --out dist/PixelRonin-toolchain-sources.tar
+```
+
+Pour reconstruire et contrôler le lecteur Intel sur un Mac équipé de Rosetta, conservez le kit arm64 dans `dist/` et exécutez les commandes suivantes.
+
+```sh
+rustup target add x86_64-apple-darwin
+python3 scripts/cargo-build.py cli --darwin-target x86_64-apple-darwin
+python3 scripts/reader-intel.py package --kit dist/PixelRonin-macOS-arm64
+python3 scripts/reader-intel.py check dist/PixelRonin-lecteur-macOS-x86_64.tar.gz --output .work/lecteur-intel.json
 ```
 
 La construction de jeux, le manuel et la lecture fonctionnent hors ligne avec le kit extrait. Les installations de dépendances ci-dessus concernent la reconstruction et la validation du SDK. Les commandes de création utilisent des dossiers neufs. Le kit macOS porte des signatures ad hoc, sans notarisation Apple.

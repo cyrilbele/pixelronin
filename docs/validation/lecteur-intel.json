@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "host_arch": "arm64",
+  "binary_arch": "x86_64",
+  "physical_intel": "NOT TESTED",
+  "archive_sha256": "0264d953e2d5f831380e6a617224afa3f11f2820ea4214cf9dbac072d5cc7bfc",
+  "cli_sha256": "0d85934bf1ff77be038cc8ac660fecb061894acdd1c93fbb4e80b7dea35b3bf7",
+  "cart_sha256": "f334a97e53c8aa72ca66733d1aa2985bde06046469e5eb29bfcf729d6e246df3",
+  "frame90_rgba_sha256": "c82d799cacaf9e2e84fed6de5dbdcdf522b6dfda39f88ad5e0c10c29412cf93a",
+  "frame430_rgba_sha256": "0ba41bd059ab7c5f35264c096df49ed799c725f603d8b44268231b23a3d9271e",
+  "native_sdl_virtual_drivers": {
+    "audio_frames": 140800,
+    "audio_peak_i16": 10921,
+    "elapsed_seconds": 2.532875542,
+    "emulated_frames": 150,
+    "peak_columns": 23,
+    "recorded": null,
+    "stats": {
+      "audio_frames": 939,
+      "cpu_cycles": 202752,
+      "enabled_sprite_columns": 26,
+      "first_bank_address": 0,
+      "first_bank_pc": 0,
+      "frame": 150,
+      "non_stopped_cycles": 21390,
+      "pc": 6094,
+      "peak_columns": 23,
+      "populated_palettes": 2,
+      "scanline": 184,
+      "unsupported_bank_writes": 0,
+      "watchdog_resets": 0
+    }
+  },
+  "html_sha256": "7d5600e475be0b828cf7d1af9c08d6fc90bd1ce576f5db72c0913bc4f4f930cc",
+  "neo_sha256": "de083991dbb10764568e722ac8739c0bd62fd44c7915bc7758bdc4b44e4f3c59",
+  "sdl_coreaudio_under_rosetta": {
+    "audio_frames": 140800,
+    "audio_peak_i16": 10921,
+    "elapsed_seconds": 2.916944833,
+    "emulated_frames": 150,
+    "peak_columns": 23,
+    "recorded": null,
+    "stats": {
+      "audio_frames": 939,
+      "cpu_cycles": 202752,
+      "enabled_sprite_columns": 26,
+      "first_bank_address": 0,
+      "first_bank_pc": 0,
+      "frame": 150,
+      "non_stopped_cycles": 21390,
+      "pc": 6094,
+      "peak_columns": 23,
+      "populated_palettes": 2,
+      "scanline": 184,
+      "unsupported_bank_writes": 0,
+      "watchdog_resets": 0
+    }
+  }
+}

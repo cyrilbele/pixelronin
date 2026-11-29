@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Regenerate Ronin Dodge's original, hard-edged pixel atlases (Pillow 11.3)."""
 
+import argparse
 from pathlib import Path
 from math import sin
 from random import Random
 from PIL import Image, ImageDraw
 
-OUT = Path(__file__).resolve().parents[1] / "examples/ronin-dodge/assets"
+DEFAULT_OUTPUT = Path(__file__).resolve().parents[1] / "examples/ronin-dodge/assets"
 PALETTE = [
     "#121621",
     "#22263a",
@@ -355,8 +356,8 @@ def lantern():
     return im
 
 
-def generate():
-    OUT.mkdir(parents=True, exist_ok=True)
+def generate(output):
+    output.mkdir(parents=True, exist_ok=True)
     atlas = Image.new("RGBA", (320, 256), CLEAR)
     atlas.paste(backdrop(), (0, 0))
     atlas.paste(ronin(0), (0, 224))
@@ -364,7 +365,7 @@ def generate():
     atlas.paste(star(0), (64, 224))
     atlas.paste(star(1), (80, 224))
     atlas.paste(lantern(), (96, 224))
-    atlas.save(OUT / "sprites.png", optimize=True)
+    atlas.save(output / "sprites.png", optimize=True)
     # Rows 0..3 contain ASCII. Rows 4..31 contain the transparent title overlay.
     fix = Image.new("RGBA", (320, 256), CLEAR)
     d = ImageDraw.Draw(fix)
@@ -387,8 +388,10 @@ def generate():
     d.rectangle((25, 177, 145, 194), fill=INK, outline=RED)
     lettering(d, 32, 182, "PRESS A OR START", CREAM)
     fix.alpha_composite(layer, (0, 32))
-    fix.save(OUT / "fix.png", optimize=True)
+    fix.save(output / "fix.png", optimize=True)
 
 
 if __name__ == "__main__":
-    generate()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=DEFAULT_OUTPUT)
+    generate(parser.parse_args().out)

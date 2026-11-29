@@ -1,0 +1,42 @@
+{
+  "os": "macOS 26.6.2 (25G83)",
+  "architecture": "arm64",
+  "rust": "1.90.0",
+  "rust_tests_passed": 14,
+  "fmt": "PASS",
+  "clippy_with_warnings_denied": "PASS",
+  "host_c_c11_warnings_denied": "PASS",
+  "native_sdl_coreaudio": {
+    "recorded": null,
+    "session": {
+      "audio_frames": 140800,
+      "audio_peak_i16": 10921,
+      "elapsed_seconds": 2.83981525,
+      "emulated_frames": 150,
+      "peak_columns": 23,
+      "recorded": null,
+      "stats": {
+        "audio_frames": 939,
+        "cpu_cycles": 202752,
+        "enabled_sprite_columns": 26,
+        "first_bank_address": 0,
+        "first_bank_pc": 0,
+        "frame": 150,
+        "non_stopped_cycles": 21390,
+        "pc": 6094,
+        "peak_columns": 23,
+        "populated_palettes": 2,
+        "scanline": 184,
+        "unsupported_bank_writes": 0,
+        "watchdog_resets": 0
+      }
+    },
+    "sha256": "f334a97e53c8aa72ca66733d1aa2985bde06046469e5eb29bfcf729d6e246df3"
+  },
+  "cli_sha256": "fa5e728bf2c49e3cef276e202e1453bcc70edc31fe4a77224893f293cceedd5e",
+  "wasm_sha256": "768f878ab60e68dbe5fa26294941e7026d6a64cbf62cc18565edc3bd6726da98",
+  "regenerated_png_sha256": {
+    "fix.png": "d4b6ee72f18c09719e4c71d904454f08f16d99aec35baeb990a507a10bb04219",
+    "sprites.png": "7c8f11e322ece19c363ede1efd8e51a5841acb3b5d619c1cbaa15d64f751b256"
+  }
+}

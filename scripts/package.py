@@ -55,7 +55,7 @@ def copy_sources(target):
 
 
 def archive(tree, output):
-    temp = output.with_suffix(".tmp")
+    temp = tree.parent / (tree.name + ".tmp")
     with (
         temp.open("wb") as writer,
         gzip.GzipFile(
@@ -65,7 +65,7 @@ def archive(tree, output):
         with tarfile.open(fileobj=compressed, mode="w|") as tar:
             for path in [tree, *sorted(tree.rglob("*"))]:
                 info = tar.gettarinfo(
-                    str(path), arcname=str(Path(NAME) / path.relative_to(tree))
+                    str(path), arcname=str(Path(tree.name) / path.relative_to(tree))
                 )
                 info.mtime = 315532800
                 info.uid = info.gid = 0
@@ -78,6 +78,16 @@ def archive(tree, output):
                     info.mode = 0o755
                     tar.addfile(info)
     os.replace(temp, output)
+
+
+def write_manifest(tree):
+    manifest = {
+        str(f.relative_to(tree)): sha(f) for f in sorted(tree.rglob("*")) if f.is_file()
+    }
+    (tree / "SHA256SUMS").write_text(
+        "".join(f"{h}  {n}\n" for n, h in manifest.items())
+    )
+    return manifest
 
 
 def main():
@@ -153,14 +163,7 @@ def main():
         )
         if args.evidence:
             shutil.copytree(args.evidence, tree / "validation")
-        manifest = {
-            str(f.relative_to(tree)): sha(f)
-            for f in sorted(tree.rglob("*"))
-            if f.is_file()
-        }
-        (tree / "SHA256SUMS").write_text(
-            "".join(f"{h}  {n}\n" for n, h in manifest.items())
-        )
+        manifest = write_manifest(tree)
         output = dist / (NAME + ".tar.gz")
         archive(tree, output)
         target = dist / NAME

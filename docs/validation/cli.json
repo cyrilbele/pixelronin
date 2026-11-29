@@ -1,0 +1,107 @@
+{
+  "rom_sha256": "f334a97e53c8aa72ca66733d1aa2985bde06046469e5eb29bfcf729d6e246df3",
+  "status": "PASS",
+  "diagnostics": {
+    "audio_peak_i16": 10921,
+    "build_resources": {
+      "fix": {
+        "height": 256,
+        "packed_tiles": 183,
+        "quantized": false,
+        "source_colors": 6,
+        "source_tiles": 1280,
+        "visible_colors": 6,
+        "width": 320
+      },
+      "program_bytes": 7860,
+      "ram_static_bytes": 120,
+      "sprites": {
+        "height": 256,
+        "packed_tiles": 250,
+        "quantized": false,
+        "source_colors": 15,
+        "source_tiles": 320,
+        "visible_colors": 15,
+        "width": 320
+      },
+      "stack_top": 1110784
+    },
+    "chip_bytes": {
+      "pr-c1.c1": 524288,
+      "pr-c2.c2": 524288,
+      "pr-m1.m1": 131072,
+      "pr-p1.p1": 1048576,
+      "pr-s1.s1": 131072,
+      "pr-v1.v1": 524288
+    },
+    "end_pc_at_max_cpu": 5098,
+    "frame_cpu_cycles_nominal": 202752,
+    "frames": 430,
+    "global_columns_frame": 138,
+    "last_frame": {
+      "audio_frames": 938,
+      "cpu_cycles": 202752,
+      "enabled_sprite_columns": 23,
+      "first_bank_address": 0,
+      "first_bank_pc": 0,
+      "frame": 430,
+      "non_stopped_cycles": 13472,
+      "pc": 5428,
+      "peak_columns": 22,
+      "populated_palettes": 2,
+      "scanline": 170,
+      "unsupported_bank_writes": 0,
+      "watchdog_resets": 0
+    },
+    "max_cpu_frame": 3,
+    "max_enabled_sprite_columns": 27,
+    "max_non_stopped_cpu_cycles": 202756,
+    "max_populated_palettes": 2,
+    "max_sprite_columns_per_line": 23,
+    "palettes_per_bank": 256,
+    "peak_frame": 107,
+    "peak_y": 170,
+    "ram": {
+      "game_best": 50,
+      "game_scene": 1,
+      "game_score": 2,
+      "game_tick": 29,
+      "game_x": 144,
+      "game_y": 170
+    },
+    "rgba_sha256": "0ba41bd059ab7c5f35264c096df49ed799c725f603d8b44268231b23a3d9271e",
+    "sprite_column_capacity": 381,
+    "vram_capacity": 69632,
+    "work_ram_capacity": 65536
+  },
+  "overflow": [
+    {
+      "columns": 99,
+      "frame": 2,
+      "kind": "sprite_line_limit",
+      "limit": 96,
+      "severity": "warning",
+      "y": 80
+    }
+  ],
+  "watchdog": [
+    {
+      "count": 6,
+      "first_frame": 8,
+      "kind": "watchdog_reset",
+      "severity": "error"
+    }
+  ],
+  "unsupported_bank": [
+    {
+      "address": 3145712,
+      "count": 1,
+      "first_frame": 1,
+      "kind": "unsupported_bank_select",
+      "pc": 6160,
+      "severity": "error"
+    }
+  ],
+  "compared_artifacts": 8,
+  "golden_frames": 6
+}

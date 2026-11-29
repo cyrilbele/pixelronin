@@ -1,0 +1,67 @@
+{
+  "chrome": {
+    "engine": "chromium",
+    "version": "158.0.8127.38",
+    "cartridge_sha256": "f334a97e53c8aa72ca66733d1aa2985bde06046469e5eb29bfcf729d6e246df3",
+    "imports": [],
+    "samples": {
+      "title/8": "0fbc12eea9ab6320a78f86058dbbb33d57febb23b984922e015c5e96c5ba6fbe",
+      "title/120": "0fbc12eea9ab6320a78f86058dbbb33d57febb23b984922e015c5e96c5ba6fbe",
+      "replay/16": "7a4b9122a472a882b78e4c8f1961e56ba014d51b2465b69136c53a5c39c66a91",
+      "replay/90": "c82d799cacaf9e2e84fed6de5dbdcdf522b6dfda39f88ad5e0c10c29412cf93a",
+      "replay/400": "0714835e916c6fa36a1152f1dea744e4b58d533c2069899d8bb44aa825a8ddb3",
+      "replay/430": "0ba41bd059ab7c5f35264c096df49ed799c725f603d8b44268231b23a3d9271e"
+    },
+    "audio_peak": 10921,
+    "web_audio_peak": 0.333282470703125,
+    "tested_inputs": [
+      "keyboard",
+      "standard virtual gamepad",
+      "touch tap"
+    ],
+    "remote_requests": 0,
+    "status": "PASS"
+  },
+  "webkit": {
+    "engine": "webkit",
+    "version": "26.4",
+    "cartridge_sha256": "f334a97e53c8aa72ca66733d1aa2985bde06046469e5eb29bfcf729d6e246df3",
+    "imports": [],
+    "samples": {
+      "title/8": "0fbc12eea9ab6320a78f86058dbbb33d57febb23b984922e015c5e96c5ba6fbe",
+      "title/120": "0fbc12eea9ab6320a78f86058dbbb33d57febb23b984922e015c5e96c5ba6fbe",
+      "replay/16": "7a4b9122a472a882b78e4c8f1961e56ba014d51b2465b69136c53a5c39c66a91",
+      "replay/90": "c82d799cacaf9e2e84fed6de5dbdcdf522b6dfda39f88ad5e0c10c29412cf93a",
+      "replay/400": "0714835e916c6fa36a1152f1dea744e4b58d533c2069899d8bb44aa825a8ddb3",
+      "replay/430": "0ba41bd059ab7c5f35264c096df49ed799c725f603d8b44268231b23a3d9271e"
+    },
+    "audio_peak": 10921,
+    "web_audio_peak": 0.333282470703125,
+    "tested_inputs": [
+      "keyboard",
+      "standard virtual gamepad",
+      "touch tap"
+    ],
+    "remote_requests": 0,
+    "status": "PASS"
+  },
+  "safari": {
+    "status": "PASS",
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6.2 Safari/605.1.15",
+    "rgba_sha256": "0fbc12eea9ab6320a78f86058dbbb33d57febb23b984922e015c5e96c5ba6fbe",
+    "cartridge_sha256": "f334a97e53c8aa72ca66733d1aa2985bde06046469e5eb29bfcf729d6e246df3",
+    "imports": 0,
+    "samples": {
+      "title/8": "0fbc12eea9ab6320a78f86058dbbb33d57febb23b984922e015c5e96c5ba6fbe",
+      "title/120": "0fbc12eea9ab6320a78f86058dbbb33d57febb23b984922e015c5e96c5ba6fbe",
+      "replay/16": "7a4b9122a472a882b78e4c8f1961e56ba014d51b2465b69136c53a5c39c66a91",
+      "replay/90": "c82d799cacaf9e2e84fed6de5dbdcdf522b6dfda39f88ad5e0c10c29412cf93a",
+      "replay/400": "0714835e916c6fa36a1152f1dea744e4b58d533c2069899d8bb44aa825a8ddb3",
+      "replay/430": "0ba41bd059ab7c5f35264c096df49ed799c725f603d8b44268231b23a3d9271e"
+    },
+    "audio_peak": 10921,
+    "transport": "play/pause",
+    "title": "Ronin Dodge · PixelRonin"
+  },
+  "html_sha256": "7d5600e475be0b828cf7d1af9c08d6fc90bd1ce576f5db72c0913bc4f4f930cc"
+}

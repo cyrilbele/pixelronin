@@ -21,6 +21,8 @@ pixelronin build
 pixelronin play
 ```
 
+Le paquet `PixelRonin-lecteur-macOS-x86_64.tar.gz` permet de lire une cartouche déjà compilée. Son binaire a été vérifié sous Rosetta sur Apple Silicon. Le [guide du lecteur Intel](docs/guide/lecteur-intel.md) indique les commandes et l’état du test sur Mac Intel physique.
+
 Modifiez `src/main.c` ou les PNG sous `assets/`, puis relancez `pixelronin build`. Cette commande enregistre les sources dans `game.wdoc`. Le dernier build réussi reste disponible quand le compilateur signale une erreur.
 
 ```sh

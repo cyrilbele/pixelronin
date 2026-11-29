@@ -36,6 +36,9 @@ jobs:
           cargo test --workspace --locked
           cc -std=c11 -Wall -Wextra -Werror -pedantic -Isdk/include tests/host/sdk.c sdk/src/logic.c -o .work/sdk-test
           .work/sdk-test
+          .tools/art-venv/bin/python scripts/draw-demo.py --out .work/art
+          cmp examples/ronin-dodge/assets/sprites.png .work/art/sprites.png
+          cmp examples/ronin-dodge/assets/fix.png .work/art/fix.png
       - name: Reconstruire le noyau et le SDK
         run: |
           sh scripts/build-kernel.sh
@@ -64,11 +67,24 @@ jobs:
           python3 scripts/package.py --project .work/demo --evidence .work/evidence
           /usr/bin/sandbox-exec -p '(version 1) (allow default) (deny network*)' "$(command -v python3)" scripts/check-distribution.py dist/PixelRonin-macOS-arm64.tar.gz --check-network-denied --output .work/evidence/distribution.json
           python3 scripts/toolchain-sources.py --out dist/PixelRonin-toolchain-sources.tar
+      - name: Construire le lecteur x86_64 et contrôler la lecture sous Rosetta si disponible
+        run: |
+          rustup target add x86_64-apple-darwin
+          python3 scripts/cargo-build.py cli --darwin-target x86_64-apple-darwin
+          python3 scripts/reader-intel.py package --kit dist/PixelRonin-macOS-arm64
+          if /usr/bin/arch -x86_64 /usr/bin/true; then
+            python3 scripts/reader-intel.py check dist/PixelRonin-lecteur-macOS-x86_64.tar.gz --output .work/evidence/lecteur-intel.json
+          else
+            echo '{"status":"NOT TESTED","reason":"Rosetta unavailable on this runner"}' > .work/evidence/lecteur-intel.json
+          fi
+          (cd dist && shasum -a 256 PixelRonin-macOS-arm64.tar.gz PixelRonin-lecteur-macOS-x86_64.tar.gz PixelRonin-toolchain-sources.tar > SHA256SUMS)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: PixelRonin-macOS-arm64
           path: |
             dist/PixelRonin-macOS-arm64.tar.gz
+            dist/PixelRonin-lecteur-macOS-x86_64.tar.gz
             dist/PixelRonin-toolchain-sources.tar
+            dist/SHA256SUMS
             .work/evidence/*.json
           include-hidden-files: true
