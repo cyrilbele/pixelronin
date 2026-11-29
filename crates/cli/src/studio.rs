@@ -3,7 +3,7 @@ use anyhow::{bail, ensure, Context, Result};
 use base64::{engine::general_purpose::STANDARD, Engine};
 use pixelronin_core::{hash, PACKAGE_LIMIT};
 use pixelronin_kit::{
-    audio, docs,
+    audio, composer, docs,
     studio::{Changes, Session},
     workspace::read_bounded,
 };
@@ -86,6 +86,26 @@ enum Request {
         query: String,
     },
     ScoreDefaults,
+    AudioLibrary {
+        #[serde(default)]
+        changes: BTreeMap<String, Option<String>>,
+    },
+    AudioPreview {
+        changes: BTreeMap<String, Option<String>>,
+        kernel: bool,
+    },
+    MidiInfo {
+        data: String,
+    },
+    MidiSong {
+        data: String,
+        name: String,
+        mapping: BTreeMap<String, Vec<u8>>,
+        #[serde(default)]
+        instruments: BTreeMap<String, composer::midi::InstrumentMap>,
+        sample: Option<String>,
+        changes: BTreeMap<String, Option<String>>,
+    },
     SpriteOp {
         op: pixelronin_kit::graphics::Operation,
         #[serde(default)]
@@ -159,10 +179,73 @@ fn dispatch(req: Request, open: &mut Option<Session>, cache: &Path) -> Result<Va
             return Ok(json!({"id":p.id,"title":p.title(),"markdown":p.markdown}));
         }
         Request::Search { query } => return Ok(serde_json::to_value(docs::search(&query))?),
+        Request::MidiInfo { data } => {
+            return Ok(serde_json::to_value(
+                composer::midi::Midi::parse(&STANDARD.decode(data)?)?.info,
+            )?)
+        }
         Request::ScoreDefaults => return Ok(serde_json::to_value(audio::Score::default())?),
         op => {
             let session = open.as_mut().context("open a project first")?;
             match op {
+                Request::AudioLibrary { changes: pending } => {
+                    let mut files = session.draft(&changes(pending)?)?;
+                    let before = files.clone();
+                    let library = composer::seed(&mut files)?;
+                    let assets: BTreeMap<_, _> = files
+                        .iter()
+                        .filter(|(k, v)| before.get(*k) != Some(v))
+                        .map(|(k, v)| (k, STANDARD.encode(v)))
+                        .collect();
+                    return Ok(
+                        json!({"library":library,"assets":assets,"presets":composer::presets()}),
+                    );
+                }
+                Request::AudioPreview {
+                    changes: pending,
+                    kernel,
+                } => {
+                    let build = session.audition(&changes(pending)?)?;
+                    let rom = read_bounded(&build.package, PACKAGE_LIMIT)?;
+                    return Ok(
+                        json!({"rom":STANDARD.encode(rom),"kernel":kernel.then(||STANDARD.encode(crate::machine::KERNEL))}),
+                    );
+                }
+                Request::MidiSong {
+                    data,
+                    name,
+                    mapping,
+                    instruments,
+                    sample,
+                    changes: pending,
+                } => {
+                    let mut files = session.draft(&changes(pending)?)?;
+                    let lib = composer::seed(&mut files)?;
+                    let mapping = mapping
+                        .into_iter()
+                        .map(|(ch, voices)| {
+                            Ok((ch.parse::<u8>().context("invalid MIDI channel")?, voices))
+                        })
+                        .collect::<Result<BTreeMap<_, _>>>()?;
+                    let instruments = instruments
+                        .into_iter()
+                        .map(|(ch, i)| {
+                            Ok((
+                                ch.parse::<u8>()
+                                    .context("invalid MIDI instrument channel")?,
+                                i,
+                            ))
+                        })
+                        .collect::<Result<BTreeMap<_, _>>>()?;
+                    let midi = composer::midi::Midi::parse(&STANDARD.decode(data)?)?;
+                    return Ok(serde_json::to_value(midi.song(
+                        &lib,
+                        &name,
+                        &mapping,
+                        sample.as_deref(),
+                        &instruments,
+                    )?)?);
+                }
                 Request::Reload => session.reload()?,
                 Request::Read { path } => {
                     return Ok(json!({"content": STANDARD.encode(session.file(&path)?)}))

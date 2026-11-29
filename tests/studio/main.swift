@@ -79,7 +79,7 @@ final class Probe: NSObject, WKScriptMessageHandler {
       }
     case "snapshot":
       guard let name = data["name"] as? String,
-        ["code", "sprites", "audio", "manual", "game", "error"].contains(name)
+        ["code", "sprites", "audio", "manual", "game", "error", "music-library", "effect-library"].contains(name)
       else { return }
       window.web.takeSnapshot(with: nil) { image, _ in
         if let bytes = image?.tiffRepresentation, let bitmap = NSBitmapImageRep(data: bytes),

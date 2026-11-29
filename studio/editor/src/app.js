@@ -13,6 +13,7 @@ const Studio = (() => {
     frame = null,
     previewSha = "",
     previousPanel = "code";
+  let auditionCommands = [];
   let controllerPoll = 0,
     lastButtons = -1;
   function stopController() {
@@ -202,6 +203,7 @@ const Studio = (() => {
     if (frame) frame.remove();
     frame = null;
     previewSha = "";
+    auditionCommands = [];
     $("preview-empty").hidden = false;
     $("game-controls").hidden = true;
     $("cartridge-info").textContent = "";
@@ -209,7 +211,8 @@ const Studio = (() => {
       element("p", "Ready to compile.", "subtle"),
     );
   }
-  function loadPreview(result, built) {
+  function loadPreview(result, built, sound = []) {
+    auditionCommands = sound;
     stopController();
     const nextFrame = element("iframe");
     nextFrame.id = "game-frame";
@@ -276,7 +279,7 @@ const Studio = (() => {
       "error",
     );
   }
-  async function play() {
+  async function play(sound = []) {
     panels.audio?.stop?.();
     await save();
     status("Compiling cartridge…");
@@ -288,8 +291,9 @@ const Studio = (() => {
       buildFailure(e);
       return;
     }
-    loadPreview(result, true);
-    if (["manual", "sprites"].includes(project.panel)) await showPanel("game");
+    loadPreview(result, true, sound);
+    if (["manual", "sprites", "audio"].includes(project.panel))
+      await showPanel("game");
     status(
       hasEdits()
         ? "Playing saved revision · newer edits pending"
@@ -302,7 +306,7 @@ const Studio = (() => {
     const prior = project.panel;
     if (prior !== name) panels[prior]?.leave?.();
     project.panel = name;
-    if (name === "manual")
+    if (name === "manual" || name === "audio")
       frame?.contentWindow.postMessage({ pixelronin: "pause" }, "*");
     if (!["game", "welcome", "manual"].includes(name)) previousPanel = name;
     $("welcome").hidden = name !== "welcome";
@@ -396,7 +400,7 @@ const Studio = (() => {
       } else if (name === "save") {
         await save();
         return !hasEdits();
-      } else if (name === "play") await play();
+      } else if (name === "play") await play(args.sound);
     } finally {
       busy = false;
       $("editor-column").inert = false;
@@ -407,6 +411,13 @@ const Studio = (() => {
   window.addEventListener("message", (event) => {
     if (!frame || event.source !== frame.contentWindow || !event.data) return;
     if (event.data.pixelronin === "ready") {
+      if (auditionCommands.length) {
+        frame.contentWindow.postMessage(
+          { pixelronin: "audition", commands: auditionCommands },
+          "*",
+        );
+        auditionCommands = [];
+      }
       for (const control of $("game-controls").querySelectorAll("button"))
         control.disabled = false;
     }
@@ -526,6 +537,7 @@ const Studio = (() => {
     paths,
     showPanel,
     dialogChoice,
+    auditionGame: (commands) => command("play", { sound: commands }),
     command,
   };
 })();

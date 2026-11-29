@@ -13,6 +13,12 @@
     <script defer src="src/sprites.js"></script>
     <script defer src="src/resources.js"></script>
     <script defer src="src/audio.js"></script>
+    <link rel="stylesheet" href="composer.css" />
+    <script defer src="src/sound-view.js"></script>
+    <script defer src="src/sound-engine.js"></script>
+    <script defer src="src/sound-music.js"></script>
+    <script defer src="src/sound-effects.js"></script>
+    <script defer src="src/composer.js"></script>
     <script defer src="src/manual.js"></script>
   </head>
   <body>
@@ -393,19 +399,25 @@
               aria-label="Audio editor"
               hidden
             >
-              <div class="panel-heading">
-                <div>
-                  <span class="eyebrow">YM2610</span>
-                  <h1>Audio</h1>
-                </div>
-                <button
-                  id="audition"
-                  title="Audition the current pattern or effect"
-                >
-                  ▶ Audition
+              <div id="sound-studio"></div>
+              <div id="classic-audio" hidden>
+                <button id="return-composer" class="text-button">
+                  ← Song library
                 </button>
+                <div class="panel-heading">
+                  <div>
+                    <span class="eyebrow">YM2610</span>
+                    <h1>Audio</h1>
+                  </div>
+                  <button
+                    id="audition"
+                    title="Audition the current pattern or effect"
+                  >
+                    ▶ Audition
+                  </button>
+                </div>
+                <div class="panel-scroll" id="audio-body"></div>
               </div>
-              <div class="panel-scroll" id="audio-body"></div>
             </section>
             <section
               id="panel-manual"

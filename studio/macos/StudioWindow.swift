@@ -158,7 +158,7 @@ final class StudioWindow: NSWindowController, NSWindowDelegate, WKNavigationDele
       if let title = request["title"] as? String { window?.title = title + " — PixelRonin Studio" }
       replyHandler(true, nil)
     case "read", "save", "reload", "build", "lastBuild", "manual", "page", "search",
-      "scoreDefaults", "spriteOp":
+      "scoreDefaults", "spriteOp", "audioLibrary", "audioPreview", "midiInfo", "midiSong":
       ask(request, replyHandler)
     default: replyHandler(nil, "Unknown Studio command.")
     }
@@ -223,10 +223,18 @@ final class StudioWindow: NSWindowController, NSWindowDelegate, WKNavigationDele
     completionHandler: @escaping ([URL]?) -> Void
   ) {
     guard frame.isMainFrame, let window else { return completionHandler(nil) }
-    let panel = NSOpenPanel()
-    panel.allowedContentTypes = [.png]
-    panel.beginSheetModal(for: window) { response in
-      completionHandler(response == .OK ? panel.urls : nil)
+    webView.evaluateJavaScript("document.activeElement?.getAttribute('accept') || ''") { raw, _ in
+      let accept = (raw as? String ?? "").lowercased()
+      let midi = UTType(filenameExtension: "mid") ?? .data
+      let panel = NSOpenPanel()
+      if accept.contains("png") { panel.allowedContentTypes = [.png] }
+      else if accept.contains("wav") { panel.allowedContentTypes = [.wav] }
+      else if accept.contains("mid") { panel.allowedContentTypes = [midi] }
+      else { panel.allowedContentTypes = [.png, .wav, midi] }
+      panel.allowsMultipleSelection = parameters.allowsMultipleSelection
+      panel.beginSheetModal(for: window) { response in
+        completionHandler(response == .OK ? panel.urls : nil)
+      }
     }
   }
 }

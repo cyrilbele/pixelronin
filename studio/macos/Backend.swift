@@ -104,7 +104,7 @@ final class Backend {
     try start()
     let method = message["method"] as? String ?? ""
     if !projectLoaded, let projectPath,
-      ["read", "save", "copy", "reload", "build", "lastBuild"].contains(method)
+      ["read", "save", "copy", "reload", "build", "lastBuild", "audioLibrary", "audioPreview", "midiSong"].contains(method)
     {
       _ = try send(["method": "open", "path": projectPath])
       projectLoaded = true

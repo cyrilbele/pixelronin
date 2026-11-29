@@ -15,3 +15,9 @@ Switching from a focused drawing canvas to the game exposed a resize-observer wa
 ## Interaction checks
 
 Chromium at 1,250 × 800 and WebKit at 780 × 532 exercised the resource list, both resource types, named clips, a full-frame brush stroke, undo and redo, the slider and playback. Both saved and reopened the edited frame and read it back through the CLI. The test also checks for JavaScript errors and external requests. The native Mac New Project sheet was exercised separately with Caravan Pass. Its four-frame timeline advanced through every frame while playing. [Studio validation](docs/studio-validation.md)
+
+## Music and sound effects
+
+The two audio views use the existing Studio window, navigation and project controls. A side-by-side comparison at 1555 × 1011 used both supplied references and screenshots of the running app. The song library, arrangement, lower editor and inspector share the reference’s column boundaries. Colored clips show the actual notes, effect gates and sample data in the open WDoc. The original starter contains two songs and three effects. Its frame-drum waveform is visible wherever that instrument is used.
+
+The comparison led to larger track labels, taller layer lanes, a bar ruler, a full-height piano keyboard and more spacing around the transport. Long blocks can be edited four measures at a time. At 780 × 532 the inspector opens beside the editor and scrolls independently. Chromium and WebKit exercised the compact inspector, pitch and volume controls, MIDI mapping, WAV edits, save and reopen, and playback in the game. [Music and sound effects](docs/guide/music.md)

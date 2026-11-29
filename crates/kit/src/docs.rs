@@ -22,7 +22,7 @@ pub static PAGES: &[Page] = &[
     ),
     page!("quickstart", "tutorial new build play first game beginner"),
     page!("studio", "editor IDE launch Mac open project source code sprites music save reopen preview keyboard manual"),
-    page!("music", "composer tracker audio YM2610 SSG Z80 sequencer MIDI sound effects songs pitch tempo score"),
+    page!("music", "composer tracker audio YM2610 SSG FM ADPCM-A ADPCM-B Z80 MIDI WAV sound effects songs piano roll drum grid waveform trim fade normalize envelope pitch tempo score arrangement reservation SFX"),
     page!(
         "commands",
         "CLI options commands JSON flags exit code export docs"

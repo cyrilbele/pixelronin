@@ -190,8 +190,18 @@ async function verify(engineName) {
           !document.querySelector("#build").disabled,
       );
     const click = (id) => page.locator("#" + id).click();
-    const selectPanel = (name) =>
-      page.locator("[data-panel='" + name + "']").click();
+    const selectPanel = async (name) => {
+      await page.locator("[data-panel='" + name + "']").click();
+      if (name === "audio") {
+        await page.waitForFunction(
+          () =>
+            document.querySelector("#sound-classic") ||
+            !document.querySelector("#classic-audio").hidden,
+        );
+        if (await page.locator("#sound-classic").isVisible())
+          await click("sound-classic");
+      }
+    };
     const change = async (id, value) => {
       await page.locator("#" + id).fill(String(value));
       await page.locator("#" + id).press("Tab");

@@ -103,7 +103,7 @@
   async function until(fn, label, ms = 12000) {
     const end = performance.now() + ms;
     while (performance.now() < end) {
-      const value = fn();
+      const value = await fn();
       if (value) return value;
       if ($("error-dialog")?.open) throw Error($("error-detail").textContent);
       await sleep(60);
@@ -121,6 +121,14 @@
   }
   async function panel(name, ready) {
     document.querySelector("[data-panel='" + name + "']").click();
+    if (name === "audio" && ready === "bpm") {
+      await until(
+        () => $("sound-classic") || !$("classic-audio").hidden,
+        "the audio workspace",
+      );
+      if ($("sound-classic") && !$("sound-studio").hidden)
+        $("sound-classic").click();
+    }
     await until(
       () => $("workbench").dataset.view === name && (!ready || $(ready)),
       "the " + name + " panel",
@@ -235,6 +243,12 @@
     send("log", { message: "Opened the WDoc in Studio" });
     const initialTitle = $("project-name").textContent;
     if (window.probeMacWindow) {
+      await panel("audio", "sound-new");
+      await shot("music-library");
+      $("sound-tab-effects").click();
+      await until(() => $("cut-start_ms"), "the editable PCM waveform");
+      await shot("effect-library");
+      $("sound-tab-music").click();
       await panel("audio", "bpm");
       const bpm = $("bpm");
       const original = bpm.value;
@@ -505,9 +519,46 @@
         last = await sample();
       }
     }
+    // Migrate the edited tracker only after all classic-score and endurance assertions.
+    await window.pixelroninCommand("reload");
+    await panel("audio", "sound-play");
+    $("sound-duplicate").click();
+    await until(() => $("sound-name"), "song naming dialog");
+    $("sound-name").value = "Native reprise";
+    document.querySelector(".sound-dialog button[type=submit]").click();
+    await until(
+      () => document.querySelector("[data-sound-item=native_reprise]"),
+      "duplicating a song",
+    );
+    change("song-bpm", 151);
+    await window.pixelroninCommand("save");
+    await window.pixelroninCommand("reload");
+    await panel("audio", "sound-play");
+    document.querySelector("[data-sound-item=native_reprise]").click();
+    assert(
+      $("song-bpm").value === "151",
+      "native song tempo changed on reopen",
+    );
+    $("sound-tab-effects").click();
+    $("effect-music").value = "native_reprise";
+    $("effect-music").dispatchEvent(new Event("change", { bubbles: true }));
+    $("sound-in-game").click();
+    await until(
+      () =>
+        $("workbench").dataset.view === "game" &&
+        $("cartridge-info").textContent.includes("Playing"),
+      "native in-game audio mix",
+    );
+    await send("playGesture");
+    const mixed = await until(async () => {
+      const value = await sample();
+      return value.peak > 0 && value.frame > 24 && value;
+    }, "compiled YM2610 audio in the Mac window");
     assert(!failures.length, failures.join("\n"));
     send("pass", {
       project: initialTitle,
+      composer_song_reopened: true,
+      composer_mix_peak: mixed.peak,
       code_reopened: true,
       atlas_reopened: true,
       score_reopened: true,
@@ -533,9 +584,9 @@
   addEventListener(
     "DOMContentLoaded",
     () =>
-      run().catch(async (e) => {
-        send("log", { message: String(e.stack || e) });
-        await shot("error");
+      run().catch((e) => {
+        send("log", { message: [String(e), e.stack].filter(Boolean).join("\n") });
+        send("snapshot", { name: "error" });
         send("fail", { error: String(e), errors: failures });
       }),
     { once: true },

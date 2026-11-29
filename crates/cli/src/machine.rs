@@ -12,6 +12,7 @@ pub struct Machine {
     step: TypedFunc<i32, i32>,
     pixels: TypedFunc<(), i32>,
     audio: TypedFunc<(), i32>,
+    command: TypedFunc<i32, ()>,
     stat: TypedFunc<i32, i32>,
     ram: TypedFunc<i32, i32>,
 }
@@ -78,6 +79,7 @@ impl Machine {
             module,
             step: i.get_typed_func(&mut store, "pr_step")?,
             pixels: i.get_typed_func(&mut store, "pr_pixels")?,
+            command: i.get_typed_func(&mut store, "pr_sound_command")?,
             audio: i.get_typed_func(&mut store, "pr_audio")?,
             stat: i.get_typed_func(&mut store, "pr_stat")?,
             ram: i.get_typed_func(&mut store, "pr_ram")?,
@@ -102,6 +104,10 @@ impl Machine {
             .data(&self.store)
             .get(p..p + WIDTH * HEIGHT * 4)
             .context("invalid framebuffer")
+    }
+    pub fn sound_command(&mut self, command: u8) -> Result<()> {
+        self.command.call(&mut self.store, i32::from(command))?;
+        Ok(())
     }
     pub fn sound(&mut self) -> Result<Vec<i16>> {
         let n = self.stat.call(&mut self.store, 1)? as usize;

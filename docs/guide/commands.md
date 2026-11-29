@@ -4,6 +4,7 @@ Run `pixelronin --help` to list commands or `pixelronin <command> --help` for co
 
 | Command | Result |
 |---|---|
+| `audio list/get/set/new-song/new-effect/rename/duplicate/import-wav/midi-info/import-midi/audition` | Manage the whole YM2610 library in a WDoc, map MIDI and render stereo cartridge audio. [Composer guide](music.md) |
 | `sprites list/new/add-animation/timing/paint/fill/sample/import/export/play/preview/migrate` | Manage named full-frame graphics in a WDoc or checkout. Use `sprites --help` to list the commands. |
 | `studio [FILE.wdoc or DIRECTORY]` | Open the native editor. Without an argument, use the current project or show the project chooser. |
 | `new DIRECTORY --template ronin-dodge` | Create a new directory with the C game, PNG assets and WDoc archive. |

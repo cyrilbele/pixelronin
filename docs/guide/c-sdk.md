@@ -28,6 +28,7 @@ int main(void) {
 | `PrAnimation`, `pr_animate` | Select a tile from the tick count, pose count and duration per pose. |
 | `PrBox`, `pr_overlap` | Test two rectangles for overlap. Touching edges alone do not count as a collision. |
 | `pr_random`, `pr_score_add` | Generate a repeatable sequence from a 16-bit seed and add to a score with saturation at 65,535. |
+| `pr_song_play`, `pr_song_stop`, `pr_effect_play`, `pr_effects_stop` | Start named songs and effects or stop the corresponding group. Include generated `pr_audio.h` for the library’s command constants. |
 | `pr_sound` | Send a command to the Z80. The supplied driver uses the YM2610 SSG for the start, bonus and collision sounds. |
 
 See `src/main.c` in Ronin Dodge for the title, gameplay and game-over scenes. The compiler also picks up other `.c` files under `src` and headers under `include`. This freestanding environment provides fixed-width integers, `memcpy` and `memset`. The linker reserves at least 4 KiB for the 68000 stack below the addresses used by the BIOS.

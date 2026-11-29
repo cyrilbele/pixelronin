@@ -14,6 +14,9 @@ The integrated editor is the P0 milestone. Its tasks take precedence over P1 and
 - [x] S08. Edit entire named sprites and target-sized backgrounds, with named animations, a scrubber and playback in Studio.
 - [x] S09. Store whole frames in WDoc, give the CLI the same graphics operations, and open existing atlas projects.
 - [x] S10. Compile named resources for the Neo Geo C SDK, document large sprites and background effects, and verify the edited frames in the ROM.
+- [x] S11. Arrange multiple songs with reusable blocks, a piano roll, a drum grid and explicit MIDI voice mapping.
+- [x] S12. Edit WAVs and layered effects, reserve YM2610 voices, and audition music and effects inside the game.
+- [x] S13. Compile FM, SSG, ADPCM-A and ADPCM-B for cartridges, verify WDoc and CLI round trips, and ship the native Mac editor.
 
 ## P0 — foundations and native cartridge
 
@@ -40,7 +43,7 @@ The integrated editor is the P0 milestone. Its tasks take precedence over P1 and
 - [ ] Reload assets in the emulator. Rebuild code and restore a logical checkpoint when compatible.
 - [ ] Version save states by ROM hash. Add scene launch and extend replay support.
 - [ ] Support Tiled JSON/TMX layers, objects, collisions and streaming through sprite columns within scanline limits.
-- [ ] Extend Z80/YM2610 audio with WAV/ADPCM import and sound-effect priorities. Evaluate Furnace.
+- [ ] Evaluate importing Furnace songs and instruments into the visual audio library.
 - [ ] Add platform, run-and-gun, shooter, top-down, fighting and super-scaler templates within Neo Geo graphics limits.
 - [ ] Extend Studio’s recent projects with a revision browser and cartridge previews.
 

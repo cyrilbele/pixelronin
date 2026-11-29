@@ -19,6 +19,10 @@ Choose **Sprites** to edit a whole character or a 320 × 224 background. Name a 
 
 Open **Caravan Pass** from the New Project dialog to try an original 128 × 64 tracked lantern house, two scrolling backgrounds and hardware shrinking. [Caravan Pass project](examples/Caravan-Pass.wdoc)
 
+## Compose music and sound effects
+
+Open **Audio** for the song library, arrangement, piano roll and drum grid. **Sound effects** opens a layer timeline and a waveform or synth envelope for the selected layer. Import MIDI with explicit chip assignments, trim a WAV, or choose **Test in game** to hear an effect over your song. The CLI edits the same WDoc library and can render the emulated YM2610 to stereo WAV. [Composer guide](docs/guide/music.md)
+
 ## Play Ronin Dodge
 
 Open **`examples/Ronin-Dodge.html`** in the extracted kit. Click **Play**, then press **Space** or **Enter** to start a round. Use the arrows to dodge shurikens and collect gold seals. After a collision, press A (Space) to try again. The player works offline. **Export ROM** downloads the exact cartridge ZIP you played.

@@ -1,3 +1,4 @@
+mod composer;
 mod machine;
 mod native;
 mod sprites;
@@ -34,6 +35,11 @@ struct Args {
 }
 #[derive(Subcommand)]
 enum Cmd {
+    /// Compose music and layered sound effects for the YM2610.
+    Audio {
+        #[command(subcommand)]
+        action: composer::Action,
+    },
     /// Manage full-frame sprites, animated clips and Neo Geo backgrounds.
     Sprites {
         #[command(subcommand)]
@@ -231,6 +237,7 @@ fn png_bytes(rgba: &[u8]) -> Result<Vec<u8>> {
 fn run(args: Args) -> Result<Reply> {
     let root = &args.project;
     match args.command {
+        Cmd::Audio { action } => composer::run(root, action),
         Cmd::Sprites { action } => sprites::run(root, action, args.json),
         Cmd::Studio { path } => {
             let path = path.as_deref().or_else(|| {

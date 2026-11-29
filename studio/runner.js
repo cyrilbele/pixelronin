@@ -28,10 +28,23 @@
     generation = 0,
     playing = false,
     muted = false;
+  let soundQueue = [];
   let pendingPress = 0,
     studioController = 0;
   if (document.body.dataset.studio)
     window.addEventListener("message", (event) => {
+      if (
+        event.source === parent &&
+        event.data?.pixelronin === "audition" &&
+        core &&
+        Array.isArray(event.data.commands) &&
+        event.data.commands.length <= 4
+      ) {
+        const first = Math.max(12, core.pr_stat(0) + 1);
+        soundQueue = event.data.commands
+          .filter((n) => Number.isInteger(n) && n >= 32 && n <= 223)
+          .map((value, i) => ({ frame: first + i * 4, value }));
+      }
       if (
         event.source === parent &&
         event.data?.pixelronin === "controller" &&
@@ -160,6 +173,8 @@
       let advanced = false;
       try {
         while (debt >= period) {
+          if (soundQueue.length && core.pr_stat(0) >= soundQueue[0].frame)
+            core.pr_sound_command(soundQueue.shift().value);
           if (core.pr_step(pad())) throw Error("Cartridge stopped");
           emitAudio();
           debt -= period;
@@ -192,6 +207,7 @@
     transport(false);
     machine = candidate;
     core = machine.exports;
+    soundQueue = [];
     rom = data;
     replay = recording;
     replayPosition = 0;

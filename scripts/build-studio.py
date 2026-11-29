@@ -40,7 +40,7 @@ def assemble(out, binary, tools, notices=None):
         macos.mkdir(parents=True)
         editor.mkdir(parents=True)
         (sdk / "bin").mkdir(parents=True)
-        for name in ["index.html", "theme.css"]:
+        for name in ["index.html", "theme.css", "composer.css"]:
             shutil.copyfile(ROOT / "studio/editor" / name, editor / name)
         (editor / "src").mkdir()
         shutil.copyfile(ROOT / "studio/gamepad.js", editor / "src/gamepad.js")

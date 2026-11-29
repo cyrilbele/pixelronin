@@ -1,6 +1,6 @@
 use crate::{
     assets::{self, AssetInfo, Layer},
-    audio,
+    audio, composer,
     project::Project,
     workspace::{self, read_bounded, write_atomic},
 };
@@ -90,6 +90,10 @@ fn fingerprint(files: &Files, tc: &Path) -> Result<String> {
         ("raster", include_bytes!("raster.rs").as_slice()),
         ("score", include_bytes!("audio.rs").as_slice()),
         ("score-driver", audio::DRIVER.as_bytes()),
+        ("composer", include_bytes!("composer/mod.rs").as_slice()),
+        ("ym2610", include_bytes!("composer/chip.rs").as_slice()),
+        ("samples", include_bytes!("composer/sample.rs").as_slice()),
+        ("library-driver", composer::chip::DRIVER.as_bytes()),
         ("rom", include_bytes!("../../core/src/lib.rs").as_slice()),
         (
             "zip",
@@ -272,12 +276,26 @@ fn compile(files: &Files, tc: &Path, dir: &Path, out: &Path, key: &str) -> Resul
         fs::create_dir_all(dest.parent().unwrap())?;
         fs::write(dest, bytes)?;
     }
-    if let Some(data) = files.get(audio::SCORE_PATH) {
+    let library = if files.contains_key(composer::PATH) {
+        let lib = composer::Library::read(files)?;
+        Some(composer::chip::compile(&lib, files)?)
+    } else {
+        None
+    };
+    if let Some(compiled) = &library {
+        fs::write(dir.join("sdk/audio.s"), &compiled.assembly)?;
+    } else if let Some(data) = files.get(audio::SCORE_PATH) {
         let score = audio::Score::read(data).context(audio::SCORE_PATH)?;
         fs::write(dir.join("sdk/audio.s"), score.assembly())?;
     }
     fs::create_dir(dir.join("obj"))?;
     fs::create_dir(dir.join("generated"))?;
+    fs::write(
+        dir.join("generated/pr_audio.h"),
+        library
+            .as_ref()
+            .map_or("#include \"pixelronin.h\"\n", |l| l.header.as_str()),
+    )?;
     fs::create_dir(dir.join("libs"))?;
     for name in LIBS {
         fs::copy(tc.join("lib").join(name), dir.join("libs").join(name))?;
@@ -388,7 +406,15 @@ fn compile(files: &Files, tc: &Path, dir: &Path, out: &Path, key: &str) -> Resul
         (CHIPS[2].0.into(), pad(spr.second, CHIPS[2].1, 0, "C2")?),
         (CHIPS[3].0.into(), pad(fix.first, CHIPS[3].1, 0, "S1")?),
         (CHIPS[4].0.into(), pad(sound, CHIPS[4].1, 0xff, "M1")?),
-        (CHIPS[5].0.into(), vec![0; CHIPS[5].1]),
+        (
+            CHIPS[5].0.into(),
+            pad(
+                library.map_or_else(Vec::new, |l| l.samples),
+                CHIPS[5].1,
+                0,
+                "V1",
+            )?,
+        ),
     ]);
     let cart = Cartridge::new(&p.id, &p.title, chips)?;
     let package = cart.encode()?;

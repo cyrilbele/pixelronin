@@ -33,11 +33,11 @@ An edit changes the selected frame. To change the hat throughout Ronin’s idle 
 
 **Tile atlases & FIX** opens the low-level PNG editor for existing numeric tile code and the 8 × 8 FIX foreground. Choose **Back to resources** to return to whole frames. The CLI exposes the same named resources to scripts and AI tools. [Graphics and CLI guide](graphics.md)
 
-## Edit music and effects
+## Compose music and sound effects
 
-Choose **Audio**. Select a numbered step on **Voice B** or **Voice C**, then choose its pitch, click a piano key, or choose **Rest**. Arrow keys move between steps. Delete enters a rest. Set the tempo and track volumes. **Audition** plays the pattern in Studio. **Play music on boot** and **Loop** control cartridge playback.
+Choose **Audio** to open the song library. Select a colored arrangement block and draw notes in the piano roll or hits in the drum grid. Each song has its own tempo, loop and reusable patterns. Use **Import** for MIDI channel mapping or a WAV sample.
 
-Choose **Sound effects** to edit the pitch, volume and decay of Start, Point or Hit. Use **Audition** to hear an effect. Save, then build to hear the edited sound on the emulated YM2610. [Music and sound effects](music.md)
+**Sound effects** opens the layer timeline. Select a clip to trim, fade or normalize a sample, or edit a synth's pitch and volume envelopes. Listen with a song, or choose **Test in game** to build your project and hear both on its emulated YM2610. [Music and sound effects](music.md)
 
 ## Build and play inside the editor
 

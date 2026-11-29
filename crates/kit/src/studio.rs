@@ -294,6 +294,30 @@ impl Session {
         })
     }
 
+    pub fn audition(&self, changes: &Changes) -> Result<build::Build> {
+        let mut draft = self.draft(changes)?;
+        let mut lib = crate::composer::seed(&mut draft)?;
+        // Audition transport sends its own start command after the sound CPU boots.
+        lib.startup = None;
+        let mut board = crate::template::ronin_dodge();
+        for sample in &lib.samples {
+            board.insert(sample.path.clone(), draft[&sample.path].clone());
+        }
+        lib.store(&mut board)?;
+        board.insert(
+            "src/main.c".into(),
+            b"#include \"pixelronin.h\"\nint main(void){pr_init();for(;;)pr_vblank();}\n".to_vec(),
+        );
+        let scratch = workspace::private_dir(&self.cache, ".pixelronin")?;
+        let root = workspace::private_dir(&scratch, "audition")?;
+        build::build_with(&root, || {
+            Ok(workspace::Snapshot {
+                files: board,
+                revision: self.state.revision.clone(),
+                changed: false,
+            })
+        })
+    }
     pub fn last_build(&self) -> Result<PathBuf> {
         build::current(&self.cache)
     }

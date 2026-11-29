@@ -83,6 +83,9 @@ void pr_geo_init(uint8_t *b, size_t bs, uint8_t *zoom, uint8_t *sfix,
     geo_input_sys_set_callback(4, switches);
     geo_reset(1);
 }
+void pr_geo_sound_command(unsigned command) {
+    m68k_write_memory_8(0x320000, command);
+}
 void pr_geo_step(unsigned buttons) {
     input = buttons;
     peak_columns = peak_y = cpu_cycles = running_cycles = 0;

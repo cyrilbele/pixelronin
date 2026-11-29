@@ -1,0 +1,114 @@
+{
+  "Silk lead": {
+    "volume": 80,
+    "pan": 3,
+    "preset": "Silk lead",
+    "algorithm": 4,
+    "feedback": 2,
+    "brightness": 72,
+    "attack": 27,
+    "release": 8,
+    "operators": [
+      {
+        "multiple": 2,
+        "level": 34
+      },
+      {
+        "multiple": 1,
+        "level": 6
+      },
+      {
+        "multiple": 1,
+        "level": 40
+      },
+      {
+        "multiple": 1,
+        "level": 6
+      }
+    ]
+  },
+  "Round bass": {
+    "volume": 80,
+    "pan": 3,
+    "preset": "Round bass",
+    "algorithm": 0,
+    "feedback": 4,
+    "brightness": 53,
+    "attack": 31,
+    "release": 6,
+    "operators": [
+      {
+        "multiple": 1,
+        "level": 28
+      },
+      {
+        "multiple": 2,
+        "level": 33
+      },
+      {
+        "multiple": 1,
+        "level": 22
+      },
+      {
+        "multiple": 1,
+        "level": 4
+      }
+    ]
+  },
+  "Glass bell": {
+    "volume": 80,
+    "pan": 3,
+    "preset": "Glass bell",
+    "algorithm": 4,
+    "feedback": 1,
+    "brightness": 87,
+    "attack": 31,
+    "release": 3,
+    "operators": [
+      {
+        "multiple": 7,
+        "level": 29
+      },
+      {
+        "multiple": 1,
+        "level": 7
+      },
+      {
+        "multiple": 5,
+        "level": 35
+      },
+      {
+        "multiple": 2,
+        "level": 10
+      }
+    ]
+  },
+  "Soft keys": {
+    "volume": 80,
+    "pan": 3,
+    "preset": "Soft keys",
+    "algorithm": 5,
+    "feedback": 2,
+    "brightness": 48,
+    "attack": 22,
+    "release": 5,
+    "operators": [
+      {
+        "multiple": 1,
+        "level": 42
+      },
+      {
+        "multiple": 1,
+        "level": 13
+      },
+      {
+        "multiple": 2,
+        "level": 24
+      },
+      {
+        "multiple": 1,
+        "level": 10
+      }
+    ]
+  }
+}

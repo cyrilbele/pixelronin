@@ -2,6 +2,7 @@
 """Test a freshly extracted release with only macOS system commands on PATH."""
 
 import argparse
+from array import array
 import base64
 import errno
 import hashlib
@@ -16,6 +17,7 @@ import socket
 import tarfile
 import tempfile
 from urllib.parse import unquote, urlsplit
+import wave
 import zipfile
 
 
@@ -291,6 +293,49 @@ def main():
         run(caravan, "build")
         assert run(caravan, "check", "--hardware", "--frames", "60")["status"] == "PASS"
 
+        # Compile and audition a song and layered effect using only the extracted kit.
+        initial_wdoc = sha(project / "game.wdoc")
+        album = run(project, "audio", "list")["library"]
+        assert {song["id"] for song in album["songs"]} >= {
+            "caravan_road",
+            "title_theme",
+        }
+        assert (
+            len(
+                next(effect for effect in album["effects"] if effect["id"] == "hit")[
+                    "layers"
+                ]
+            )
+            == 3
+        )
+        mix = dest / "song and effect.wav"
+        audio = run(
+            project,
+            "audio",
+            "audition",
+            "--song",
+            "caravan_road",
+            "--effect",
+            "hit",
+            "--duration-ms",
+            "1200",
+            "--out",
+            mix,
+        )
+        with wave.open(str(mix), "rb") as recording:
+            assert recording.getnchannels() == 2 and recording.getframerate() == 55556
+            assert recording.getnframes() == audio["frames"] and audio["peak"] > 0
+            # The impact ends at 500 ms. The song must still be audible after that.
+            recording.setpos(recording.getframerate())
+            assert max(map(abs, array("h", recording.readframes(4096)))) > 300
+        assert sha(project / "game.wdoc") == initial_wdoc
+        updated = run(project, "audio", "duplicate", "song", "caravan_road", "Reprise")
+        assert any(song["id"] == "reprise" for song in updated["library"]["songs"])
+        assert (
+            run(project, "docs", "search", "piano", "roll")["results"][0]["id"]
+            == "music"
+        )
+
         manuals = dest / "My manual"
         pages = read_standalone("docs", "export", manuals)["count"]
         guide_files = sorted((root / "docs/guide").glob("*.md"))
@@ -361,6 +406,7 @@ def main():
             "standalone_read_and_render": True,
             "standalone_manual_pages_verified": pages,
             "offline_named_graphics": True,
+            "offline_song_and_effect_peak_i16": audio["peak"],
             "standalone_caravan_template": True,
             "package_sha256": sha(args.archive),
             "cart_sha256": sha(cart),

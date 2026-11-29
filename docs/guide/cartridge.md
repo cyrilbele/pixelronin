@@ -8,7 +8,7 @@ The `mvs-linear-v1` profile describes an unencrypted homebrew cartridge with a l
 | `pr-c1.c1`, `pr-c2.c2` | 512 KiB each | Bitplanes 0/1 and 2/3 of 16 × 16 tiles. C1 supplies even graphics-bus addresses, C2 odd addresses. Padding is 0x00. |
 | `pr-s1.s1` | 128 KiB | 8 × 8 FIX tiles with two pixels per byte and transparent padding. |
 | `pr-m1.m1` | 128 KiB | Z80 program. The supplied driver fits in the fixed 0x0000–0x7FFF window. Padding is 0xFF. |
-| `pr-v1.v1` | 512 KiB | ADPCM-A sample bank. The demo synthesizes effects with the SSG and ships a zero-filled V1. |
+| `pr-v1.v1` | 512 KiB | Shared ADPCM-A and ADPCM-B sample ROM. The audio library packs edited WAVs here. The stock SSG-only demo uses a zero-filled V1. |
 
 P1 begins with the 68000 vector table. `NEO-GEO` starts at 0x100 and the `USER` entry is at 0x122. The program and its initialized data must fit in the first MiB. `cartridge.json` records the profile version and SHA-256 of each chip.
 

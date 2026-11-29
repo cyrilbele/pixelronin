@@ -17,6 +17,7 @@ extern "C" {
         v: *mut u8,
     );
     fn pr_geo_step(buttons: u32);
+    fn pr_geo_sound_command(command: u32);
     fn pr_geo_pixels() -> *const u32;
     fn pr_geo_audio() -> *const i16;
     fn pr_geo_stat(key: u32) -> u32;
@@ -108,6 +109,13 @@ pub extern "C" fn pr_step(buttons: u32) -> u32 {
         pr_geo_step(buttons & 511);
     }
     0
+}
+/// Issue a game audio command through the same 68000 sound latch used by pr_sound().
+#[no_mangle]
+pub extern "C" fn pr_sound_command(command: u32) {
+    if (0x20..=0xdf).contains(&command) && GUEST.with_borrow(|g| !g.banks.is_empty()) {
+        unsafe { pr_geo_sound_command(command) }
+    }
 }
 #[no_mangle]
 pub extern "C" fn pr_pixels() -> *const u32 {

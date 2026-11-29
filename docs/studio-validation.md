@@ -2,6 +2,12 @@
 
 Studio was tested locally on an Apple M4 Pro running macOS 26.6.2 (25G83). The kit targets Apple Silicon starting with M1 and requires macOS 26. The editor, compiler, emulator and manual are bundled in **PixelRonin Studio.app**. [Launch and editing guide](guide/studio.md)
 
+## Visual audio workspace
+
+The packaged editor created and duplicated songs, renamed one, changed its tempo, placed a piano-roll note in the second half of a reused eight-measure block and preserved the edit through save and reopen. A two-note MIDI chord was assigned to separate FM voices with a selected preset. The effect editor imported a WAV, changed layer timing, trim, fade and normalization, edited a synth envelope and played the result over the selected song in the running game. Chromium and WebKit ran this workflow offline. The native AppKit window also reopened a migrated song and produced PCM from its cartridge.
+
+A separate cartridge exercised FM1–FM4, SSG1–SSG3, A1–A6 and B1 one by one. PCM recordings from the SDK board and MAME’s AES and MVS machines verified the pitch and stereo placement of each voice. A second cartridge tested effect priorities, simultaneous instances, reserved music channels, group stops, and adjacent song/effect commands from C in the same video frame. Run `python3 scripts/check-composer.py --output .work/audio-check` from the SDK source tree to repeat the recordings. [PCM measurements](validation/ym2610.json)
+
 ## Opening the signed app
 
 An earlier build aborted before the first window with the dyld message `missing LC_UUID load command`. Its linker invocation had disabled the executable UUID. The Mac build now retains `LC_UUID`, verifies the arm64 architecture and checks the bundle signature. The launch regression starts the packaged executable in a fresh process through Launch Services. It waits for the process to finish launching and for the selected WDoc to reach the Rust project reader. [Studio measurements](validation/studio.json)

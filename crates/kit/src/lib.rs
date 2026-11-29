@@ -1,6 +1,7 @@
 pub mod assets;
 pub mod audio;
 pub mod build;
+pub mod composer;
 pub mod docs;
 pub mod export;
 pub mod graphics;

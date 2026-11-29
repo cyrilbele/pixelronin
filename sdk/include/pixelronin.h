@@ -30,6 +30,18 @@ void pr_init(void);
 uint16_t pr_vblank(void);
 PrInput pr_input(void);
 void pr_sound(uint8_t command);
+/* Include generated pr_audio.h for PR_SONG_* and PR_EFFECT_* constants. */
+static inline void pr_audio_command(uint8_t command) {
+    volatile uint8_t *latch = (volatile uint8_t *)0x320000;
+    uint8_t previous = *latch;
+    *latch = command;
+    /* The library driver toggles its reply for each queued command, including repeats. */
+    for (uint16_t wait = 0; wait < 1024 && *latch == previous; ++wait) { }
+}
+static inline void pr_song_play(uint8_t song) { pr_audio_command(song); }
+static inline void pr_song_stop(void) { pr_audio_command(PR_MUSIC_STOP); }
+static inline void pr_effect_play(uint8_t effect) { pr_audio_command(effect); }
+static inline void pr_effects_stop(void) { pr_audio_command(0x32); }
 void pr_background(uint16_t color);
 void pr_palette(uint16_t bank, const uint16_t colors[16]);
 void pr_fix_clear(void);

@@ -8,6 +8,7 @@ A fresh WASM instance powers on the emulated machine with the MVS development BI
 | `pr_reserve(n)`, then `pr_load()` | Reserve up to 4 MiB and return an address for writing the ZIP. Create a view of `memory.buffer` after allocation. `pr_load()` returns 0 on success. |
 | `pr_error_ptr/len`, `pr_title_ptr/len`, `pr_id_ptr/len` | Address and length of a UTF-8 string in linear memory. |
 | `pr_step(buttons)` | Advance one complete MVS frame. The first call produces frame 1. Create a fresh instance to power on again. |
+| `pr_sound_command(command)` | Send a Studio audition command (0x20–0xDF) to the running cartridge through the emulated 68000 sound latch. |
 | `pr_pixels()` | Address of the latest visible 320 × 224 RGBA framebuffer, in row order with alpha 255. |
 | `pr_audio()`, `pr_stat(1)` | Address of interleaved stereo i16 samples and number of sample pairs for the last frame. Nominal sample rate is 55,556 Hz. |
 | `pr_ram(offset)` | Read a work RAM byte at offset 0 through 65,535 from 0x100000. |

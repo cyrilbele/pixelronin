@@ -56,6 +56,7 @@ jobs:
           cp .work/graphics/sprites.json .work/evidence/sprites.json
           node tests/browser/runner.mjs .work/player.html .work/browser chromium webkit
           node tests/browser/studio.mjs "target/studio/PixelRonin Studio.app" .work/studio chromium webkit
+          node tests/browser/audio.mjs "target/studio/PixelRonin Studio.app" .work/audio-studio chromium webkit
           cp .work/studio/chromium.json .work/evidence/studio-chromium.json
           cp .work/studio/webkit.json .work/evidence/studio-webkit.json
           cp .work/cli/cli.json .work/browser/chromium.json .work/browser/webkit.json .work/evidence/
@@ -70,6 +71,8 @@ jobs:
           .tools/art-venv/bin/python scripts/oracle.py --project .work/graphics/reopened --output .work/graphics-oracle --romtool "$romtool"
           cp .work/graphics-oracle/result.json .work/evidence/graphics-oracle.json
           python3 scripts/check-score.py --output .work/score
+          python3 scripts/check-composer.py --output .work/composer-oracle
+          cp .work/composer-oracle/voices.json .work/evidence/composer-voices.json
           cp .work/score/score.json .work/evidence/
           cp .work/spike/spike.json .work/oracle/result.json .work/bus/bus.json .work/evidence/
       - name: Package and extract the SDK
